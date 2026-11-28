@@ -1,0 +1,50 @@
+general certificates recomputed: 49; keys 36; stored CAP lines 36
+PASS: every CAP line of data/moment_caps.txt is the smallest bound of its certificates
+moment_certificates_local.json: 36 certificates recomputed
+moment_certificates_deficit.json: 33 certificates recomputed
+certificates 69, equal to a stored line 69, stored LOCAL lines 69
+PASS: every LOCAL line of data/moment_caps.txt is the bound of a certificate
+j = 2: second moment / Gamma(j + 1/2) = 7//6 + 45//2 tau^2   expected 7//6 + 45//2 tau^2
+        P_j = 57//16 + 945//8 tau^2 + 32805//16 tau^4
+j = 3: second moment / Gamma(j + 1/2) = 11//10 + 63//2 tau^2   expected 11//10 + 63//2 tau^2
+        P_j = 225//32 + 6237//16 tau^2 + 280665//32 tau^4
+j = 4: second moment / Gamma(j + 1/2) = 15//14 + 81//2 tau^2   expected 15//14 + 81//2 tau^2
+        P_j = 1467//64 + 54675//32 tau^2 + 2985255//64 tau^4
+j = 5: second moment / Gamma(j + 1/2) = 19//18 + 99//2 tau^2   expected 19//18 + 99//2 tau^2
+        P_j = 12735//128 + 592515//64 tau^2 + 37889775//128 tau^4
+joint terminal table, m = 0: 65 entries, identical
+joint terminal table, m = 1: 65 entries, identical
+joint terminal table, m = 2: 65 entries, identical
+PASS
+point  j = 1  m = 0  computed 0.797885589  table 0.797953091  margin 6.75e-05  ok
+point  j = 1  m = 1  computed 0.774294700  table 0.774368796  margin 7.41e-05  ok
+point  j = 1  m = 2  computed 0.752136895  table 0.752217725  margin 8.08e-05  ok
+point  j = 2  m = 0  computed 0.967884778  table 0.967993011  margin 1.08e-04  ok
+point  j = 2  m = 1  computed 0.917284038  table 0.917420899  margin 1.37e-04  ok
+point  j = 2  m = 2  computed 0.885005770  table 0.885154904  margin 1.49e-04  ok
+point  j = 3  m = 0  computed 1.510016959  table 1.510201829  margin 1.85e-04  ok
+point  j = 3  m = 1  computed 1.367701307  table 1.367925901  margin 2.25e-04  ok
+point  j = 3  m = 2  computed 1.258395243  table 1.258676205  margin 2.81e-04  ok
+point  j = 4  m = 0  computed 2.800609584  table 2.800930634  margin 3.21e-04  ok
+point  j = 4  m = 1  computed 2.395640716  table 2.396106782  margin 4.66e-04  ok
+point  j = 4  m = 2  computed 2.251461821  table 2.252048212  margin 5.86e-04  ok
+point  j = 5  m = 0  computed 5.910109498  table 5.910879729  margin 7.70e-04  ok
+point  j = 5  m = 1  computed 4.668570189  table 4.669712429  margin 1.14e-03  ok
+point  j = 5  m = 2  computed 4.427124607  table 4.428657983  margin 1.53e-03  ok
+cells  j = 2  48 cells, smallest relative margins (m = 0, 1, 2): 1.52e-04 2.52e-04 3.37e-04, finest level used 1
+cells  j = 3  48 cells, smallest relative margins (m = 0, 1, 2): 2.10e-04 4.24e-04 6.66e-04, finest level used 1
+cells  j = 4  48 cells, smallest relative margins (m = 0, 1, 2): 2.81e-04 7.18e-04 1.14e-03, finest level used 1
+cells  j = 5  48 cells, smallest relative margins (m = 0, 1, 2): 3.84e-04 1.25e-03 1.93e-03, finest level used 1
+fine table  j = 2  120 cells, 0 of them computed directly
+fine table  j = 3  120 cells, 62 of them computed directly
+average of the prefix maximum over [0, 39/400], j = 2: 0.974250051 (constant 0.9817)
+TABLE21 and the constant 9817/10000 compared with the signed table
+PASS
+Case 1 heat test:    88 pieces, 0 failures, max <= 11.993938454125794 (1.84s, 16 workers)
+Case 2 heat test:    13 pieces, 0 failures, max <= 11.831141008427512 (0.23s, 16 workers)
+Case 3 heat test:  1031 pieces, 0 failures, max <= 11.999953635556820 (4.85s, 16 workers)
+Case 4 heat test: 17742 pieces, 0 failures, max <= 11.999997780721201 (32.06s, 16 workers)
+Case 5 heat test:  1060 pieces, 0 failures, max <= 11.999033045050720 (4.53s, 16 workers)
+Case 6 heat test:   136 pieces, 0 failures, max <= 11.960042028071783 (2.66s, 16 workers)
+Case 7 heat test:    13 pieces, 0 failures, max <= 11.902514826080873 (0.23s, 16 workers)
+PASS: all 20083 pieces heat-verified bit-for-bit exact, global max <= 11.999997780721201 < 12

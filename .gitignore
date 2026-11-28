@@ -1,0 +1,35 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.thm
+*.toc
+*.vrb
+
+# Generated decay-rate CSV grids (reproducible via rate.jl and rate_lower.jl)
+QCLT-Codes/rate/*.csv
+
+# Keep archived Julia verification logs
+!QCLT-Codes/julia/logs/*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Archives and temporary files
+*.zip
+*.tar.gz
+*.tmp
+*~
+
+# Dotfiles (OS / editor / agent metadata)
+.*
+!.gitignore
