@@ -1,13 +1,13 @@
-# Heat-equation envelope bound for QCLT-Sharp (Appendix B, Lemma `lem: envelope`):
+# Heat-equation envelope bound for QCLT-Sharp-12 (Appendix B, Lemma `lem: envelope`):
 #   nu      : smoothing scale parameter (paper symbol: \nu)
 #   eps_idx : 100 * \epsilon in {0, 1, 2} for the terminal kernel p_0 - \epsilon d_y^4 p_0
-#   B_tuple : (kbar1, kbar2, kbar3, kbar0, c_val)
+#   B_tuple : (kbar1, kbar2, kbar3, kbar0, c0)
 #   E_tuple : (Wc, Sigma, L3_bar, two_kbar4, H_bar, H3_bar, xphi)
 #
 # Paper symbol correspondence:
 #   PREF[(j, m)] bounds N_{j,b} with b = m / 100, S_eps(eps_idx) bounds S_\epsilon,
 #   kbar7_bound bounds \bar k_7 (`eq: bound terminal`), and L_star_bound bounds
-#   max(L_*, sqrt(9 nu^2 / 8 + 4 w^2 c)) in `eq: distance scalar` and `eq: scalar verified`.
+#   max(L_*, sqrt(9 nu^2 / 8 + 4 a0^2 c0)) in `eq: distance scalar` and `eq: scalar verified`.
 
 @isdefined(Iv) || include(joinpath(@__DIR__, "interval.jl"))
 
@@ -196,9 +196,9 @@ function direct_joint(A::Iv, B::Iv, eps_idx::Int)
 end
 
 "Upper bound of the joint terminal correlation kbar_7 (`eq: bound terminal`)."
-function kbar7_bound(nu::Rat, kbar1::Iv, kbar2::Iv, c_val::Iv, Sigma::Iv, H_bar::Iv, xphi::Iv, b4::Iv, eps_idx::Int)
+function kbar7_bound(nu::Rat, kbar1::Iv, kbar2::Iv, c0::Iv, Sigma::Iv, H_bar::Iv, xphi::Iv, a5::Iv, eps_idx::Int)
     n1 = pt(PREF[(1, eps_idx)][1]); n2 = pt(PREF[(2, eps_idx)][1]); eps_val = Q(eps_idx, 100)
-    A = upper(c_val * Sigma * power(xphi, 1, 2) / nu); B = upper(2 * c_val * Sigma * b4 * H_bar / nu^2)
+    A = upper(c0 * Sigma * power(xphi, 1, 2) / nu); B = upper(2 * c0 * Sigma * a5 * H_bar / nu^2)
     naive = upper(kbar1 / nu * n1 + kbar2 / (2 * nu^2) * n2)
     overlap = upper(A * n1 + B * n2 - (2 - SQ2) * terminal_overlap(eps_idx) * imin(A, B))
     gauss = upper(power(A * A * (1 + 120 * eps_val * eps_val) + B * B * (2 + 720 * eps_val * eps_val), 1, 2))
@@ -207,21 +207,21 @@ function kbar7_bound(nu::Rat, kbar1::Iv, kbar2::Iv, c_val::Iv, Sigma::Iv, H_bar:
 end
 
 """
-Upper bound of max(L_*, sqrt(9 nu^2 / 8 + 4 w^2 c)) in `eq: scalar verified`.
-`B_tuple` = (kbar1, kbar2, kbar3, kbar0, c_val),
+Upper bound of max(L_*, sqrt(9 nu^2 / 8 + 4 a0^2 c0)) in `eq: scalar verified`.
+`B_tuple` = (kbar1, kbar2, kbar3, kbar0, c0),
 `E_tuple` = (Wc, Sigma, L3_bar, two_kbar4, H_bar, H3_bar, xphi).
 Returns nothing if a phase leaves the kernel table.
 """
-function L_star_bound(nu::Rat, B_tuple::NTuple{5,Iv}, E_tuple::NTuple{7,Iv}, eps_idx::Int, w::Iv, b4::Iv)
-    kbar1, kbar2, kbar3, kbar0, c_val = map(upper, B_tuple)
+function L_star_bound(nu::Rat, B_tuple::NTuple{5,Iv}, E_tuple::NTuple{7,Iv}, eps_idx::Int, a0::Iv, a5::Iv)
+    kbar1, kbar2, kbar3, kbar0, c0 = map(upper, B_tuple)
     Wc, Sigma, L3_bar, two_kbar4, H_bar, H3_bar, xphi = map(upper, E_tuple)
     result = prepare(nu, kbar0, eps_idx)
     result === nothing && return nothing
     norms, suffix, phase = result
     N = NTH
     H3 = kbar3 / nu; H4 = (kbar2 / 2 + 2 * kbar0 * kbar1) / nu^2; H5 = kbar0 * kbar2 / nu^3
-    coeffs = Dict(3 => two_kbar4 / (2 * nu), 4 => Wc * L3_bar / (2 * nu^2), 5 => c_val * Sigma * L3_bar / (2 * nu^3), 6 => c_val * Sigma * L3_bar * kbar0 / nu^4)
-    base = kbar7_bound(nu, kbar1, kbar2, c_val, Sigma, H_bar, xphi, b4, eps_idx) + nu * S_eps(eps_idx)
+    coeffs = Dict(3 => two_kbar4 / (2 * nu), 4 => Wc * L3_bar / (2 * nu^2), 5 => c0 * Sigma * L3_bar / (2 * nu^3), 6 => c0 * Sigma * L3_bar * kbar0 / nu^4)
+    base = kbar7_bound(nu, kbar1, kbar2, c0, Sigma, H_bar, xphi, a5, eps_idx) + nu * S_eps(eps_idx)
     corr(i) = begin
         s = Iv(0)
         for j in 3:6
@@ -232,7 +232,7 @@ function L_star_bound(nu::Rat, B_tuple::NTuple{5,Iv}, E_tuple::NTuple{7,Iv}, eps
     tail = Vector{Iv}(undef, N)
     for a in (N - 1):-1:1
         aa = Q(a, N)
-        boundary = c_val * Sigma * L3_bar * aa^3 / (2 * nu^3) * pt(norms[3][a])
+        boundary = c0 * Sigma * L3_bar * aa^3 / (2 * nu^3) * pt(norms[3][a])
         cost = upper(boundary + H3 * pt(suffix[3][a + 1]) - corr(a))
         tail[a] = a == N - 1 ? cost : imin(cost, tail[a + 1])
     end
@@ -251,6 +251,6 @@ function L_star_bound(nu::Rat, B_tuple::NTuple{5,Iv}, E_tuple::NTuple{7,Iv}, eps
         b = upper(v + tail[i + 1] + corr(i) + imax(bl, bh - (slope + s2) / N))
         out = imax(out, imin(a, b))
     end
-    short = upper(power(Q(9, 8) * nu * nu + 4 * w * w * c_val, 1, 2))
+    short = upper(power(Q(9, 8) * nu * nu + 4 * a0 * a0 * c0, 1, 2))
     upper(imax(out, short))
 end

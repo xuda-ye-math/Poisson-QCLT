@@ -40,11 +40,11 @@ fine table  j = 3  120 cells, 62 of them computed directly
 average of the prefix maximum over [0, 39/400], j = 2: 0.974250051 (constant 0.9817)
 TABLE21 and the constant 9817/10000 compared with the signed table
 PASS
-Case 1 heat test:    88 pieces, 0 failures, max <= 11.993938454125794 (1.84s, 16 workers)
-Case 2 heat test:    13 pieces, 0 failures, max <= 11.831141008427512 (0.23s, 16 workers)
-Case 3 heat test:  1031 pieces, 0 failures, max <= 11.999953635556820 (4.85s, 16 workers)
-Case 4 heat test: 17742 pieces, 0 failures, max <= 11.999997780721201 (32.06s, 16 workers)
-Case 5 heat test:  1060 pieces, 0 failures, max <= 11.999033045050720 (4.53s, 16 workers)
+Case 1 heat test:    88 pieces, 0 failures, max <= 11.993938454125794 (1.79s, 16 workers)
+Case 2 heat test:    13 pieces, 0 failures, max <= 11.831141008427512 (0.20s, 16 workers)
+Case 3 heat test:  1031 pieces, 0 failures, max <= 11.999953635556820 (4.98s, 16 workers)
+Case 4 heat test: 17742 pieces, 0 failures, max <= 11.999997780721201 (32.07s, 16 workers)
+Case 5 heat test:  1060 pieces, 0 failures, max <= 11.999033045050720 (4.60s, 16 workers)
 Case 6 heat test:   136 pieces, 0 failures, max <= 11.960042028071783 (2.66s, 16 workers)
-Case 7 heat test:    13 pieces, 0 failures, max <= 11.902514826080873 (0.23s, 16 workers)
+Case 7 heat test:    13 pieces, 0 failures, max <= 11.902514826080873 (0.25s, 16 workers)
 PASS: all 20083 pieces heat-verified bit-for-bit exact, global max <= 11.999997780721201 < 12

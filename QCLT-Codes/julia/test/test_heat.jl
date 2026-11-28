@@ -32,8 +32,8 @@ function run_heat_worker(cid::Int, lo::Int, hi::Int)
         x0 = prat(t[1]); x1 = prat(t[2]); nu = prat(t[13]); eps_idx = parse(Int, t[14]); bound = parse(BigInt, t[15])
         B = Tuple(Iv(v, v) for v in parse.(BigInt, split(parts[2])))
         E = Tuple(Iv(v, v) for v in parse.(BigInt, split(parts[3])))
-        w = upper(1 - iexp(-x1)); b4 = geom0(x0, x1).b4
-        ans = L_star_bound(nu, B, E, eps_idx, w, b4)
+        a0 = upper(1 - iexp(-x1)); a5 = geom0(x0, x1).a5
+        ans = L_star_bound(nu, B, E, eps_idx, a0, a5)
         val = (ans / (1 + x0)).h
         val > worst && (worst = val)
         (val != bound || bound >= 12 * S) && (nbad += 1)
@@ -57,8 +57,8 @@ function verify_case_heat(cid::Int, nworkers::Int)
             x0 = prat(t[1]); x1 = prat(t[2]); nu = prat(t[13]); eps_idx = parse(Int, t[14]); bound = parse(BigInt, t[15])
             B = Tuple(Iv(v, v) for v in parse.(BigInt, split(parts[2])))
             E = Tuple(Iv(v, v) for v in parse.(BigInt, split(parts[3])))
-            w = upper(1 - iexp(-x1)); b4 = geom0(x0, x1).b4
-            ans = L_star_bound(nu, B, E, eps_idx, w, b4)
+            a0 = upper(1 - iexp(-x1)); a5 = geom0(x0, x1).a5
+            ans = L_star_bound(nu, B, E, eps_idx, a0, a5)
             val = (ans / (1 + x0)).h
             val > worst && (worst = val)
             (val != bound || bound >= 12 * S) && (nbad += 1)

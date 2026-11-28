@@ -1,9 +1,9 @@
 # Numerical Verification and Figures for the Quantitative CLT Papers
 
-This directory (`QCLT-Codes/`) contains the companion code for the two papers on the quantitative central limit theorem for underdamped Langevin dynamics on complete Riemannian manifolds:
+This directory (`QCLT-Codes/`) contains the companion code for the papers on the quantitative central limit theorem for underdamped Langevin dynamics on complete Riemannian manifolds:
 
 - **`Paper/main.tex`**: Main paper establishing the $L^2(\mu)$ hypocoercive decay rate $\lambda$, asymptotic variance bounds, and quantitative CLT rate. The `rate/` directory computes and plots the decay rate $\lambda(K,\gamma)$ and its explicit lower bound.
-- **`Sharp/main.tex`**: Companion paper proving the explicit universal constant **$C = 12$** for the stationary quantitative CLT (Theorem 1), the extension to nonstationary initial laws in $L^{4/3}(\mu)$ with constant **$C = 18$** (Corollary 1, deduced analytically from Theorem 1), and sharpness for $K = 0$ (Lemmas 1–2). All mathematical derivations—including the auxiliary bounds used inside the verification scripts—are self-contained in Appendices A–F of `Sharp/main.tex`. The `julia/` directory verifies the reduced scalar inequality in Theorem 2 (Appendix E), with variable and function names aligned directly to the paper's notation (`Table~\ref{tab: map}`).
+- **`Sharp-12/main.tex`**: Companion paper (computer-assisted version) proving the explicit universal constant **$C = 12$** for the stationary quantitative CLT (Theorem 1), the extension to nonstationary initial laws in $L^{4/3}(\mu)$ with constant **$C = 18$** (Corollary 1, deduced analytically from Theorem 1), and sharpness for $K = 0$ (Lemmas 1–2). All mathematical derivations—including the auxiliary bounds used inside the verification scripts—are self-contained in Appendices A–F of `Sharp-12/main.tex`. The `julia/` directory verifies the reduced scalar inequality in Theorem 2 (Appendix F), with variable and function names aligned directly to the paper's notation (`Table~\ref{tab: map}`). (The purely analytic companion version `Sharp-82/main.tex`, with constant $C = 82$, requires no external verification.)
 
 ---
 
@@ -12,11 +12,11 @@ This directory (`QCLT-Codes/`) contains the companion code for the two papers on
 ```text
 QCLT-Codes/
 ├── README.md                              # Overview, directory map, verification summary, and usage
-├── julia/                                 # Parallel exact interval verification for QCLT-Sharp (Theorem 2)
+├── julia/                                 # Parallel exact interval verification for Sharp-12 (Theorem 2)
 │   ├── run_all.sh                         # One-command runner (JULIA_WORKERS=16, --heap-size-hint=512M, MALLOC_ARENA_MAX=2)
 │   ├── src/
 │   │   ├── interval.jl                    # Exact integer fixed-point interval arithmetic (S = 10^24, small-int Iv reuse)
-│   │   ├── geometry.jl                    # Geometry constants (z, w, b0, b3, b4, b5) on log(alpha) intervals
+│   │   ├── geometry.jl                    # Geometry constants (inv_a, a0, a1, a4, a5, a6) on log(alpha) intervals
 │   │   ├── coefficients.jl                # Bound functions (kbar, lbar, qstar, D_cap, M_n, ell_bar, H_bar, L3_bar, Sigma, Upsilon_qg)
 │   │   ├── heat.jl                        # Heat-equation envelope (S_eps, kbar7_bound, L_star_bound)
 │   │   ├── tail.jl                        # Case 8 (log(alpha) > 14: tail_bounds, tail_envelope, 52 finite intervals + n >= 85)
@@ -29,7 +29,7 @@ QCLT-Codes/
 │   │   └── test_heat.jl                   # Parallel exact Iv check of L_star_bound across all 20,083 pieces
 │   ├── data/                              # Certified tables, rational moment certificates, Cases 1..7 pieces, tail.txt
 │   └── logs/                              # Archived full-suite logs (unit_tests.log, verify_all.log, verify_all_summary.txt, sha256.txt)
-└── rate/                                  # Decay-rate grids and figure generation for QCLT-Manifold (Theorem 1)
+└── rate/                                  # Decay-rate grids and figure generation for Paper (Theorem 1)
     ├── rate.jl                            # Computes lambda(K, gamma) and optimal gamma on a 401 x 401 grid
     ├── rate_lower.jl                      # Computes explicit lower bound on lambda(K, gamma) on the same grid
     ├── plot_rate.py                       # Generates rate.pdf / rate.png from the CSV grids
@@ -70,9 +70,9 @@ python3 plot_rate.py
 
 ---
 
-## Verification Summary (`QCLT-Sharp`, Theorem 2)
+## Verification Summary (`Sharp-12`, Theorem 2)
 
-All scalar evaluations in `src/` and all unit tests except `test_kernel_tables.jl` use exact `BigInt` / `Rational{BigInt}` arithmetic with zero floating-point operations; `test_kernel_tables.jl` checks the three precomputed kernel $L^1$ tables in `Float64` using trapezoid quadrature with explicit analytic error bounds and a per-node rounding allowance of $10^{-9}$ (passing at refinement level 1 with relative margin $\ge 1.52 \times 10^{-4}$). All decimal upper bounds below are exact 15-decimal upward-rounded ceilings of the certified $10^{24}$-scaled fixed-point ratios, matching Tables 2–3 and Theorem 2 of `QCLT-Sharp/main.tex`.
+All scalar evaluations in `src/` and all unit tests except `test_kernel_tables.jl` use exact `BigInt` / `Rational{BigInt}` arithmetic with zero floating-point operations; `test_kernel_tables.jl` checks the three precomputed kernel $L^1$ tables in `Float64` using trapezoid quadrature with explicit analytic error bounds and a per-node rounding allowance of $10^{-9}$ (passing at refinement level 1 with relative margin $\ge 1.52 \times 10^{-4}$). All decimal upper bounds below are exact 15-decimal upward-rounded ceilings of the certified $10^{24}$-scaled fixed-point ratios, matching Tables 2–3 and Theorem 2 of `Sharp-12/main.tex`.
 
 ### Prerequisite Unit Tests (`julia/logs/unit_tests.log`)
 

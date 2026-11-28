@@ -1,0 +1,1200 @@
+\documentclass{article}
+
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage[amsmath,thmmarks,framed]{ntheorem}
+\usepackage{authblk}
+\usepackage{xcolor}
+\definecolor{darkgreen}{rgb}{0.0,0.5,0.0}
+
+\usepackage[colorlinks,linkcolor=red,citecolor=darkgreen,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={Sharp and Explicit Bound in Central Limit Theorem for Underdamped Langevin Dynamics}
+}
+\usepackage[numbers,square,comma,sort&compress]{natbib}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\ }{\hfill$\square$\par\medskip}
+
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+\newcommand{\D}{\mathrm{d}}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\Ric}{\mathrm{Ric}}
+
+\numberwithin{equation}{section}
+
+\title{Sharp and Explicit Bound in Central Limit Theorem for Underdamped Langevin Dynamics}
+\author[1]{Xuda Ye}
+\author[2]{Yuliang Wang}
+\author[3]{Zhihan Zhang}
+\affil[1]{Department of Mathematics, Purdue University, West Lafayette, IN 47907, USA}
+\affil[2]{Department of Mathematics, Duke University, Durham, NC 27708, USA}
+\affil[3]{Department of Computer Science and Operations Research, Universit\'e de Montr\'eal, Montr\'eal, QC H3T 1N8, Canada}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish a sharp and explicit quantitative central limit theorem for the stationary underdamped Langevin dynamics with damping rate $\gamma > 0$ and smooth potential $U$ on a complete Riemannian manifold $\mathcal X$. Under a Poincar\'e inequality with optimal constant $m^{-1}$ and a lower bound $-K \Le 0$ on the sum of the Ricci curvature and $\nabla^2 U$, for every $f \in C^1(\mathcal X)$ with bounded gradient, the Wasserstein-1 distance $\mathbb W(f,t)$ between the law of the normalized time average over $[0,t]$ and its Gaussian limit $\mathcal N(0,\sigma_f^2)$ satisfies
+\begin{equation*}
+    \mathbb W(f,t) \Le \frac{82 ( \gamma + \sqrt m + \sqrt K )^2}{m^{\frac32}\gamma} \Bigl( 1 + \log\frac{\gamma + \sqrt m + \sqrt K}{\gamma} \Bigr) \frac{\norm{\nabla f}_\infty}{\sqrt t} , \qquad \forall t > 0 .
+\end{equation*}
+For $K = 0$, the dependence on $\gamma$ and $m$ is sharp: the quadratic potential $U(x) = \frac m2 |x|^2$ on $\mathbb R^d$ matches the algebraic prefactor up to universal constants, whereas a warped-product manifold forces the logarithmic factor.
+
+\medskip
+\noindent\textbf{Keywords:} underdamped Langevin dynamics, quantitative central limit theorem, Wasserstein-1 distance, Poisson equation, Riemannian manifold.
+
+\smallskip
+\noindent\textbf{MSC 2020:} 60F05, 60J60, 58J65, 47D07.
+\end{abstract}
+
+\section{Introduction}
+\label{sec: intro}
+
+Let $\mathcal X$ be a complete, connected, and oriented Riemannian manifold of dimension $d \Ge 1$ without boundary and with tangent bundle $T\mathcal X$. Given a smooth potential function $U \in C^\infty(\mathcal X)$ and a damping rate $\gamma > 0$, the underdamped Langevin dynamics \citep{jorgensen1978construction, grothaus2020hypocoercivity, eberle2026space} is the diffusion process $Z_t = (X_t, V_t)$ on $T\mathcal X$ solving
+\begin{equation}
+    \D X_t = V_t \,\D t , \qquad
+    \D V_t = -\bigl( \nabla U(X_t) + \gamma V_t \bigr)\,\D t + \sqrt{2\gamma}\,\D B_t ,
+    \label{eq: uld}
+\end{equation}
+where $X_t \in \mathcal X$ is the position, $V_t \in T_{X_t}\mathcal X$ is the velocity, and $(B_t)_{t \Ge 0}$ is a Brownian motion in the tangent spaces $T_{X_t}\mathcal X$. The dynamics \eqref{eq: uld} leaves invariant the Boltzmann distribution
+\begin{equation}
+    \mu(\D x\D v) \propto \exp\Bigl( -U(x) - \frac12 |v|^2 \Bigr)\,\D x\D v , \qquad x \in \mathcal X , \quad v \in T_x\mathcal X ,
+    \label{eq: boltzmann}
+\end{equation}
+where $\D x$ is the Riemannian volume of $\mathcal X$ and $\D v$ is the Lebesgue measure of $T_x\mathcal X$. The position marginal of \eqref{eq: boltzmann} is $\bar\mu(\D x) \propto e^{-U(x)}\,\D x$, and the expectation of a function $\psi$ under $\mu$ is
+\begin{equation*}
+    \mu(\psi) := \int_{T\mathcal X} \psi(x,v)\,\mu(\D x\D v) .
+\end{equation*}
+
+Let $\mathcal L$ be the generator of \eqref{eq: uld} and $(e^{t\mathcal L})_{t \Ge 0}$ be the associated semigroup in $L^2(\mu)$. Given $f \in C^1(\mathcal X)$ with bounded gradient $\norm{\nabla f}_\infty < \infty$, where $\norm{\nabla f}_\infty := \sup_{x \in \mathcal X} |\nabla f(x)|$, we define the Poisson solution $\phi$ of $\mathcal L\phi = \mu(f) - f$ and the asymptotic variance $\sigma_f^2$ of $f$ by
+\begin{equation}
+    \phi := \int_0^\infty \bigl( e^{t\mathcal L}f - \mu(f) \bigr)\,\D t , \qquad
+    \sigma_f^2 := 2\gamma\, \mu\bigl( |\nabla_v\phi|^2 \bigr) ,
+    \label{eq: asymptotic variance}
+\end{equation}
+where $\nabla_v$ denotes the velocity gradient. Along the stationary dynamics with $Z_0 \sim \mu$, It\^o's formula yields the martingale decomposition \citep{kipnis1986central, komorowski2012fluctuations}
+\begin{equation}
+    \int_0^t \bigl( f(X_s) - \mu(f) \bigr)\,\D s = \phi(Z_0) - \phi(Z_t) + \sqrt{2\gamma}\int_0^t \nabla_v\phi(Z_s)\cdot \D B_s .
+    \label{eq: poisson decomposition}
+\end{equation}
+The decomposition \eqref{eq: poisson decomposition} underlies the classical central limit theorem \citep{bhattacharya1982functional, cattiaux2012central, komorowski2012central}
+\begin{equation}
+    \frac{1}{\sqrt t} \int_0^t \bigl( f(X_s) - \mu(f) \bigr)\,\D s \xrightarrow{d} \mathcal N(0, \sigma_f^2) , \qquad t \to \infty .
+    \label{eq: clt convergence}
+\end{equation}
+To quantify the convergence \eqref{eq: clt convergence}, let $\mathbb W(f,t)$ denote the Wasserstein-1 distance between the law of the normalized time average and its Gaussian limit:
+\begin{equation}
+    \mathbb W(f,t) := \mathcal W_1\biggl( \mathrm{Law}\Bigl( \frac{1}{\sqrt t} \int_0^t \bigl( f(X_s) - \mu(f) \bigr)\,\D s \Bigr) , \mathcal N(0, \sigma_f^2) \biggr) .
+    \label{eq: wasserstein}
+\end{equation}
+
+Let $\Ric$ denote the Ricci curvature of $\mathcal X$. Under $\Ric + \nabla^2 U \Ge -K$ with $K \Ge 0$ and a Poincar\'e inequality with optimal constant $m^{-1} > 0$, \citet[Theorem~7]{ye2026asymptotic} proved
+\begin{equation*}
+    \mathbb W(f,t) \Le \frac{C ( \gamma + \sqrt m + \sqrt K )^2}{m^{\frac32}\gamma} \Bigl( 1 + \log\frac{\gamma + \sqrt m + \sqrt K}{\gamma} \Bigr) \frac{\norm{\nabla f}_\infty}{\sqrt t} , \qquad \forall t > 0 .
+\end{equation*}
+Here $C$ is an unspecified universal constant independent of $d$ and $\sigma_f^2$.
+
+The present paper refines Theorem~7 of \citep{ye2026asymptotic} by a self-contained analytic proof and investigates sharpness and extensions. Theorem~\ref{thm: clt} establishes this bound with the explicit universal constant $C = 82$, and Corollary~\ref{cor: initial} extends it to nonstationary initial distributions with density in $L^{\frac43}(\mu)$ with constant $88$. When $K = 0$, Lemmas~\ref{lem: quadratic clt} and~\ref{lem: logarithm} prove sharpness in $\gamma$ and $m$: the logarithmic factor can be removed for the quadratic potential on $\mathbb R^d$, whereas it is necessary on a warped-product manifold. In the formal large-damping limit $\gamma \to \infty$, Theorem~\ref{thm: clt} yields a bound with the same constant $82$ for the overdamped Langevin dynamics, whose $m^{-\frac32}$ scaling matches the quadratic lower bound.
+
+The paper is organized as follows. Section~\ref{sec: setting} fixes the notations and assumptions. Section~\ref{sec: results} states the main results. Section~\ref{sec: overview} outlines the proof and summarizes the auxiliary notation. Section~\ref{sec: conclusion} concludes. The appendices prove the results of Section~\ref{sec: results}.
+
+\section{Notations and assumptions}
+\label{sec: setting}
+
+We adopt the geometric and probabilistic notation of \citep[Sections~3--4]{ye2026asymptotic}. On any smooth manifold $\mathcal M$, we write $C^k(\mathcal M)$ and $C^\infty(\mathcal M)$ for the spaces of $k$-times continuously differentiable and smooth real-valued functions. For $p \Ge 1$, $L^p(\mu)$ and $L^\infty(\mu)$ denote the Lebesgue spaces of functions and vector fields on $T\mathcal X$, and $L^p(\bar\mu)$ denotes the subspace depending only on the position $x \in \mathcal X$. For $\psi \in L^p(\mu)$, we set
+\begin{equation*}
+    \norm{\psi}_{L^p(\mu)} := \mu\bigl( |\psi|^p \bigr)^{\frac1p} , \qquad
+    \norm{\psi} := \norm{\psi}_{L^2(\mu)} ,
+\end{equation*}
+and let $\mathcal W_1$ denote the Wasserstein-1 distance on $\mathbb R$. The Gaussian distribution $\mathcal N(0,\sigma^2)$ with $\sigma = 0$ denotes the point mass at $0$. Define the overdamped diffusion operator on $\mathcal X$ by
+\begin{equation}
+    \bar{\mathcal L} := \Delta - \nabla U \cdot \nabla .
+    \label{eq: overdamped gen}
+\end{equation}
+The letter $C$ denotes a positive universal constant that may change from line to line and depends on none of $d$, $m$, $K$, $\gamma$, $f$, or $t$.
+
+We impose three standing assumptions on $\mathcal X$ and $U$. The first assumption concerns the manifold.
+
+\begin{assumption}[manifold]
+\label{ass: manifold}
+    The manifold $\mathcal X$ is a complete, connected, and oriented Riemannian manifold of dimension $d \Ge 1$ without boundary.
+\end{assumption}
+
+The second assumption concerns the curvature and the potential.
+
+\begin{assumption}[curvature]
+\label{ass: curvature}
+    Let $K \Ge 0$. The potential $U \in C^\infty(\mathcal X)$ is bounded from below and satisfies
+    \begin{equation}
+        w \cdot \bigl( \Ric + \nabla^2 U \bigr)(x)\, w \Ge -K |w|^2 , \qquad \forall x \in \mathcal X ,\quad w \in T_x\mathcal X .
+        \label{eq: curvature}
+    \end{equation}
+\end{assumption}
+
+The third assumption concerns the position marginal $\bar\mu$.
+
+\begin{assumption}[Poincar\'e]
+\label{ass: poincare}
+    Let $m > 0$. The density $e^{-U}$ is integrable with respect to the Riemannian volume of $\mathcal X$, and every $g \in C^1(\mathcal X)$ with $\nabla g \in L^2(\bar\mu)$ satisfies
+    \begin{equation}
+        \mu\bigl( (g - \mu(g))^2 \bigr) \Le \frac1m\, \mu\bigl( |\nabla g|^2 \bigr) .
+        \label{eq: poincare}
+    \end{equation}
+    Here $m^{-1}$ is optimal in \eqref{eq: poincare}, so $m$ is the spectral gap of $-\bar{\mathcal L}$, which has discrete spectrum in $L^2(\bar\mu)$.
+\end{assumption}
+
+Under Assumptions~\ref{ass: manifold}--\ref{ass: poincare}, the dynamics \eqref{eq: uld} is well posed for every $\gamma > 0$, the Boltzmann distribution $\mu$ is invariant, and the generator $\mathcal L$ defines a contraction semigroup $(e^{t\mathcal L})_{t \Ge 0}$ in $L^2(\mu)$. Unless another initial distribution is stated, $Z_0 \sim \mu$ is independent of $(B_t)_{t \Ge 0}$. By \eqref{eq: poincare} and \citep[Theorem~2]{ye2026asymptotic}, any $f \in C^1(\mathcal X)$ with $\norm{\nabla f}_\infty < \infty$ belongs to $L^2(\bar\mu)$, its Poisson integral \eqref{eq: asymptotic variance} converges in $L^2(\mu)$, and $\nabla_v\phi \in L^2(\mu)$. Throughout the remainder of the paper, Assumptions~\ref{ass: manifold}--\ref{ass: poincare} hold, and we do not repeat them in individual statements.
+
+\section{Main results}
+\label{sec: results}
+
+This section presents our main theorems and sharpness results. Section~\ref{sec: results clt} states the explicit quantitative central limit theorem with constant $82$ for the stationary dynamics. Section~\ref{sec: results initial} extends the estimate to nonstationary initial laws with constant $88$. Section~\ref{sec: results sharp} establishes the sharpness of the dependence on $\gamma$ and $m$ and the necessity of the logarithmic factor for $K = 0$. Section~\ref{sec: results overdamped} derives the formal overdamped limit as $\gamma \to \infty$. Table~\ref{tab: proofs} summarizes where each result is proved in the appendices.
+
+\begin{table}[!htb]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{section} & \textbf{appendix} & \textbf{results} \\
+\midrule
+Section~\ref{sec: results clt} & Appendix~\ref{app: clt proof} & Theorem~\ref{thm: clt} \\
+Section~\ref{sec: results initial} & Appendix~\ref{app: clt proof} & Corollary~\ref{cor: initial} \\
+Section~\ref{sec: results sharp} & Appendix~\ref{app: sharpness} & Lemmas~\ref{lem: quadratic clt} and~\ref{lem: logarithm} \\
+\bottomrule
+\end{tabular}
+\caption{Main results of Section~\ref{sec: results} and the appendices containing their proofs.}
+\label{tab: proofs}
+\end{table}
+
+\subsection{Explicit bound for the stationary dynamics}
+\label{sec: results clt}
+
+Define the dimensionless parameter
+\begin{equation}
+    \alpha := \frac{\gamma + \sqrt m + \sqrt K}{\gamma} > 1 .
+    \label{eq: ratio}
+\end{equation}
+Theorem~\ref{thm: clt} sharpens Theorem~7 of \citep{ye2026asymptotic} with the explicit universal constant $82$ via an analytic proof.
+
+\begin{theorem}
+\label{thm: clt}
+    Let $\gamma > 0$ and $f \in C^1(\mathcal X)$ with $\norm{\nabla f}_\infty < \infty$. Then, with $\alpha$ in \eqref{eq: ratio},
+    \begin{equation}
+        \mathbb W(f,t) \Le \frac{82 \gamma \alpha^2}{m^{\frac32}} ( 1 + \log\alpha ) \frac{\norm{\nabla f}_\infty}{\sqrt t} , \qquad \forall t > 0 .
+        \label{eq: clt}
+    \end{equation}
+\end{theorem}
+
+The bound \eqref{eq: clt} holds for every $t > 0$ and every $f \in C^1(\mathcal X)$ with bounded gradient. It is independent of the dimension $d$ and requires no lower bound on the asymptotic variance $\sigma_f^2$; when $f$ is constant, both sides vanish. When $K = 0$, such as for any convex potential on $\mathbb R^d$ or for $U = 0$ on a manifold of nonnegative Ricci curvature, we have $\alpha = (\gamma + \sqrt m)/\gamma$ and \eqref{eq: clt} simplifies to
+\begin{equation}
+    \mathbb W(f,t) \Le \frac{82 ( \gamma + \sqrt m )^2}{m^{\frac32}\gamma} \Bigl( 1 + \log\frac{\gamma + \sqrt m}{\gamma} \Bigr) \frac{\norm{\nabla f}_\infty}{\sqrt t} , \qquad \forall t > 0 .
+    \label{eq: clt convex}
+\end{equation}
+At the critically damped rate $\gamma = \sqrt m$, where the $L^2(\mu)$ mixing time \citep{cao2023explicit} and normalized asymptotic variance \citep{ye2026asymptotic} attain their optimal order $m^{-\frac12}$, we have $\alpha = 2$ and $328(1 + \log 2) < 556$, so \eqref{eq: clt convex} gives
+\begin{equation*}
+    \mathbb W(f,t) \Le \frac{556}{m} \frac{\norm{\nabla f}_\infty}{\sqrt t} , \qquad \forall t > 0 .
+\end{equation*}
+Section~5.5 of \citep{ye2026asymptotic} compares the rate $t^{-\frac12}$ with related quantitative central limit theorems.
+
+\subsection{Nonstationary initial distribution}
+\label{sec: results initial}
+
+In practical sampling and ergodic averaging, the dynamics rarely starts from the exact invariant measure $\mu$. For an arbitrary probability distribution $\mu_0$ on $T\mathcal X$, write $\mathbb W(\mu_0, f, t)$ for the Wasserstein-1 distance \eqref{eq: wasserstein} when $Z_0 \sim \mu_0$ is independent of $(B_t)_{t \Ge 0}$. Corollary~\ref{cor: initial} shows that Theorem~\ref{thm: clt} carries over to any initial law with density in $L^{\frac43}(\mu)$ at the cost of increasing the universal constant from $82$ to $88$.
+
+\begin{corollary}
+\label{cor: initial}
+    Let $\gamma > 0$, $f \in C^1(\mathcal X)$ with $\norm{\nabla f}_\infty < \infty$, and let $\mu_0$ be a probability distribution on $T\mathcal X$ that is absolutely continuous with respect to $\mu$ with $\frac{\D\mu_0}{\D\mu} \in L^{\frac43}(\mu)$. Then, with $\alpha$ in \eqref{eq: ratio},
+    \begin{equation}
+        \mathbb W(\mu_0,f,t) \Le \frac{88 \gamma \alpha^2}{m^{\frac32}} ( 1 + \log\alpha ) \Bigl\lVert \frac{\D\mu_0}{\D\mu} \Bigr\rVert_{L^{\frac43}(\mu)} \frac{\norm{\nabla f}_\infty}{\sqrt t} , \qquad \forall t > 0 .
+        \label{eq: clt initial}
+    \end{equation}
+\end{corollary}
+
+The proof of Corollary~\ref{cor: initial} handles the nonstationary initial distribution by a time-reversal argument. Reversing time and negating the velocity preserves the law of the stationary trajectory $(Z_s)_{0 \Le s \Le t}$ and leaves the time average of $f(X_s)$ over $[0,t]$ unchanged. This symmetry moves $(\D\mu_0/\D\mu)(Z_0) - 1$ to time $t$, where its covariance with any Lipschitz function of the time integral is bounded by H\"older's inequality with exponents $4$ and $\frac43$. In particular, \eqref{eq: clt initial} requires only an $L^{\frac43}(\mu)$ density bound rather than the stronger $L^2(\mu)$ condition common in hypocoercive estimates. When $\mu_0 = \mu$, the $L^{\frac43}(\mu)$ norm of $\D\mu_0/\D\mu$ equals $1$.
+
+\subsection{Sharpness and necessity of the logarithm}
+\label{sec: results sharp}
+
+We next examine the sharpness of \eqref{eq: clt convex} in $\gamma$ and $m$ when $K = 0$. Our first result analyzes the quadratic potential $U(x) = \frac m2 |x|^2$ on $\mathbb R^d$.
+
+\begin{lemma}
+\label{lem: quadratic clt}
+    Let $\mathcal X = \mathbb R^d$ with $d \Ge 1$ and $U(x) = \frac m2 |x|^2$ with $m > 0$, and let $\gamma > 0$. Over all nonconstant $f \in C^1(\mathcal X)$ with $\norm{\nabla f}_\infty < \infty$,
+    \begin{equation}
+        \frac{( \gamma + \sqrt m )^2}{40 m^{\frac32} \gamma} \Le \sup_{f} \sup_{t > 0} \frac{\sqrt t\, \mathbb W(f,t)}{\norm{\nabla f}_\infty} \Le \frac{C ( \gamma + \sqrt m )^2}{m^{\frac32} \gamma} .
+        \label{eq: quadratic clt}
+    \end{equation}
+\end{lemma}
+
+Lemma~\ref{lem: quadratic clt} shows that the prefactor $(\gamma + \sqrt m)^2/(m^{\frac32}\gamma)$ in \eqref{eq: clt convex} is sharp in both the underdamped regime $\gamma \ll \sqrt m$, where it scales as $m^{-\frac12}\gamma^{-1}$, and the overdamped regime $\gamma \gg \sqrt m$, where it scales as $m^{-\frac32}\gamma$. Moreover, for the quadratic potential, the logarithmic factor in \eqref{eq: clt convex} is absent. Linearity of \eqref{eq: uld} gives a uniform bound on $\nabla_v\phi$, which eliminates the logarithmic factor.
+
+Lemma~\ref{lem: logarithm} shows that under Assumptions~\ref{ass: manifold}--\ref{ass: poincare} with $K = 0$, the logarithmic factor in \eqref{eq: clt convex} cannot be removed when $\gamma \ll \sqrt m$.
+
+\begin{lemma}
+\label{lem: logarithm}
+    There is a universal constant $C > 0$ such that, for every $m > 0$ and $\gamma > 0$, there exist a manifold $\mathcal X$ and a potential $U$ satisfying Assumptions~\ref{ass: manifold}--\ref{ass: poincare} with $K = 0$ and spectral gap $m$, and a function $f \in C^1(\mathcal X)$ with $\norm{\nabla f}_\infty = 1$, such that
+    \begin{equation}
+        \sup_{t > 0} \sqrt t\, \mathbb W(f,t) \Ge \frac{( \gamma + \sqrt m )^2}{C m^{\frac32} \gamma} \Bigl( 1 + \log\frac{\gamma + \sqrt m}{\gamma} \Bigr) .
+        \label{eq: logarithm}
+    \end{equation}
+\end{lemma}
+
+When $\gamma \ll \sqrt m$ and $m = 1$, we take $\mathcal X = \mathbb R \times \mathbb S^{d-1}$ with coordinate $y \in \mathbb R$ and a fixed integer $d \Ge 3$. We equip $\mathcal X$ with a warped-product metric whose spherical radius shrinks near $|y| = R$ for $R$ of order $\log(\gamma^{-1})$, paired with a compensating local decrease in $U$. The smaller spherical volume cancels this decrease of $U$ in the marginal density of $\bar\mu$ and keeps the spectral gap of order $1$. Meanwhile, the positive curvature of the small sphere $\mathbb S^{d-1}$ compensates for the negative Hessian of $U$ so that $\Ric + \nabla^2 U \Ge 0$. For small $\gamma$, trajectories stay near $|y| = R$ for time of order $\gamma^{-1}$, which increases the asymptotic variance of the radial coordinate and yields the $\log(\gamma^{-1})$ factor in \eqref{eq: logarithm}.
+
+\subsection{Formal limit of large damping}
+\label{sec: results overdamped}
+
+As $\gamma \to \infty$, the position process $(X_{\gamma t})_{t \Ge 0}$ of \eqref{eq: uld} converges formally to the stationary overdamped Langevin dynamics $(\bar X_t)_{t \Ge 0}$ on $\mathcal X$ with generator $\bar{\mathcal L}$ in \eqref{eq: overdamped gen} and invariant distribution $\bar\mu$. Under this rescaling,
+\begin{equation*}
+    \frac{1}{\sqrt{\gamma t}}\int_0^{\gamma t} \bigl( f(X_s) - \mu(f) \bigr)\,\D s = \sqrt{\frac{\gamma}{t}}\int_0^t \bigl( f(X_{\gamma r}) - \mu(f) \bigr)\,\D r ,
+\end{equation*}
+and $\gamma^{-1}\sigma_f^2$ converges formally to the overdamped asymptotic variance
+\begin{equation*}
+    \bar\sigma_f^2 := 2\int_0^\infty \mu\bigl( (f - \mu(f)) e^{t\bar{\mathcal L}} f \bigr)\,\D t .
+\end{equation*}
+Write $\bar{\mathbb W}(f,t)$ for the Wasserstein-1 distance \eqref{eq: wasserstein} with $(\bar X_s)_{s \Ge 0}$ and $\bar\sigma_f^2$ in place of $(X_s)_{s \Ge 0}$ and $\sigma_f^2$. Since $\alpha \to 1$ as $\gamma \to \infty$ by \eqref{eq: ratio}, evaluating \eqref{eq: clt} at $\gamma t$ and dividing by $\sqrt\gamma$ gives the formal overdamped bound
+\begin{equation}
+    \bar{\mathbb W}(f,t) \Le \frac{82}{m^{\frac32}} \frac{\norm{\nabla f}_\infty}{\sqrt t} , \qquad \forall t > 0 .
+    \label{eq: overdamped clt}
+\end{equation}
+The curvature lower bound $K$ disappears in the large-damping limit \eqref{eq: overdamped clt}, leaving only the spectral gap $m$ of $\bar{\mathcal L}$. Moreover, taking $\gamma \to \infty$ in the lower bound of \eqref{eq: quadratic clt} in Lemma~\ref{lem: quadratic clt} gives a matching formal lower bound with constant $\frac{1}{40}$ for the quadratic potential on $\mathbb R^d$.
+
+\section{Overview of the proof}
+\label{sec: overview}
+
+We outline the three steps in Appendices~\ref{app: tools}--\ref{app: clt proof} that prove Theorem~\ref{thm: clt} with the explicit constant $82$ without computer assistance. The proof tracks every constant explicitly in the framework of \citep{ye2026asymptotic} and closes the Wasserstein-1 estimate analytically through a Gaussian heat-equation comparison. Table~\ref{tab: symbols} summarizes the main auxiliary symbols used in Appendix~\ref{app: clt proof}.
+
+In Appendix~\ref{app: moments}, we normalize the parameters as in Appendix~E of \citep{ye2026asymptotic}. Assuming $\mu(f) = 0$ and $\sigma_f > 0$, we introduce the reference rate, distance scale, centered time integral, and normalized asymptotic variance
+\begin{equation*}
+    \lambda_0 = \frac{m}{\gamma\alpha^2} , \qquad
+    \mathfrak D_0 = \frac{\norm{\nabla f}_\infty}{\lambda_0\sqrt m} = \frac{\gamma\alpha^2}{m^{\frac32}}\norm{\nabla f}_\infty , \qquad
+    S_t = \int_0^t f(X_s)\,\D s , \qquad
+    c_0 = \frac{\sigma_f^2}{\lambda_0 \mathfrak D_0^2} .
+\end{equation*}
+For an even integer $p \Ge 4$, we introduce the moment factor $M$, the second Poisson solution $\Phi_2$, and the third-order coefficient $F_2$:
+\begin{equation*}
+    \Phi_2 = \int_0^\infty e^{r\mathcal L}(2\phi f - \sigma_f^2)\,\D r , \qquad
+    F_2 = \Phi_2 f - \sigma_f^2\phi .
+\end{equation*}
+Lemma~\ref{lem: moments} combines the Poincar\'e inequality \eqref{eq: poincare}, Lemmas~9 and~12 of \citep{ye2026asymptotic}, and velocity reversal to bound $\norm{f}_{L^p(\mu)}$, $\norm{\phi f}_{L^2(\mu)}$, $\norm{\Phi_2}_{L^2(\mu)}$, and $|\mu(F_2)|$ in terms of $M$.
+
+In Appendix~\ref{app: increments}, we bound the correlation between any $1$-Lipschitz function $G(S_s)$ and $\psi(Z_s) - \mu(\psi)$. Lemma~\ref{lem: decorrelation} first proves an $L^{\frac43}(\mu)$ correlation bound for Corollary~\ref{cor: initial}. It then partitions $[0,s]$ into time blocks of length $2/\lambda$, where $\lambda$ is the $L^2(\mu)$ decay rate recalled in Appendix~\ref{app: tools}, to obtain an $L^{\frac{2p}{p+2}}(\mu)$ correlation bound with an explicit prefactor $T_p$.
+
+Finally, in Appendix~\ref{app: comparison}, we compare $\mathbb E[\ell(S_t)]$ with $\mathbb E[\ell(\sigma_f\sqrt t\,\chi)]$ for any $1$-Lipschitz function $\ell$ and $\chi \sim \mathcal N(0,1)$ independent of the dynamics, via Kantorovich--Rubinstein duality \citep[Theorem~1.14]{villani2021topics}. Defining the Gaussian smoothing $\Psi(s,y) = \mathbb E[\ell(y + \sigma_f\sqrt{t-s}\,\chi)]$ on $[0, s_0]$ with $\sigma_f\sqrt{t - s_0} = 4 M \mathfrak D_0$, we apply It\^o's formula to $\Psi(s,S_s)$, $\phi(Z_s)\partial_y\Psi(s,S_s)$, and $\frac12\Phi_2(Z_s)\partial_y^2\Psi(s,S_s)$. The first- and second-order terms cancel, and Lemma~\ref{lem: decorrelation} bounds the centered third-order term. Controlling the nonzero mean $\mu(F_2)$ in terms of the running supremum $\mathbb W^*(f,t) = \sup_{0 < s \Le t}\sqrt s\,\mathbb W(f,s)$ yields, with an explicit constant $J_p$,
+\begin{equation*}
+    \sqrt t\,\mathbb W(f,t) \Le \biggl( J_p + \frac{97}{50}\log\max\Bigl( 1,\, \frac{2\mathbb W^*(f,t)}{5 M \mathfrak D_0} \Bigr) \biggr) M \mathfrak D_0 .
+\end{equation*}
+Choosing $p$ explicitly on the three ranges $1 < \alpha \Le e^{\frac12}$, $e^{\frac12} < \alpha \Le e^2$, and $\alpha > e^2$ closes this inequality analytically and yields $\mathbb W^*(f,t) \Le 82(1 + \log\alpha) \mathfrak D_0$.
+
+\begin{table}[!htb]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{symbols} & \textbf{role in Appendix~\ref{app: clt proof}} \\
+\midrule
+$\alpha, \lambda_0, \mathfrak D_0, c_0$ & dimensionless ratio, reference rate, distance scale, and normalized variance \\
+$p, M$ & moment exponent and moment factor \\
+$\Phi_2, F_2$ & second Poisson solution and third-order coefficient \\
+$T_p, J_p$ & block-sum prefactor and heat-equation error constant \\
+$\mathbb W^*(f,t), \Psi$ & running Wasserstein-1 supremum and Gaussian smoothing function \\
+\bottomrule
+\end{tabular}
+\caption{Main auxiliary symbols used in Appendix~\ref{app: clt proof}.}
+\label{tab: symbols}
+\end{table}
+
+\section{Conclusion}
+\label{sec: conclusion}
+
+This paper complements \citet{ye2026asymptotic} by establishing explicit constants and sharpness results for the quantitative central limit theorem of the underdamped Langevin dynamics on complete Riemannian manifolds. Theorem~\ref{thm: clt} establishes the explicit constant $82$ for stationary trajectories, and Corollary~\ref{cor: initial} extends the bound to nonstationary initial laws in $L^{\frac43}(\mu)$ with constant $88$. For $K = 0$, Lemmas~\ref{lem: quadratic clt} and~\ref{lem: logarithm} prove that the scaling in $\gamma$ and $m$ is sharp and that the logarithmic factor in \eqref{eq: clt convex} cannot be omitted in general when $\Ric + \nabla^2 U \Ge 0$.
+
+Several open questions remain. Because Lemma~\ref{lem: logarithm} uses a warped-product manifold, it is unknown whether the logarithmic factor in \eqref{eq: clt convex} can be removed for every convex potential $U$ on $\mathbb R^d$. For the overdamped generator $\bar{\mathcal L}$, proving \eqref{eq: overdamped clt} directly and narrowing the optimal constant between $\frac{1}{40}$ and $82$ are also open. Another direction is to extend Theorem~\ref{thm: clt} and Corollary~\ref{cor: initial} to Riemannian manifolds with locally convex boundary and specular reflection of the velocity \citep{eberle2026space}.
+
+\subsection*{Declaration of AI use}
+The authors have used Claude Fable 5.2 and Gemini 4 Neon to check the correctness of the proofs.
+
+\bibliographystyle{plainnat}
+\providecommand{\natexlab}[1]{}
+\bibliography{references}
+
+\appendix
+
+% ============================================================================
+% APPENDIX A: PRELIMINARIES FROM THE MAIN PAPER
+% ============================================================================
+\section{Preliminaries from the main paper}
+\label{app: tools}
+
+Throughout all appendices, Assumptions~\ref{ass: manifold}--\ref{ass: poincare} hold and $\gamma > 0$ is fixed. This appendix collects the additional notation and properties of the underdamped Langevin semigroup and Poisson equation proved in \citep{ye2026asymptotic} that are used in Appendices~\ref{app: clt proof} and~\ref{app: sharpness}.
+
+On any smooth manifold $\mathcal M$, we write $C_c^\infty(\mathcal M)$ for the space of compactly supported smooth real-valued functions. Under Assumptions~\ref{ass: manifold}--\ref{ass: poincare}, the operator $\bar{\mathcal L}$ in \eqref{eq: overdamped gen} is essentially self-adjoint on $C_c^\infty(\mathcal X)$ in $L^2(\bar\mu)$. On $C_c^\infty(T\mathcal X)$, the generator $\mathcal L$ of \eqref{eq: uld} decomposes as
+\begin{equation*}
+    \mathcal L = \mathcal A + \mathcal S , \qquad
+    \mathcal A := v \cdot \nabla_x - \nabla U \cdot \nabla_v , \qquad
+    \mathcal S := -\gamma v \cdot \nabla_v + \gamma \Delta_v ,
+\end{equation*}
+and extends from $C_c^\infty(T\mathcal X)$ to a closed maximally dissipative operator $(\mathcal L, \mathrm{Dom}(\mathcal L))$ generating the contraction semigroup $(e^{t\mathcal L})_{t \Ge 0}$ in $L^2(\mu)$.
+
+\subsection{Markov property, contraction, and velocity reversal}
+\label{app: tools: markov}
+
+By \citep[Lemma~3]{ye2026asymptotic}, the stationary dynamics $(Z_t)_{t \Ge 0}$ satisfies $Z_t \sim \mu$ for all $t \Ge 0$ and the Markov property
+\begin{equation}
+    \mathbb E\bigl[ \psi(Z_{s+t}) \bigm| \mathcal F_s \bigr] = (e^{t\mathcal L}\psi)(Z_s) , \qquad s, t \Ge 0 ,
+    \label{eq: markov}
+\end{equation}
+for every $\psi \in L^1(\mu)$, where $(\mathcal F_s)_{s \Ge 0}$ is the natural filtration. The semigroup $(e^{t\mathcal L})_{t \Ge 0}$ is positivity-preserving, fixes constants, and contracts $L^p(\mu)$ for every $1 \Le p \Le \infty$.
+
+Define the velocity-reversal map on $T\mathcal X$ by
+\begin{equation}
+    \iota(x,v) := (x,-v) .
+    \label{eq: flip}
+\end{equation}
+By \citep[Lemma~11]{ye2026asymptotic}, $\iota$ in \eqref{eq: flip} preserves $\mu$ and intertwines $\mathcal L$ and $e^{t\mathcal L}$ with their $L^2(\mu)$-adjoints:
+\begin{equation}
+    \mu\bigl( (\mathcal L\varrho_1)(\varrho_2 \circ \iota) \bigr) = \mu\bigl( (\varrho_1 \circ \iota)\mathcal L\varrho_2 \bigr) , \qquad
+    \mu\bigl( (e^{t\mathcal L}\psi_1)(\psi_2 \circ \iota) \bigr) = \mu\bigl( (\psi_1 \circ \iota) e^{t\mathcal L}\psi_2 \bigr) ,
+    \label{eq: reversal}
+\end{equation}
+for all $\varrho_1, \varrho_2 \in \mathrm{Dom}(\mathcal L)$, $\psi_1, \psi_2 \in L^2(\mu)$, and $t \Ge 0$. Consequently, \eqref{eq: markov} and \eqref{eq: reversal} imply that the time-reversed trajectory with negated velocity has the same law as the forward stationary trajectory:
+\begin{equation}
+    \mathrm{Law}\Bigl( \bigl( \iota(Z_{t-s}) \bigr)_{0 \Le s \Le t} \Bigr) = \mathrm{Law}\bigl( (Z_s)_{0 \Le s \Le t} \bigr) , \qquad \forall t \Ge 0 .
+    \label{eq: reversed law}
+\end{equation}
+
+\subsection{Decay of the semigroup}
+\label{app: tools: decay}
+
+Let $\beta > 0$ be the unique positive root of
+\begin{equation}
+    \beta^2 \biggl( 1 + \frac Km + \Bigl( \frac{\gamma}{\sqrt m} + \beta \Bigr)^2 \biggr) = 1 , \qquad
+    \lambda := \frac{\gamma\beta^2}{1 + \beta^2} = \frac{m\gamma}{(\gamma + \sqrt m\beta)^2 + 2m + K} .
+    \label{eq: rate form}
+\end{equation}
+By \citep[Theorem~1 and Lemma~3]{ye2026asymptotic}, the decay rate $\lambda$ satisfies the explicit lower bound
+\begin{equation}
+    \lambda \Ge \frac{m\gamma}{\gamma^2 + 2\sqrt{\frac{\sqrt5 - 1}{2}}\,\gamma\sqrt m + \frac{3 + \sqrt5}{2} m + K} ,
+    \label{eq: rate lower}
+\end{equation}
+and every $\psi \in L^2(\mu)$ and every $t \Ge 0$ satisfy
+\begin{equation}
+    \norm{e^{t\mathcal L}\psi - \mu(\psi)} \Le \min\bigl( 1, e^{\frac12 - \lambda t} \bigr) \norm{\psi} .
+    \label{eq: l2 decay}
+\end{equation}
+Furthermore, for $p \in \{\frac43, 4\}$, Lemma~8 of \citep{ye2026asymptotic} gives, for every $\psi \in L^p(\mu)$ and every $t \Ge 0$,
+\begin{equation}
+    \norm{e^{t\mathcal L}\psi - \mu(\psi)}_{L^p(\mu)} \Le \sqrt 2 \min\bigl( 1, e^{\frac14 - \frac{\lambda t}{2}} \bigr) \norm{\psi}_{L^p(\mu)} .
+    \label{eq: lp decay}
+\end{equation}
+
+\subsection{Generator domain and It\^o's formula}
+\label{app: tools: domain}
+
+By \citep[Lemmas~3 and~4]{ye2026asymptotic}, $C_c^\infty(T\mathcal X)$ is a core for $\mathcal L$ in $L^2(\mu)$. Every $\varrho \in \mathrm{Dom}(\mathcal L)$ admits a velocity gradient $\nabla_v\varrho \in L^2(\mu)$ and satisfies
+\begin{equation}
+    \mu\bigl( (-\mathcal L\varrho)\psi \bigr) = \mu(\varrho\mathcal A\psi) + \gamma\,\mu(\nabla_v\varrho\cdot\nabla_v\psi) ,
+    \label{eq: domain form}
+\end{equation}
+for every $\psi \in C^1(T\mathcal X)$ with $\psi, \mathcal A\psi, \nabla_v\psi \in L^2(\mu)$. Furthermore, every $\varrho \in \mathrm{Dom}(\mathcal L)$ satisfies It\^o's formula along the dynamics $(Z_t)_{t \Ge 0}$:
+\begin{equation}
+    \varrho(Z_t) = \varrho(Z_0) + \int_0^t \mathcal L\varrho(Z_s)\,\D s + \sqrt{2\gamma}\int_0^t \nabla_v\varrho(Z_s)\cdot \D B_s .
+    \label{eq: domain ito}
+\end{equation}
+
+\subsection{Poisson solutions, time integrals, and quadratic potential}
+\label{app: tools: poisson}
+
+For every $\psi \in L^2(\mu)$ with $\mu(\psi) = 0$, define the Poisson integral
+\begin{equation}
+    \Phi := \int_0^\infty e^{t\mathcal L} \psi\,\D t .
+    \label{eq: poisson integral}
+\end{equation}
+By \citep[Theorem~2, Lemma~9, Lemma~12, and Section~5.3]{ye2026asymptotic}, the integral \eqref{eq: poisson integral} converges in $L^2(\mu)$ to $\Phi \in \mathrm{Dom}(\mathcal L)$ satisfying
+\begin{equation}
+    \mathcal L\Phi = -\psi , \qquad
+    \mu(\Phi) = 0 ,
+    \label{eq: semigroup integral}
+\end{equation}
+together with the norm and dissipation bounds
+\begin{equation}
+    \norm{\Phi} \Le \min\Bigl( \frac2\lambda ,\, \frac{\gamma^2 + 2m + K}{m\gamma} \Bigr) \norm{\psi} , \qquad
+    \gamma\,\mu\bigl( |\nabla_v\Phi|^2 \bigr) = \mu(\Phi\psi) .
+    \label{eq: resolvent bound}
+\end{equation}
+If in addition $\psi \in L^4(\mu)$, then Lemma~9 of \citep{ye2026asymptotic} gives
+\begin{equation}
+    \norm{\Phi}_{L^4(\mu)} \Le \frac1\lambda\Bigl( \frac52 + \log 2 \Bigr)\norm{\psi}_{L^4(\mu)} .
+    \label{eq: resolvent fourth}
+\end{equation}
+By \citep[Theorem~2, Corollary~3, and Appendix~B.5]{ye2026asymptotic}, for a centered function $f \in C^1(\mathcal X)$ with $\nabla f \in L^2(\bar\mu)$, its Poisson solution $\phi$ satisfies $\sigma_f^2 > 0$ whenever $f$ is nonconstant,
+\begin{equation}
+    \sigma_f^2 = 2\gamma\,\mu\bigl( |\nabla_v\phi|^2 \bigr) = 2\mu(\phi f) , \qquad
+    \norm{\phi}^2 \Le \frac{\gamma^2 + 2m + K}{2m\gamma} \sigma_f^2 , \qquad
+    \sigma_f^2 \Le \frac{2(\gamma^2 + m + K)}{m^2\gamma} \mu\bigl( |\nabla f|^2 \bigr) ,
+    \label{eq: poisson moments}
+\end{equation}
+and every $g \in L^2(\bar\mu)$ with $\nabla g \in L^2(\bar\mu)$ satisfies
+\begin{equation}
+    \mu(fg)^2 \Le \frac{\sigma_f^2}{2\gamma} \mu\bigl( |\nabla g|^2 \bigr) .
+    \label{eq: variance lower}
+\end{equation}
+By \citep[Corollary~4]{ye2026asymptotic}, for $t \Ge 0$, the centered time integral and its second moment satisfy
+\begin{equation}
+    S_t := \int_0^t f(X_s)\,\D s , \qquad
+    \mathbb E[S_t^2] \Le \sigma_f^2\Bigl( t + \frac2\gamma \Bigr) .
+    \label{eq: second moment integral}
+\end{equation}
+Finally, for the quadratic potential $U(x) = \frac m2 |x|^2$ on $\mathcal X = \mathbb R^d$, write $x_1$ for the first coordinate of $x$. For every $f \in L^2(\bar\mu)$ with $\mu(f) = 0$, Appendix~C.2 of \citep{ye2026asymptotic} gives
+\begin{equation}
+    \mu\bigl( f(x_1^2 - m^{-1}) \bigr)^2 = \mu(f x_1^2)^2 \Le \frac{2\gamma}{m(m + \gamma^2)} \sigma_f^2 .
+    \label{eq: quadratic lower tool}
+\end{equation}
+
+
+% ============================================================================
+% APPENDIX B: PROOFS FOR THE CENTRAL LIMIT THEOREM
+% ============================================================================
+\section{Proofs for the central limit theorem}
+\label{app: clt proof}
+
+This appendix proves Theorem~\ref{thm: clt} and Corollary~\ref{cor: initial}. Both $\mathbb W(f,t)$ in \eqref{eq: wasserstein} and $\mathbb W(\mu_0, f, t)$ in Section~\ref{sec: results initial} are unchanged when a constant is added to $f$, and both vanish when $f$ is constant. Throughout this appendix, we therefore assume that $f \in C^1(\mathcal X)$ is nonconstant with $\norm{\nabla f}_\infty < \infty$ and $\mu(f) = 0$. Then $\sigma_f > 0$ by \citep[Corollary~3]{ye2026asymptotic}, and applying \eqref{eq: poincare} inductively to smoothly truncated powers of $f$ yields $f \in L^p(\bar\mu)$ for all $p \Ge 1$.
+
+With $\alpha$ in \eqref{eq: ratio}, define the reference rate $\lambda_0$ and distance scale $\mathfrak D_0$ as in Appendix~E of \citep{ye2026asymptotic}:
+\begin{equation}
+    \lambda_0 := \frac{m\gamma}{( \gamma + \sqrt m + \sqrt K )^2} = \frac{m}{\gamma\alpha^2} , \qquad
+    \mathfrak D_0 := \frac{\norm{\nabla f}_\infty}{\lambda_0\sqrt m} = \frac{\gamma\alpha^2}{m^{\frac32}}\norm{\nabla f}_\infty ,
+    \label{eq: scale}
+\end{equation}
+so that \eqref{eq: clt} is equivalent to $\sqrt t\,\mathbb W(f,t) \Le 82(1 + \log\alpha) \mathfrak D_0$. Using \eqref{eq: rate lower} and $\sqrt m + \sqrt K = (\alpha - 1)\gamma$, the rate ratio $\frac{\lambda_0}{\lambda}$ satisfies
+\begin{equation}
+    \frac{\lambda_0}{\lambda} \Le \frac{\gamma^2 + 2\sqrt{\frac{\sqrt5 - 1}{2}}\,\gamma\sqrt m + \frac{3 + \sqrt5}{2} m + K}{( \gamma + \sqrt m + \sqrt K )^2} \Le \frac{3 + \sqrt5}{2} - \frac{1 + \sqrt5}{2\alpha} .
+    \label{eq: rate ratio}
+\end{equation}
+Indeed, setting $z := \alpha^{-1} \in (0,1)$, the middle quotient is bounded above by the convex quadratic
+\begin{equation*}
+    z^2 + 2\sqrt{\frac{\sqrt5 - 1}{2}}\,z(1 - z) + \frac{3 + \sqrt5}{2}(1 - z)^2 \Le \frac{3 + \sqrt5}{2} - \frac{1 + \sqrt5}{2} z ,
+\end{equation*}
+where the inequality bounds the quadratic on $[0,1]$ by its secant line. Moreover, \eqref{eq: scale} gives $\lambda_0 \Le \gamma$. Define the normalized asymptotic variance
+\begin{equation}
+    c_0 := \frac{\sigma_f^2}{\lambda_0 \mathfrak D_0^2} .
+    \label{eq: normalized sigma}
+\end{equation}
+For an even integer $p \Ge 4$, define the moment factor
+\begin{equation}
+    M := \biggl( \frac{3}{\sqrt 2}\Bigl( \frac52 + \log 2 \Bigr)\Bigl( \frac{3 + \sqrt5}{2}\alpha - \frac{1 + \sqrt5}{2} \Bigr) \biggr)^{\frac4p}\prod_{j=3}^{p/2} ( 1 + j^2 )^{\frac1p} ,
+    \label{eq: moment factor}
+\end{equation}
+where the product equals $1$ for $p = 4$.
+
+\subsection{Moments of the test function and of the Poisson solutions}
+\label{app: moments}
+
+Lemma~\ref{lem: moments} bounds the moments of $f$, the $L^2(\mu)$ norms of $\phi$, $\phi f$, and the second Poisson solution $\Phi_2$, and the mean of the third-order coefficient $F_2$.
+
+\begin{lemma}
+\label{lem: moments}
+    Let $p \Ge 4$ be an even integer. With $\alpha$ in \eqref{eq: ratio}, $\lambda_0$ and $\mathfrak D_0$ in \eqref{eq: scale}, and $c_0$ in \eqref{eq: normalized sigma}, the test function $f$ satisfies
+    \begin{equation}
+        \norm{f}_{L^4(\mu)}^4 \Le \min\Bigl( 5,\, \frac92\alpha^2 c_0 \Bigr) ( \lambda_0 \mathfrak D_0 )^4 , \qquad
+        \norm{f}_{L^p(\mu)}^p \Le ( \lambda_0 \mathfrak D_0 )^{p - 4} \norm{f}_{L^4(\mu)}^4 \prod_{j=3}^{p/2} ( 1 + j^2 ) .
+        \label{eq: source moments}
+    \end{equation}
+    The normalized variance $c_0$ and the Poisson solution $\phi$ satisfy
+    \begin{equation}
+        c_0 \Le 2 , \qquad
+        \sigma_f \Le \sqrt{2\lambda_0}\,\mathfrak D_0 , \qquad
+        \norm{\phi} \Le \frac{\sigma_f}{\sqrt{\lambda_0}} = \sqrt{c_0}\,\mathfrak D_0 \Le \sqrt 2\,\mathfrak D_0 ,
+        \label{eq: poisson scale}
+    \end{equation}
+    and, with the moment factor $M$ in \eqref{eq: moment factor},
+    \begin{equation}
+        \norm{\phi f} \Le \sqrt{\lambda_0}\,M\sigma_f \mathfrak D_0 .
+        \label{eq: source bounds}
+    \end{equation}
+    Moreover, $2\phi f - \sigma_f^2$ belongs to $L^2(\mu)$ with mean $0$ under $\mu$, and the second Poisson solution
+    \begin{equation}
+        \Phi_2 := \int_0^\infty e^{r\mathcal L}( 2\phi f - \sigma_f^2 )\,\D r ,
+        \label{eq: second poisson}
+    \end{equation}
+    and the third-order coefficient
+    \begin{equation}
+        F_2 := \Phi_2 f - \sigma_f^2\phi ,
+        \label{eq: third coefficient}
+    \end{equation}
+    satisfy
+    \begin{equation}
+        \norm{\Phi_2} \Le \frac{4}{\sqrt{\lambda_0}} M\sigma_f \mathfrak D_0 \Le 4\sqrt 2\,M \mathfrak D_0^2 , \qquad
+        |\mu(F_2)| \Le 2 M \sigma_f^2 \mathfrak D_0 .
+        \label{eq: second poisson bounds}
+    \end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem: moments}]
+    By \eqref{eq: scale}, $\norm{\nabla f}_\infty^2/m = (\lambda_0 \mathfrak D_0)^2$ and $m/\gamma = \alpha^2\lambda_0$. Applying \eqref{eq: poincare} to $f$ and $f^2$ gives $\mu(f^2) \Le (\lambda_0 \mathfrak D_0)^2$ and
+    \begin{equation*}
+        \mu(f^4) \Le \mu(f^2)^2 + \frac4m\norm{\nabla f}_\infty^2\,\mu(f^2) \Le 5(\lambda_0 \mathfrak D_0)^4 .
+    \end{equation*}
+    Since $g := f^3$ satisfies $\nabla g = 3 f^2\nabla f$ and $\mu(|\nabla g|^2) \Le 9\norm{\nabla f}_\infty^2\,\mu(f^4)$, applying \eqref{eq: variance lower} to $g$ with \eqref{eq: normalized sigma} yields
+    \begin{equation*}
+        \mu(f^4) \Le \frac{9\sigma_f^2}{2\gamma}\norm{\nabla f}_\infty^2 = \frac92\alpha^2 c_0 (\lambda_0 \mathfrak D_0)^4 .
+    \end{equation*}
+    For every even integer $p \Ge 6$, applying \eqref{eq: poincare} to $f^{p/2}$ and Cauchy--Schwarz to $\mu(f^{p/2}) = \mu(f\cdot f^{p/2 - 1})$ gives
+    \begin{equation*}
+        \mu(f^p) \Le \mu\bigl( f^{\frac p2} \bigr)^2 + \frac{p^2}{4m}\norm{\nabla f}_\infty^2\,\mu(f^{p-2}) \Le \Bigl( 1 + \frac{p^2}{4} \Bigr)( \lambda_0 \mathfrak D_0 )^2\mu(f^{p-2}) ,
+    \end{equation*}
+    and induction on $p$ from $p = 4$ establishes \eqref{eq: source moments}.
+
+    By \eqref{eq: poisson moments} and \eqref{eq: scale},
+    \begin{equation*}
+        \sigma_f^2 \Le \frac{2(\gamma^2 + m + K)}{m^2\gamma}\norm{\nabla f}_\infty^2 \Le \frac{2(\gamma + \sqrt m + \sqrt K)^2}{m\gamma}(\lambda_0 \mathfrak D_0)^2 = 2\lambda_0 \mathfrak D_0^2 ,
+    \end{equation*}
+    which gives $c_0 \Le 2$ and $\sigma_f \Le \sqrt{2\lambda_0}\,\mathfrak D_0$. Similarly,
+    \begin{equation*}
+        \frac{\gamma^2 + 2m + K}{2m\gamma} \Le \frac{(\gamma + \sqrt m + \sqrt K)^2}{m\gamma} = \frac{1}{\lambda_0} ,
+    \end{equation*}
+    so \eqref{eq: poisson moments} and $c_0 \Le 2$ yield the bounds on $\norm{\phi}$ in \eqref{eq: poisson scale}.
+
+    To prove \eqref{eq: source bounds}, apply H\"older's inequality with exponents $\frac{2p}{p-2}$ and $p$, and then interpolate $L^{\frac{2p}{p-2}}(\mu)$ between $L^2(\mu)$ and $L^4(\mu)$:
+    \begin{equation*}
+        \norm{\phi f} \Le \norm{\phi}_{L^{\frac{2p}{p-2}}(\mu)}\norm{f}_{L^p(\mu)} \Le \norm{\phi}^{1 - \frac4p}\norm{\phi}_{L^4(\mu)}^{\frac4p}\norm{f}_{L^p(\mu)} .
+    \end{equation*}
+    By \eqref{eq: resolvent fourth} for $\psi = f$, we have
+    \begin{equation*}
+        \norm{\phi}_{L^4(\mu)} \Le \frac1\lambda\Bigl( \frac52 + \log 2 \Bigr)\norm{f}_{L^4(\mu)} .
+    \end{equation*}
+    Substituting this estimate, \eqref{eq: poisson scale}, and \eqref{eq: source moments} with the second bound on $\norm{f}_{L^4(\mu)}^4$ gives
+    \begin{align*}
+        \norm{\phi f} & \Le \Bigl( \frac{\sigma_f}{\sqrt{\lambda_0}} \Bigr)^{1 - \frac4p}\biggl( \frac1\lambda\Bigl( \frac52 + \log 2 \Bigr) \biggr)^{\frac4p}(\lambda_0 \mathfrak D_0)^{1 - \frac4p}\Bigl( \frac92\alpha^2 c_0 (\lambda_0 \mathfrak D_0)^4 \Bigr)^{\frac2p}\prod_{j=3}^{p/2} ( 1 + j^2 )^{\frac1p} \\
+        & = \sqrt{\lambda_0}\,\sigma_f \mathfrak D_0\biggl( \frac{3}{\sqrt 2}\Bigl( \frac52 + \log 2 \Bigr)\frac{\alpha\lambda_0}{\lambda} \biggr)^{\frac4p}\prod_{j=3}^{p/2} ( 1 + j^2 )^{\frac1p} ,
+    \end{align*}
+    where the equality uses $c_0 \lambda_0 \mathfrak D_0^2 = \sigma_f^2$ from \eqref{eq: normalized sigma}. Applying \eqref{eq: rate ratio} and \eqref{eq: moment factor} yields \eqref{eq: source bounds}.
+
+    By \eqref{eq: poisson moments}, $\mu(2\phi f - \sigma_f^2) = 0$ and $\norm{2\phi f - \sigma_f^2} \Le 2\norm{\phi f}$. Since $(\gamma^2 + 2m + K)/(m\gamma) \Le 2/\lambda_0$, applying \eqref{eq: resolvent bound} to $2\phi f - \sigma_f^2$ together with \eqref{eq: source bounds} and \eqref{eq: poisson scale} yields the first bound of \eqref{eq: second poisson bounds}. By \eqref{eq: semigroup integral}, $\mathcal L\phi = -f$, $\mathcal L\Phi_2 = \sigma_f^2 - 2\phi f$, and $\mu(\phi) = 0$. Since $f\circ\iota = f$ for the velocity reversal $\iota$ in \eqref{eq: flip} and $\iota$ preserves $\mu$, \eqref{eq: reversal} with $\varrho_1 = \Phi_2$ and $\varrho_2 = \phi$ yields
+    \begin{equation*}
+        \mu(F_2) = \mu(\Phi_2 f) = 2\mu\bigl( \phi f\,(\phi\circ\iota) \bigr) .
+    \end{equation*}
+    Applying Cauchy--Schwarz with \eqref{eq: poisson scale} and \eqref{eq: source bounds} gives
+    \begin{equation*}
+        |\mu(F_2)| \Le 2\norm{\phi f}\norm{\phi} \Le 2 M \sigma_f^2 \mathfrak D_0 ,
+    \end{equation*}
+    which proves \eqref{eq: second poisson bounds}.
+\end{proof}
+
+\subsection{Correlation of the time integral with the state}
+\label{app: increments}
+
+Lemma~\ref{lem: decorrelation} bounds the covariance between a $1$-Lipschitz function of $S_s$ and a function of $Z_s$, first in $L^{\frac43}(\mu)$ and then in $L^{\frac{2p}{p+2}}(\mu)$ using time blocks of length $\frac2\lambda$.
+
+\begin{lemma}
+\label{lem: decorrelation}
+    Let $G \colon \mathbb R \to \mathbb R$ be $1$-Lipschitz and let $s \Ge 0$. With $\lambda$ in \eqref{eq: rate form}, every $\psi \in L^{\frac43}(\mu)$ satisfies
+    \begin{equation}
+        \Bigl| \mathbb E\bigl[ G(S_s)(\psi(Z_s) - \mu(\psi)) \bigr] \Bigr| \Le \frac{5}{\sqrt 2\,\lambda}\norm{f}_{L^4(\mu)}\norm{\psi}_{L^{\frac43}(\mu)} .
+        \label{eq: decorrelation l43}
+    \end{equation}
+    Moreover, for every even integer $p \Ge 6$, every $\psi \in L^{\frac{2p}{p+2}}(\mu)$ satisfies
+    \begin{equation}
+        \Bigl| \mathbb E\bigl[ G(S_s)(\psi(Z_s) - \mu(\psi)) \bigr] \Bigr| \Le T_p\biggl( \sigma_f^2\Bigl( \frac2\lambda + \frac2\gamma \Bigr) \biggr)^{\frac12 - \frac2p}\Bigl( \frac2\lambda\norm{f}_{L^4(\mu)} \Bigr)^{\frac4p}\norm{\psi}_{L^{\frac{2p}{p+2}}(\mu)} ,
+        \label{eq: decorrelation block}
+    \end{equation}
+    where
+    \begin{equation}
+        T_p := 2^{\frac2p}\biggl( 1 + \frac{e^{-\frac32(1 - \frac2p)}}{1 - e^{-2(1 - \frac2p)}} \biggr) .
+        \label{eq: block sum}
+    \end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem: decorrelation}]
+    For $s = 0$, both sides of \eqref{eq: decorrelation l43} and \eqref{eq: decorrelation block} vanish because $S_0 = 0$ is constant; assume $s > 0$. Let $0 = r_0 < r_1 < \dots < r_n = s$. Since $S_0 = 0$ and $\mu(e^{s\mathcal L}\psi) = \mu(\psi)$, telescoping along $(r_j)_{j=0}^n$ and applying the Markov property \eqref{eq: markov} at each $r_j$ gives
+    \begin{equation}
+        \mathbb E\bigl[ G(S_s)(\psi(Z_s) - \mu(\psi)) \bigr] = \sum_{j=1}^n \mathbb E\Bigl[ \bigl( G(S_{r_j}) - G(S_{r_{j-1}}) \bigr)\bigl( e^{(s - r_j)\mathcal L}\psi - \mu(\psi) \bigr)(Z_{r_j}) \Bigr] .
+        \label{eq: decorrelation sum}
+    \end{equation}
+    By stationarity and Minkowski's integral inequality,
+    \begin{equation*}
+        \bigl( \mathbb E|S_{r_j} - S_{r_{j-1}}|^4 \bigr)^{\frac14} \Le (r_j - r_{j-1})\norm{f}_{L^4(\mu)} .
+    \end{equation*}
+    Applying H\"older's inequality with exponents $4$ and $\frac43$ and \eqref{eq: lp decay} for $p = \frac43$ to \eqref{eq: decorrelation sum} yields
+    \begin{equation*}
+        \Bigl| \mathbb E\bigl[ G(S_s)(\psi(Z_s) - \mu(\psi)) \bigr] \Bigr| \Le \sqrt 2\,\norm{f}_{L^4(\mu)}\norm{\psi}_{L^{\frac43}(\mu)}\sum_{j=1}^n (r_j - r_{j-1})\min\bigl( 1, e^{\frac14 - \frac{\lambda(s - r_j)}{2}} \bigr) .
+    \end{equation*}
+    Letting $\max_j (r_j - r_{j-1}) \to 0$, the Riemann sum converges to
+    \begin{equation*}
+        \int_0^s \min\bigl( 1, e^{\frac14 - \frac{\lambda r}{2}} \bigr)\,\D r \Le \frac{5}{2\lambda} ,
+    \end{equation*}
+    which proves \eqref{eq: decorrelation l43}.
+
+    To prove \eqref{eq: decorrelation block}, let $n$ be the smallest integer with $2n \Ge \lambda s$ and define
+    \begin{equation*}
+        r_j := \max\Bigl( s - \frac{2(n - j)}{\lambda}, 0 \Bigr) , \qquad j = 0, \dots, n ,
+    \end{equation*}
+    so that $r_j - r_{j-1} \Le \frac2\lambda$ and $\lambda(s - r_j) = 2(n - j)$ for $j = 1, \dots, n$. By stationarity, \eqref{eq: second moment integral}, and Minkowski's integral inequality,
+    \begin{equation*}
+        \mathbb E\bigl| S_{r_j} - S_{r_{j-1}} \bigr|^2 \Le \sigma_f^2\Bigl( \frac2\lambda + \frac2\gamma \Bigr) , \qquad
+        \bigl( \mathbb E\bigl| S_{r_j} - S_{r_{j-1}} \bigr|^4 \bigr)^{\frac14} \Le \frac2\lambda\norm{f}_{L^4(\mu)} .
+    \end{equation*}
+    Since $\frac{p - 2}{2p} = \bigl( 1 - \frac4p \bigr)\frac12 + \frac4p\cdot\frac14$, H\"older's inequality yields
+    \begin{equation*}
+        \Bigl( \mathbb E\bigl| S_{r_j} - S_{r_{j-1}} \bigr|^{\frac{2p}{p-2}} \Bigr)^{\frac{p-2}{2p}} \Le \biggl( \sigma_f^2\Bigl( \frac2\lambda + \frac2\gamma \Bigr) \biggr)^{\frac12 - \frac2p}\Bigl( \frac2\lambda\norm{f}_{L^4(\mu)} \Bigr)^{\frac4p} .
+    \end{equation*}
+    By Riesz--Thorin interpolation between $L^1(\mu)$, where $\norm{e^{t\mathcal L}\psi - \mu(\psi)}_{L^1(\mu)} \Le 2\norm{\psi}_{L^1(\mu)}$, and \eqref{eq: l2 decay} in $L^2(\mu)$, with weights $\frac2p$ and $1 - \frac2p$, every $t \Ge 0$ satisfies
+    \begin{equation*}
+        \norm{e^{t\mathcal L}\psi - \mu(\psi)}_{L^{\frac{2p}{p+2}}(\mu)} \Le 2^{\frac2p}\min\bigl( 1, e^{\frac12 - \lambda t} \bigr)^{1 - \frac2p}\norm{\psi}_{L^{\frac{2p}{p+2}}(\mu)} .
+    \end{equation*}
+    Applying H\"older's inequality with exponents $\frac{2p}{p-2}$ and $\frac{2p}{p+2}$ to each term of \eqref{eq: decorrelation sum} at $t = s - r_j = \frac{2(n - j)}{\lambda}$ and summing the geometric series gives
+    \begin{equation*}
+        \sum_{j=1}^n 2^{\frac2p}\min\bigl( 1, e^{\frac12 - 2(n - j)} \bigr)^{1 - \frac2p} \Le 2^{\frac2p}\biggl( 1 + \sum_{k=1}^\infty e^{(\frac12 - 2k)(1 - \frac2p)} \biggr) = T_p ,
+    \end{equation*}
+    which proves \eqref{eq: decorrelation block}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm: clt}}
+\label{app: comparison}
+
+Let $\chi \sim \mathcal N(0,1)$ be independent of $Z_0$ and $(B_t)_{t \Ge 0}$. By \eqref{eq: wasserstein} with $\mu(f) = 0$ and Kantorovich--Rubinstein duality \citep[Theorem~1.14]{villani2021topics}, for every $t > 0$,
+\begin{equation}
+    \sqrt t\,\mathbb W(f,t) = \mathcal W_1\bigl( \mathrm{Law}(S_t), \mathcal N(0, \sigma_f^2 t) \bigr) = \sup_{\ell}\Bigl( \mathbb E[\ell(S_t)] - \mathbb E\bigl[ \ell(\sigma_f\sqrt t\,\chi) \bigr] \Bigr) ,
+    \label{eq: distance}
+\end{equation}
+where the supremum ranges over all $1$-Lipschitz functions $\ell \colon \mathbb R \to \mathbb R$. Define the running supremum
+\begin{equation}
+    \mathbb W^*(f,t) := \sup_{0 < s \Le t} \sqrt s\,\mathbb W(f,s) .
+    \label{eq: W star def}
+\end{equation}
+By \eqref{eq: second moment integral}, stationarity, the independence of $\chi$, \eqref{eq: poisson scale}, and $\lambda_0 \Le \gamma$, every $0 \Le s' \Le s$ satisfies
+\begin{equation}
+    \mathbb E\bigl| S_s - S_{s'} - \sigma_f\sqrt{s - s'}\,\chi \bigr|^2 \Le \sigma_f^2\Bigl( 2(s - s') + \frac2\gamma \Bigr) \Le 2\sigma_f^2(s - s') + 4 \mathfrak D_0^2 .
+    \label{eq: second increment}
+\end{equation}
+At $s' = 0$, \eqref{eq: distance} and \eqref{eq: second increment} give $\sqrt s\,\mathbb W(f,s) \Le \bigl( 2\sigma_f^2 s + 4 \mathfrak D_0^2 \bigr)^{\frac12}$, so $\mathbb W^*(f,t)$ is finite for every $t > 0$.
+
+For $t > 0$, a $1$-Lipschitz function $\ell \colon \mathbb R \to \mathbb R$, $s \in [0,t]$, and $y \in \mathbb R$, define the Gaussian smoothing
+\begin{equation}
+    \Psi(s,y) := \mathbb E\Bigl[ \ell\bigl( y + \sigma_f\sqrt{t - s}\,\chi \bigr) \Bigr] ,
+    \label{eq: heat function}
+\end{equation}
+so that $\Psi(0,0) = \mathbb E[\ell(\sigma_f\sqrt t\,\chi)]$. The function $\Psi$ is smooth on $[0,t) \times \mathbb R$ and solves the backward heat equation
+\begin{equation}
+    \partial_s\Psi + \frac{\sigma_f^2}{2}\partial_y^2\Psi = 0 .
+    \label{eq: heat equation}
+\end{equation}
+Integrating by parts in $\chi$ in \eqref{eq: heat function} and using the closed-form Gaussian moments
+\begin{equation*}
+    \mathbb E|\chi| = \sqrt{\frac2\pi} \Le \frac45 , \qquad
+    \mathbb E|\chi^2 - 1| = \frac{4}{\sqrt{2\pi e}} \Le \frac{97}{100} , \qquad
+    \mathbb E|\chi^3 - 3\chi| = \frac{2 + 8 e^{-\frac32}}{\sqrt{2\pi}} \Le \frac{68}{45} ,
+\end{equation*}
+gives, for all $s \in [0,t)$ and $y \in \mathbb R$,
+\begin{equation}
+    |\partial_y\Psi| \Le 1 , \qquad
+    |\partial_y^2\Psi| \Le \frac{4}{5\sigma_f\sqrt{t - s}} , \qquad
+    |\partial_y^3\Psi| \Le \frac{97}{100\sigma_f^2(t - s)} , \qquad
+    |\partial_y^4\Psi| \Le \frac{68}{45\sigma_f^3 (t - s)^{\frac32}} .
+    \label{eq: heat derivatives}
+\end{equation}
+Moreover, by \eqref{eq: heat function}, $\Psi(0,y) = \mathbb E[\Psi(s, y + \sigma_f\sqrt s\,\chi)]$ for every $s \in [0,t)$, so differentiating three times at $y = 0$ yields
+\begin{equation}
+    \partial_y^3\Psi(0,0) = \mathbb E\bigl[ \partial_y^3\Psi(s, \sigma_f\sqrt s\,\chi) \bigr] , \qquad s \in [0,t) .
+    \label{eq: third center}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm: clt}]
+    Let $p \Ge 10$ be an even integer, to be chosen below, and let $M$ and $T_p$ be given by \eqref{eq: moment factor} and \eqref{eq: block sum}. Define the scalar constant
+    \begin{equation}
+    \begin{aligned}
+        J_p & := 4\sqrt 2 + \frac{2573}{900} + \frac{34\sqrt 2}{45} T_p\biggl( \frac{2\sqrt 2}{\frac52 + \log 2} \biggr)^{\frac4p}\Bigl( \frac{4\lambda_0}{\lambda} + 4 \Bigr)^{\frac12 - \frac2p} + \frac{52\sqrt 2}{45 M} \\
+        & \quad + \frac{1}{M^2}\biggl( \frac{\sqrt 2}{4} + \frac{26\sqrt 2}{45} T_p\Bigl( \frac{4\lambda_0}{\lambda} + 4 \Bigr)^{\frac12 - \frac2p}\Bigl( \frac{2\cdot 5^{\frac14}\lambda_0}{\lambda} \Bigr)^{\frac4p} \biggr) .
+    \end{aligned}
+        \label{eq: Jp def}
+    \end{equation}
+    We first prove that for every $t > 0$,
+    \begin{equation}
+        \sqrt t\,\mathbb W(f,t) \Le \biggl( J_p + \frac{97}{50}\log\max\Bigl( 1,\, \frac{2\mathbb W^*(f,t)}{5 M \mathfrak D_0} \Bigr) \biggr) M \mathfrak D_0 .
+        \label{eq: self bound}
+    \end{equation}
+
+    Fix $t > 0$. If $\sigma_f\sqrt t \Le 4 M \mathfrak D_0$, then \eqref{eq: distance} and \eqref{eq: second increment} at $s' = 0$ give
+    \begin{equation*}
+        \sqrt t\,\mathbb W(f,t) \Le \bigl( 32 M^2 + 4 \bigr)^{\frac12} \mathfrak D_0 \Le \Bigl( 4\sqrt 2\,M + \frac{\sqrt 2}{4 M} \Bigr) \mathfrak D_0 ,
+    \end{equation*}
+    which implies \eqref{eq: self bound}. Otherwise, choose $s_0 \in (0,t)$ such that
+    \begin{equation}
+        \sigma_f\sqrt{t - s_0} = 4 M \mathfrak D_0 ,
+        \label{eq: s0 def}
+    \end{equation}
+    and let $\Psi$ be defined by \eqref{eq: heat function} for a $1$-Lipschitz function $\ell \colon \mathbb R \to \mathbb R$. By \eqref{eq: semigroup integral}, $\phi$ and $\Phi_2$ of \eqref{eq: second poisson} satisfy $\mu(\phi) = \mu(\Phi_2) = 0$, $\mathcal L\phi = -f$, and $\mathcal L\Phi_2 = \sigma_f^2 - 2\phi f$. Applying It\^o's formula \eqref{eq: domain ito} to $\Psi(s,S_s)$, $\phi(Z_s)\partial_y\Psi(s,S_s)$, and $\Phi_2(Z_s)\partial_y^2\Psi(s,S_s)$ on $[0, s_0]$ together with \eqref{eq: heat equation} yields
+    \begin{align}
+        \mathbb E[\Psi(s_0, S_{s_0})] - \Psi(0,0) & = \mathbb E\int_0^{s_0} \Bigl( f\partial_y\Psi - \frac{\sigma_f^2}{2}\partial_y^2\Psi \Bigr)\,\D s ,
+        \label{eq: ito heat} \\
+        \mathbb E\bigl[ \phi(Z_{s_0})\partial_y\Psi(s_0, S_{s_0}) \bigr] & = \mathbb E\int_0^{s_0} \Bigl( -f\partial_y\Psi + \phi f\partial_y^2\Psi - \frac{\sigma_f^2}{2}\phi\partial_y^3\Psi \Bigr)\,\D s ,
+        \label{eq: ito first} \\
+        \mathbb E\bigl[ \Phi_2(Z_{s_0})\partial_y^2\Psi(s_0, S_{s_0}) \bigr] & = \mathbb E\int_0^{s_0} \Bigl( (\sigma_f^2 - 2\phi f)\partial_y^2\Psi + \Phi_2 f\partial_y^3\Psi - \frac{\sigma_f^2}{2}\Phi_2\partial_y^4\Psi \Bigr)\,\D s ,
+        \label{eq: ito second}
+    \end{align}
+    where functions on $T\mathcal X$ are evaluated at $Z_s$ and derivatives of $\Psi$ at $(s, S_s)$. Adding \eqref{eq: ito heat}, \eqref{eq: ito first}, and half of \eqref{eq: ito second} cancels the $\partial_y\Psi$ and $\partial_y^2\Psi$ integrals and gives, with $F_2$ in \eqref{eq: third coefficient},
+    \begin{equation}
+    \begin{aligned}
+        \mathbb E[\Psi(s_0, S_{s_0})] - \Psi(0,0) & = -\mathbb E\bigl[ \phi(Z_{s_0})\partial_y\Psi(s_0, S_{s_0}) \bigr] - \frac12\mathbb E\bigl[ \Phi_2(Z_{s_0})\partial_y^2\Psi(s_0, S_{s_0}) \bigr] \\
+        & \quad - \frac{\sigma_f^2}{4}\int_0^{s_0} \mathbb E\bigl[ \Phi_2(Z_s)\partial_y^4\Psi(s, S_s) \bigr]\,\D s \\
+        & \quad + \frac12\int_0^{s_0} \mathbb E\bigl[ (F_2(Z_s) - \mu(F_2))\partial_y^3\Psi(s, S_s) \bigr]\,\D s + \frac{\mu(F_2)}{2}\int_0^{s_0} \mathbb E\bigl[ \partial_y^3\Psi(s, S_s) \bigr]\,\D s .
+    \end{aligned}
+        \label{eq: heat identity}
+    \end{equation}
+
+    We bound the five terms on the right side of \eqref{eq: heat identity}. By \eqref{eq: normalized sigma}, \eqref{eq: poisson scale}, $\lambda_0 \Le \gamma$, and the first bound of \eqref{eq: source moments}, the two block factors in \eqref{eq: decorrelation block} satisfy
+    \begin{equation}
+        \sigma_f^2\Bigl( \frac2\lambda + \frac2\gamma \Bigr) \Le \frac{c_0}{2}\Bigl( \frac{4\lambda_0}{\lambda} + 4 \Bigr) \mathfrak D_0^2 \Le \Bigl( \frac{4\lambda_0}{\lambda} + 4 \Bigr) \mathfrak D_0^2 , \qquad
+        \frac2\lambda\norm{f}_{L^4(\mu)} \Le \frac{2\cdot 5^{\frac14}\lambda_0}{\lambda} \mathfrak D_0 .
+        \label{eq: block factors}
+    \end{equation}
+    By \eqref{eq: heat derivatives} and \eqref{eq: s0 def}, $\partial_y\Psi(s_0, \cdot)$ has Lipschitz constant at most $(5 M \mathfrak D_0)^{-1}$. Since $\mu(\phi) = 0$ and $\norm{\phi}_{L^{\frac{2p}{p+2}}(\mu)} \Le \norm{\phi}$, applying \eqref{eq: decorrelation block} to $\psi = \phi$ together with \eqref{eq: poisson scale} and \eqref{eq: block factors} gives
+    \begin{equation}
+        \Bigl| \mathbb E\bigl[ \phi(Z_{s_0})\partial_y\Psi(s_0, S_{s_0}) \bigr] \Bigr| \Le \frac{\sqrt 2}{5 M} T_p\Bigl( \frac{4\lambda_0}{\lambda} + 4 \Bigr)^{\frac12 - \frac2p}\Bigl( \frac{2\cdot 5^{\frac14}\lambda_0}{\lambda} \Bigr)^{\frac4p} \mathfrak D_0 .
+        \label{eq: term1}
+    \end{equation}
+    By \eqref{eq: s0 def}, we have the integral bound
+    \begin{equation*}
+        \int_0^{s_0} \frac{\D s}{\sigma_f (t - s)^{\frac32}} \Le \frac{2}{\sigma_f\sqrt{t - s_0}} = \frac{1}{2 M \mathfrak D_0} .
+    \end{equation*}
+    Combining this estimate with \eqref{eq: heat derivatives}, \eqref{eq: second poisson bounds}, and \eqref{eq: s0 def} yields
+    \begin{equation}
+        \frac12\Bigl| \mathbb E\bigl[ \Phi_2(Z_{s_0})\partial_y^2\Psi(s_0, S_{s_0}) \bigr] \Bigr| + \frac{\sigma_f^2}{4}\int_0^{s_0} \Bigl| \mathbb E\bigl[ \Phi_2(Z_s)\partial_y^4\Psi(s, S_s) \bigr] \Bigr|\,\D s \Le \frac12\Bigl( \frac45 + \frac{68}{45} \Bigr)\frac{\norm{\Phi_2}}{\sigma_f\sqrt{t - s_0}} \Le \frac{52\sqrt 2}{45} \mathfrak D_0 .
+        \label{eq: term23}
+    \end{equation}
+
+    For the centered $F_2$ integral in \eqref{eq: heat identity}, H\"older's inequality with exponents $2$ and $p$ gives $\norm{\Phi_2 f}_{L^{\frac{2p}{p+2}}(\mu)} \Le \norm{\Phi_2}\norm{f}_{L^p(\mu)}$. Using \eqref{eq: block factors}, \eqref{eq: second poisson bounds}, and the second bound on $\norm{f}_{L^4(\mu)}^4$ in \eqref{eq: source moments}, we obtain
+    \begin{align*}
+        & \biggl( \sigma_f^2\Bigl( \frac2\lambda + \frac2\gamma \Bigr) \biggr)^{\frac12 - \frac2p}\Bigl( \frac2\lambda\norm{f}_{L^4(\mu)} \Bigr)^{\frac4p}\norm{\Phi_2}\norm{f}_{L^p(\mu)} \\
+        & \quad \Le \biggl( \frac{c_0}{2}\Bigl( \frac{4\lambda_0}{\lambda} + 4 \Bigr) \mathfrak D_0^2 \biggr)^{\frac12 - \frac2p}\Bigl( \frac2\lambda \Bigr)^{\frac4p}\frac{4 M\sigma_f \mathfrak D_0}{\sqrt{\lambda_0}}(\lambda_0 \mathfrak D_0)^{1 - \frac4p}\Bigl( \frac92\alpha^2 c_0 (\lambda_0 \mathfrak D_0)^4 \Bigr)^{\frac2p}\prod_{j=3}^{p/2} ( 1 + j^2 )^{\frac1p} \\
+        & \quad = 2\sqrt 2\Bigl( \frac{4\lambda_0}{\lambda} + 4 \Bigr)^{\frac12 - \frac2p}\Bigl( \frac{6\alpha\lambda_0}{\lambda} \Bigr)^{\frac4p}\prod_{j=3}^{p/2} ( 1 + j^2 )^{\frac1p}\, M\sigma_f^2 \mathfrak D_0^2 \\
+        & \quad \Le 2\sqrt 2\biggl( \frac{2\sqrt 2}{\frac52 + \log 2} \biggr)^{\frac4p}\Bigl( \frac{4\lambda_0}{\lambda} + 4 \Bigr)^{\frac12 - \frac2p} M^2\sigma_f^2 \mathfrak D_0^2 ,
+    \end{align*}
+    where the equality uses $c_0 \lambda_0 \mathfrak D_0^2 = \sigma_f^2$ from \eqref{eq: normalized sigma} and the last inequality uses \eqref{eq: rate ratio} and \eqref{eq: moment factor}. Combining \eqref{eq: decorrelation block} for $\psi = \Phi_2 f$ and $\psi = \phi$ with \eqref{eq: poisson scale} and \eqref{eq: block factors} gives, for every $1$-Lipschitz $G \colon \mathbb R \to \mathbb R$ and $s \Ge 0$,
+    \begin{equation*}
+        \Bigl| \mathbb E\bigl[ G(S_s)(F_2(Z_s) - \mu(F_2)) \bigr] \Bigr| \Le T_p\Bigl( \frac{4\lambda_0}{\lambda} + 4 \Bigr)^{\frac12 - \frac2p}\Biggl( 2\sqrt 2\biggl( \frac{2\sqrt 2}{\frac52 + \log 2} \biggr)^{\frac4p} M^2 + \sqrt 2\Bigl( \frac{2\cdot 5^{\frac14}\lambda_0}{\lambda} \Bigr)^{\frac4p} \Biggr)\sigma_f^2 \mathfrak D_0^2 .
+    \end{equation*}
+    For $s \in [0, s_0]$, $\partial_y^3\Psi(s, \cdot)$ has Lipschitz constant at most $\frac{68}{45}\sigma_f^{-3}(t - s)^{-\frac32}$ by \eqref{eq: heat derivatives}. Integrating against $(t - s)^{-\frac32}$ over $[0, s_0]$ and applying \eqref{eq: s0 def} yields
+    \begin{equation}
+    \begin{aligned}
+        & \frac12\int_0^{s_0} \Bigl| \mathbb E\bigl[ (F_2(Z_s) - \mu(F_2))\partial_y^3\Psi(s, S_s) \bigr] \Bigr|\,\D s \\
+        & \qquad \Le \frac{17\sqrt 2}{45} T_p\Bigl( \frac{4\lambda_0}{\lambda} + 4 \Bigr)^{\frac12 - \frac2p}\Biggl( 2\biggl( \frac{2\sqrt 2}{\frac52 + \log 2} \biggr)^{\frac4p} M + \frac1M\Bigl( \frac{2\cdot 5^{\frac14}\lambda_0}{\lambda} \Bigr)^{\frac4p} \Biggr) \mathfrak D_0 .
+    \end{aligned}
+        \label{eq: term4}
+    \end{equation}
+
+    To bound the $\mu(F_2)$ integral in \eqref{eq: heat identity}, choose $s_1 \in [0, s_0]$ by
+    \begin{equation}
+        \sigma_f\sqrt{t - s_1} := \min\biggl( \sigma_f\sqrt t,\, \max\Bigl( 4 M \mathfrak D_0,\, \frac85\mathbb W^*(f,t) \Bigr) \biggr) .
+        \label{eq: s1 def}
+    \end{equation}
+    By \eqref{eq: heat derivatives} on $[s_1, s_0]$ and by \eqref{eq: third center}, \eqref{eq: distance} at time $s$, \eqref{eq: W star def}, and \eqref{eq: heat derivatives} on $(0, s_1)$, we obtain
+    \begin{align*}
+        \Bigl| \mathbb E\bigl[ \partial_y^3\Psi(s, S_s) \bigr] \Bigr| & \Le \frac{97}{100\sigma_f^2(t - s)} , && s \in [s_1, s_0] , \\
+        \Bigl| \mathbb E\bigl[ \partial_y^3\Psi(s, S_s) \bigr] \Bigr| & \Le \bigl| \partial_y^3\Psi(0,0) \bigr| + \frac{68\sqrt s\,\mathbb W(f,s)}{45\sigma_f^3 (t - s)^{\frac32}} \Le \frac{97}{100\sigma_f^2 t} + \frac{68\mathbb W^*(f,t)}{45\sigma_f^3 (t - s)^{\frac32}} , && s \in (0, s_1) .
+    \end{align*}
+    If $s_1 > 0$, then $\sigma_f\sqrt{t - s_1} \Ge \frac85\mathbb W^*(f,t)$ by \eqref{eq: s1 def}. Integrating these two bounds over $[s_1, s_0]$ and $(0, s_1)$ with \eqref{eq: s0 def} and \eqref{eq: s1 def} gives
+    \begin{equation*}
+        \int_0^{s_0} \Bigl| \mathbb E\bigl[ \partial_y^3\Psi(s, S_s) \bigr] \Bigr|\,\D s \Le \frac{1}{\sigma_f^2}\biggl( \frac{97}{50}\log\frac{\sigma_f\sqrt{t - s_1}}{4 M \mathfrak D_0} + \frac{97}{100} + \frac{136}{45}\cdot\frac58 \biggr) \Le \frac{1}{\sigma_f^2}\biggl( \frac{2573}{900} + \frac{97}{50}\log\max\Bigl( 1,\, \frac{2\mathbb W^*(f,t)}{5 M \mathfrak D_0} \Bigr) \biggr) ,
+    \end{equation*}
+    and multiplying by $\frac12|\mu(F_2)| \Le M\sigma_f^2 \mathfrak D_0$ from \eqref{eq: second poisson bounds} yields
+    \begin{equation}
+        \frac{|\mu(F_2)|}{2}\int_0^{s_0} \Bigl| \mathbb E\bigl[ \partial_y^3\Psi(s, S_s) \bigr] \Bigr|\,\D s \Le \biggl( \frac{2573}{900} + \frac{97}{50}\log\max\Bigl( 1,\, \frac{2\mathbb W^*(f,t)}{5 M \mathfrak D_0} \Bigr) \biggr) M \mathfrak D_0 .
+        \label{eq: term5}
+    \end{equation}
+    Finally, by \eqref{eq: heat function} at $s = s_0$, \eqref{eq: second increment}, and \eqref{eq: s0 def},
+    \begin{equation}
+        \bigl| \mathbb E[\ell(S_t)] - \mathbb E[\Psi(s_0, S_{s_0})] \bigr| \Le \mathbb E\bigl| S_t - S_{s_0} - \sigma_f\sqrt{t - s_0}\,\chi \bigr| \Le \bigl( 32 M^2 + 4 \bigr)^{\frac12} \mathfrak D_0 \Le \Bigl( 4\sqrt 2\,M + \frac{\sqrt 2}{4 M} \Bigr) \mathfrak D_0 .
+        \label{eq: end comparison}
+    \end{equation}
+    Since $\Psi(0,0) = \mathbb E[\ell(\sigma_f\sqrt t\,\chi)]$, combining \eqref{eq: heat identity} with \eqref{eq: term1}, \eqref{eq: term23}, \eqref{eq: term4}, \eqref{eq: term5}, and \eqref{eq: end comparison} and taking the supremum over $\ell$ in \eqref{eq: distance} proves \eqref{eq: self bound} with $J_p$ in \eqref{eq: Jp def}.
+
+    We now choose $p$ across three ranges of $\alpha$ according to Table~\ref{tab: ranges} and verify every entry of the table.
+
+\begin{table}[!htb]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{range of $\alpha$} & $p$ & $\frac{\lambda_0}{\lambda} \Le$ & $T_p \Le$ & $M \Ge$ & $J_p \Le$ & $\frac{\mathbb W^*(f,t)}{M \mathfrak D_0} \Le$ & $\frac{M}{1 + \log\alpha} \Le$ \\
+\midrule
+$1 < \alpha \Le e^{\frac12}$ & $10$ & $\frac{33}{20}$ & $\frac85$ & $\frac{497}{100}$ & $\frac{62}{5}$ & $\frac{161}{10}$ & $\frac{501}{100}$ \\
+$e^{\frac12} < \alpha \Le e^2$ & $14$ & $\frac{12}{5}$ & $\frac{37}{25}$ & $\frac{71}{10}$ & $\frac{64}{5}$ & $\frac{83}{5}$ & $\frac{477}{100}$ \\
+$\alpha > e^2$ & $8 + 2\lceil 3\log\alpha \rceil$ & $\frac{21}{8}$ & $\frac75$ & $\frac{13}{2}$ & $\frac{147}{10}$ & $\frac{94}{5}$ & $\frac{213}{50}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exponent $p$ and explicit bounds for $\frac{\lambda_0}{\lambda}$, $T_p$, $M$, $J_p$, $\frac{\mathbb W^*(f,t)}{M \mathfrak D_0}$, and $\frac{M}{1 + \log\alpha}$ on three ranges of $\alpha$.}
+\label{tab: ranges}
+\end{table}
+
+    In each row, the bound on $\frac{\lambda_0}{\lambda}$ follows from \eqref{eq: rate ratio}, and the bound on $T_p$ follows from \eqref{eq: block sum}, since $T_p$ is decreasing in $p$ and $p \Ge 22$ in the third row. The moment factor $M$ in \eqref{eq: moment factor} is increasing in $\alpha$, so its lower bounds in the first two rows follow by evaluating \eqref{eq: moment factor} at $\alpha = 1$ and $\alpha = e^{\frac12}$. In the third row, setting $k := \lceil 3\log\alpha \rceil \Ge 7$ gives $3\log\alpha > k - 1$ and hence
+    \begin{equation*}
+        \frac{4\log\alpha}{p} = \frac{2\log\alpha}{k + 4} > \frac{2(k - 1)}{3(k + 4)} \Ge \frac{4}{11} .
+    \end{equation*}
+    Since the first factor of \eqref{eq: moment factor} is at least $\alpha^{\frac4p}$ and the product in \eqref{eq: moment factor} is nondecreasing in $p$, we obtain
+    \begin{equation*}
+        M \Ge e^{\frac{4}{11}}\prod_{j=3}^{11} ( 1 + j^2 )^{\frac{1}{22}} \Ge \frac{13}{2} .
+    \end{equation*}
+    Substituting the row bounds on $\frac{\lambda_0}{\lambda}$, $T_p$, and $M$ into \eqref{eq: Jp def} yields the sixth-column bounds on $J_p$. In the third row, this bounds the three powers with exponents $\frac4p$ and $\frac12 - \frac2p$ by $1$, $\bigl( \frac{29}{2} \bigr)^{\frac12}$, and $\bigl( \frac{21}{4}\cdot 5^{\frac14} \bigr)^{\frac{2}{11}}$.
+
+    Because the right side of \eqref{eq: self bound} is nondecreasing in $t$, applying \eqref{eq: self bound} at every $s \in (0,t]$ and taking the supremum in \eqref{eq: W star def} shows that \eqref{eq: self bound} holds with $\mathbb W^*(f,t)$ on the left side. In each row of Table~\ref{tab: ranges}, writing $\bar J$ for the sixth-column bound on $J_p$, the function $y \mapsto y - \bar J - \frac{97}{50}\log\bigl( \frac{2y}{5} \bigr)$ is strictly increasing on $[\frac{97}{50}, \infty)$ and positive at the seventh-column value. Since $\mathbb W^*(f,t)$ is finite, this proves the bound on $\frac{\mathbb W^*(f,t)}{M \mathfrak D_0}$ in the seventh column.
+
+    It remains to verify the last column of Table~\ref{tab: ranges}. In the first row, $p = 10$, and the derivative of
+    \begin{equation*}
+        \alpha \mapsto \frac{1}{1 + \log\alpha}\Bigl( \frac{3 + \sqrt5}{2}\alpha - \frac{1 + \sqrt5}{2} \Bigr)^{\frac25}
+    \end{equation*}
+    has the same sign as
+    \begin{equation*}
+        \frac{1 + \sqrt5}{2} - \frac{3 + \sqrt5}{10}\alpha(3 - 2\log\alpha) .
+    \end{equation*}
+    Because $\alpha(3 - 2\log\alpha)$ is increasing on $[1, e^{\frac12}]$, this difference is positive at $\alpha = e^{\frac{9}{100}}$ and negative at $\alpha = e^{\frac{1}{10}}$. Hence the quotient attains its maximum on $[1, e^{\frac12}]$ at a point $\alpha \in (e^{\frac{9}{100}}, e^{\frac{1}{10}})$ where
+    \begin{equation*}
+        \frac{3 + \sqrt5}{2}\alpha - \frac{1 + \sqrt5}{2} = \frac{3 + \sqrt5}{5}\alpha(1 + \log\alpha) ,
+    \end{equation*}
+    and at this point it satisfies
+    \begin{equation*}
+        \Bigl( \frac{3 + \sqrt5}{5}\alpha \Bigr)^{\frac25}(1 + \log\alpha)^{-\frac35} \Le \Bigl( \frac{3 + \sqrt5}{5} e^{\frac{1}{10}} \Bigr)^{\frac25}\Bigl( \frac{109}{100} \Bigr)^{-\frac35} ,
+    \end{equation*}
+    which gives the first-row bound $\frac{501}{100}$ on $\frac{M}{1 + \log\alpha}$. In the second row, $p = 14$, and the derivative of the corresponding quotient with exponent $\frac27$ has the sign of
+    \begin{equation*}
+        \frac{1 + \sqrt5}{2} - \frac{3 + \sqrt5}{14}\alpha(5 - 2\log\alpha) .
+    \end{equation*}
+    On $[e^{\frac12}, e^2]$, the function $\alpha(5 - 2\log\alpha)$ increases on $[e^{\frac12}, e^{\frac32}]$ and decreases on $[e^{\frac32}, e^2]$, and $e^2 > 4 e^{\frac12}$, so $\alpha(5 - 2\log\alpha) \Ge 4 e^{\frac12}$ throughout $[e^{\frac12}, e^2]$ and the derivative is negative. Thus the quotient is maximized at $\alpha = e^{\frac12}$, giving the second-row bound $\frac{477}{100}$.
+
+    In the third row, $\frac p2 = 4 + \lceil 3\log\alpha \rceil$, so
+    \begin{equation*}
+        \alpha^{\frac4p} \Le \exp\Bigl( \frac23 - \frac{16}{3p} \Bigr) , \qquad
+        \frac p2 - 2 < 3(1 + \log\alpha) , \qquad
+        \frac{3}{\sqrt 2}\Bigl( \frac52 + \log 2 \Bigr)\frac{3 + \sqrt5}{2} \Le 18 .
+    \end{equation*}
+    Therefore the first factor of \eqref{eq: moment factor} is at most $(18\alpha)^{\frac4p}$. Moreover,
+    \begin{equation*}
+        \prod_{j=3}^{p/2} ( 1 + j^2 ) \Le 4\prod_{j=3}^{p/2} j^2 = \biggl( \Bigl( \frac p2 \Bigr)! \biggr)^2 , \qquad
+        \Bigl( \frac p2 \Bigr)! \Le e\sqrt{\frac p2}\Bigl( \frac{p}{2e} \Bigr)^{\frac p2} ,
+    \end{equation*}
+    and combining these bounds gives
+    \begin{equation*}
+        M \Le \frac p2\exp\biggl( -\frac13 + \frac2p\Bigl( 1 + \frac12\log\frac p2 + 2\log 18 - \frac83 \Bigr) \biggr) .
+    \end{equation*}
+    The exponent is decreasing for $p \Ge 22$, and
+    \begin{equation*}
+        \frac p2 \Le \frac{11}{9}\Bigl( \frac p2 - 2 \Bigr) < \frac{11}{3}(1 + \log\alpha) ,
+    \end{equation*}
+    which yields the third-row bound $\frac{213}{50}$.
+
+    In every row of Table~\ref{tab: ranges}, the product of the last two columns is at most $82$. Hence
+    \begin{equation}
+        \sqrt t\,\mathbb W(f,t) \Le \mathbb W^*(f,t) \Le 82(1 + \log\alpha) \mathfrak D_0 , \qquad \forall t > 0 ,
+        \label{eq: distance bound}
+    \end{equation}
+    which is \eqref{eq: clt} by \eqref{eq: scale}.
+\end{proof}
+
+\subsection{Proof of Corollary~\ref{cor: initial}}
+\label{app: initial}
+
+We combine \eqref{eq: distance bound} with the $L^{\frac43}(\mu)$ bound \eqref{eq: decorrelation l43} and velocity reversal \eqref{eq: reversed law} to prove Corollary~\ref{cor: initial}.
+
+\begin{proof}[Proof of Corollary~\ref{cor: initial}]
+    Fix $t > 0$. By \eqref{eq: reversed law}, the reversed process $\bigl( \iota(Z_{t-s}) \bigr)_{0 \Le s \Le t}$ has the same law as $(Z_s)_{0 \Le s \Le t}$, and since $f$ depends only on the position, its time integral over $[0,t]$ equals $S_t$. For any $1$-Lipschitz function $G \colon \mathbb R \to \mathbb R$ and any $\psi \in L^{\frac43}(\mu)$, applying \eqref{eq: decorrelation l43} to $\psi\circ\iota$ together with \eqref{eq: rate ratio} and \eqref{eq: source moments} gives
+    \begin{equation}
+    \begin{aligned}
+        \Bigl| \mathbb E\bigl[ (\psi(Z_0) - \mu(\psi)) G(S_t) \bigr] \Bigr| & = \Bigl| \mathbb E\bigl[ G(S_t)((\psi\circ\iota)(Z_t) - \mu(\psi)) \bigr] \Bigr| \Le \frac{5}{\sqrt 2\,\lambda}\norm{f}_{L^4(\mu)}\norm{\psi}_{L^{\frac43}(\mu)} \\
+        & \Le \frac{5\cdot 5^{\frac14}}{\sqrt 2}\frac{\lambda_0}{\lambda} \mathfrak D_0\norm{\psi}_{L^{\frac43}(\mu)} \Le 6(1 + \log\alpha) \mathfrak D_0\norm{\psi}_{L^{\frac43}(\mu)} .
+    \end{aligned}
+        \label{eq: initial decorrelation}
+    \end{equation}
+    To verify the last inequality of \eqref{eq: initial decorrelation}, consider
+    \begin{equation*}
+        \varphi(\alpha) := 6(1 + \log\alpha) - \frac{5\cdot 5^{\frac14}}{\sqrt 2}\Bigl( \frac{3 + \sqrt5}{2} - \frac{1 + \sqrt5}{2\alpha} \Bigr) ,
+    \end{equation*}
+    which attains its minimum on $(0,\infty)$ at $\alpha = \frac{5\cdot 5^{\frac14}(1 + \sqrt5)}{12\sqrt 2}$, where $\varphi(\alpha) > 0$.
+
+    Let $\psi := \frac{\D\mu_0}{\D\mu}$, so that $\mu(\psi) = 1$ and $\norm{\psi}_{L^{\frac43}(\mu)} \Ge 1$. For any $1$-Lipschitz function $\ell \colon \mathbb R \to \mathbb R$, the expectation of $\ell(t^{-\frac12}S_t)$ under $Z_0 \sim \mu_0$ equals $\mathbb E[\psi(Z_0)\ell(t^{-\frac12}S_t)]$. Applying \eqref{eq: initial decorrelation} to $G(y) := \sqrt t\,\ell(t^{-\frac12}y)$ together with \eqref{eq: distance} and \eqref{eq: distance bound} yields
+    \begin{equation*}
+        \mathbb W(\mu_0, f, t) \Le \mathbb W(f,t) + \frac{6(1 + \log\alpha) \mathfrak D_0}{\sqrt t}\norm{\psi}_{L^{\frac43}(\mu)} \Le \frac{88(1 + \log\alpha) \mathfrak D_0}{\sqrt t}\norm{\psi}_{L^{\frac43}(\mu)} ,
+    \end{equation*}
+    which is \eqref{eq: clt initial} by \eqref{eq: scale}.
+\end{proof}
+
+
+% ============================================================================
+% APPENDIX C: PROOFS FOR SHARPNESS
+% ============================================================================
+\section{Proofs for sharpness}
+\label{app: sharpness}
+
+We finally prove Lemmas~\ref{lem: quadratic clt} and~\ref{lem: logarithm}. Throughout this appendix, $f \in C^1(\mathcal X)$ is nonconstant with $\norm{\nabla f}_\infty < \infty$ and $\mu(f) = 0$, $\phi$ is its Poisson solution \eqref{eq: asymptotic variance}, $\sigma_f > 0$, and $S_t$ is the time integral in \eqref{eq: second moment integral}. Testing \eqref{eq: distance} with $\ell(y) = -|y|$ gives the basic lower bound
+\begin{equation}
+    \sqrt t\,\mathbb W(f,t) \Ge \sqrt{\frac{2t}{\pi}}\,\sigma_f - \mathbb E|S_t| , \qquad \forall t > 0 .
+    \label{eq: absolute lower}
+\end{equation}
+
+\subsection{Bounded velocity gradient and the quadratic potential}
+\label{app: quadratic}
+
+Applying \eqref{eq: domain ito} to $\varrho = \phi$ decomposes $S_t$ into a coboundary and a continuous martingale:
+\begin{equation}
+\begin{aligned}
+    S_t & = \phi(Z_0) - \phi(Z_t) + N_t , \qquad
+    N_t := \sqrt{2\gamma}\int_0^t \nabla_v\phi(Z_s)\cdot \D B_s , \\
+    \mathbb E\bigl[ (N_s - N_{s'})^2 \bigr] & = \sigma_f^2(s - s') , \qquad 0 \Le s' \Le s .
+\end{aligned}
+    \label{eq: martingale}
+\end{equation}
+When $\nabla_v\phi$ is uniformly bounded, the quadratic variation of $N_t$ has Lipschitz increments, and a self-bounding heat-equation argument removes the logarithmic factor.
+
+\begin{lemma}
+\label{lem: bounded gradient}
+    If $\nabla_v\phi \in L^\infty(\mu)$, then with $\lambda$ in \eqref{eq: rate form}, every $t > 0$ satisfies
+    \begin{equation}
+        \mathbb W(f,t) \Le C\sqrt{\frac{\gamma}{\lambda}}\,\frac{\norm{\nabla_v\phi}_{L^\infty(\mu)}}{\sqrt t} .
+        \label{eq: gradient clt}
+    \end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem: bounded gradient}]
+    Introduce the scale parameter and auxiliary Poisson pair
+    \begin{equation}
+    \begin{aligned}
+        \mathfrak D_1 & := \sqrt{\frac{\gamma}{\lambda}}\,\norm{\nabla_v\phi}_{L^\infty(\mu)} , &
+        \psi_1 & := 2\gamma|\nabla_v\phi|^2 - \sigma_f^2 , \\
+        \Phi & := \int_0^\infty e^{r\mathcal L} \psi_1\,\D r , &
+        \psi_2 & := 2\gamma\nabla_v\phi\cdot\nabla_v\Phi .
+    \end{aligned}
+        \label{eq: D1 aux}
+    \end{equation}
+    By \eqref{eq: rate form}, $\frac{\gamma^2 + 2m + K}{2m\gamma} < \frac{1}{2\lambda}$, so \eqref{eq: poisson moments} and \eqref{eq: D1 aux} yield
+    \begin{equation*}
+        \sigma_f \Le \sqrt{2\lambda}\,\mathfrak D_1 , \qquad
+        \norm{\phi} \Le \frac{\sigma_f}{\sqrt{2\lambda}} \Le \mathfrak D_1 , \qquad
+        \norm{\psi_1} \Le C\sqrt\lambda\,\mathfrak D_1\sigma_f .
+    \end{equation*}
+    Applying \eqref{eq: resolvent bound} to $\Phi$ and $\psi_1$ in \eqref{eq: D1 aux} then yields
+    \begin{equation}
+    \begin{aligned}
+        \norm{\Phi} & \Le \frac{C}{\sqrt\lambda}\mathfrak D_1\sigma_f \Le C \mathfrak D_1^2 , \qquad
+        \norm{\nabla_v\Phi} \Le \frac{C}{\sqrt\gamma}\mathfrak D_1\sigma_f , \\
+        |\mu(\psi_2)| & \Le C \mathfrak D_1\sigma_f^2 , \qquad
+        \norm{\psi_2} \Le C\sqrt\lambda\,\mathfrak D_1^2\sigma_f .
+    \end{aligned}
+        \label{eq: D1 norms}
+    \end{equation}
+    For $s = 0$, $N_0 = 0$ is constant and $\mathbb E[G(N_0)(\psi_2(Z_0) - \mu(\psi_2))] = 0$. For $s > 0$, set $n := \lceil\lambda s\rceil$ and
+    \begin{equation*}
+        t_j := \max\Bigl( s - \frac{n - j}{\lambda}, 0 \Bigr) , \qquad j = 0, \dots, n .
+    \end{equation*}
+    Then $t_0 = 0$, $t_n = s$, $t_j - t_{j-1} \Le \lambda^{-1}$, and $\lambda(s - t_j) = n - j$ for $j = 1, \dots, n$. Apply \eqref{eq: decorrelation sum} along $(t_j)_{j=0}^n$ with $N$ in place of $S$ and $\psi = \psi_2$. By Cauchy--Schwarz, \eqref{eq: l2 decay}, \eqref{eq: martingale}, and \eqref{eq: D1 norms}, every $1$-Lipschitz function $G \colon \mathbb R \to \mathbb R$ and every $s \Ge 0$ satisfy
+    \begin{equation}
+        \Bigl| \mathbb E\bigl[ G(N_s)(\psi_2(Z_s) - \mu(\psi_2)) \bigr] \Bigr| \Le C \mathfrak D_1^2\sigma_f^2 .
+        \label{eq: martingale decorrelation}
+    \end{equation}
+
+    With the running supremum $\mathbb W^*(f,t)$ in \eqref{eq: W star def}, to prove \eqref{eq: gradient clt} it suffices to show that for every $\varepsilon \in (0,1]$ and every $t > 0$,
+    \begin{equation}
+        \sqrt t\,\mathbb W(f,t) \Le C\varepsilon^{-1} \mathfrak D_1 + C\varepsilon\mathbb W^*(f,t) .
+        \label{eq: gradient bootstrap}
+    \end{equation}
+    Indeed, taking the supremum over $(0,t]$ in \eqref{eq: W star def} and choosing $\varepsilon$ with $C\varepsilon \Le \frac12$ then yields $\mathbb W^*(f,t) \Le C \mathfrak D_1$. If $\sigma_f\sqrt t \Le \varepsilon^{-1} \mathfrak D_1$, then \eqref{eq: distance}, \eqref{eq: martingale}, and $\norm{\phi} \Le \mathfrak D_1$ give \eqref{eq: gradient bootstrap}. Otherwise, choose $s_0 \in (0,t)$ with $\sigma_f\sqrt{t - s_0} = \varepsilon^{-1} \mathfrak D_1$, and let $\Psi$ be defined by \eqref{eq: heat function} for a $1$-Lipschitz function $\ell$. Applying It\^o's formula to $\Psi(s,N_s)$ and $\frac12\Phi(Z_s)\partial_y^2\Psi(s,N_s)$ on $[0,s_0]$ together with \eqref{eq: heat equation} cancels $\frac12 \psi_1\partial_y^2\Psi$ and gives
+    \begin{equation}
+    \begin{aligned}
+        \mathbb E[\Psi(s_0,N_{s_0})] & - \Psi(0,0) = -\frac12\mathbb E\bigl[ \Phi(Z_{s_0})\partial_y^2\Psi(s_0,N_{s_0}) \bigr] + \frac14\int_0^{s_0}\mathbb E\bigl[ (\Phi \psi_1)(Z_s)\partial_y^4\Psi(s,N_s) \bigr]\,\D s \\
+        & \quad + \frac12\int_0^{s_0}\mathbb E\bigl[ (\psi_2(Z_s) - \mu(\psi_2))\partial_y^3\Psi(s,N_s) \bigr]\,\D s + \frac{\mu(\psi_2)}{2}\int_0^{s_0}\mathbb E\bigl[ \partial_y^3\Psi(s,N_s) \bigr]\,\D s .
+    \end{aligned}
+        \label{eq: gradient ito}
+    \end{equation}
+
+    By \eqref{eq: D1 norms} and \eqref{eq: heat derivatives}, $\norm{\Phi} \Le C \mathfrak D_1^2$ and $\norm{\Phi}\norm{\psi_1} \Le C \mathfrak D_1^2\sigma_f^2$, so the $\Phi(Z_{s_0})$ and $\Phi \psi_1$ terms in \eqref{eq: gradient ito} satisfy
+    \begin{equation*}
+        \Bigl| \mathbb E\bigl[ \Phi(Z_{s_0})\partial_y^2\Psi(s_0,N_{s_0}) \bigr] \Bigr| + \int_0^{s_0} \Bigl| \mathbb E\bigl[ (\Phi \psi_1)(Z_s)\partial_y^4\Psi(s,N_s) \bigr] \Bigr|\,\D s \Le \frac{C \mathfrak D_1^2}{\sigma_f\sqrt{t - s_0}} = C\varepsilon \mathfrak D_1 ,
+    \end{equation*}
+    while the $\psi_2 - \mu(\psi_2)$ integral is at most $C\varepsilon \mathfrak D_1$ by \eqref{eq: martingale decorrelation}. For the $\mu(\psi_2)$ integral in \eqref{eq: gradient ito}, combining \eqref{eq: third center} with $\mathbb E|S_s - N_s| \Le 2 \mathfrak D_1$ from \eqref{eq: martingale} and \eqref{eq: heat derivatives} gives
+    \begin{equation*}
+        \Bigl| \mathbb E\bigl[ \partial_y^3\Psi(s,N_s) \bigr] \Bigr| \Le \frac{C}{\sigma_f^2 t} + \frac{C\bigl( \mathbb W^*(f,t) + \mathfrak D_1 \bigr)}{\sigma_f^3 (t - s)^{\frac32}} ,
+    \end{equation*}
+    so multiplying by $|\mu(\psi_2)| \Le C \mathfrak D_1\sigma_f^2$ and integrating over $[0,s_0]$ gives at most $C \mathfrak D_1 + C\varepsilon\mathbb W^*(f,t)$. By \eqref{eq: martingale},
+    \begin{equation*}
+        \bigl| \mathbb E[\ell(S_t)] - \mathbb E[\Psi(s_0,N_{s_0})] \bigr| \Le \mathbb E|S_t - N_{s_0}| + \sigma_f\sqrt{t - s_0} \Le 2 \mathfrak D_1 + 2\sigma_f\sqrt{t - s_0} \Le C\varepsilon^{-1} \mathfrak D_1 ,
+    \end{equation*}
+    which combines with \eqref{eq: gradient ito} to prove \eqref{eq: gradient bootstrap}.
+\end{proof}
+
+We now combine Lemma~\ref{lem: bounded gradient} with the lower bound \eqref{eq: quadratic lower tool} to prove Lemma~\ref{lem: quadratic clt}.
+
+\begin{proof}[Proof of Lemma~\ref{lem: quadratic clt}]
+    For $U(x) = \frac m2 |x|^2$ on $\mathcal X = \mathbb R^d$, Assumptions~\ref{ass: manifold}--\ref{ass: poincare} hold with $K = 0$ and spectral gap $m$. To prove the upper bound in \eqref{eq: quadratic clt}, let $q$ solve $q'' + \gamma q' + m q = 0$ with $q(0) = 1$ and $q'(0) = 0$. Linearity of \eqref{eq: uld} gives $|\nabla_v e^{r\mathcal L} f| \Le m^{-1}|q'(r)|\norm{\nabla f}_\infty$. Moreover,
+    \begin{equation*}
+        \int_0^\infty |q'(r)|\,\D r = 1 \quad \text{for } \gamma^2 \Ge 4m , \qquad
+        |q'(r)| \Le m\min\biggl( r,\, \Bigl( m - \frac{\gamma^2}{4} \Bigr)^{-\frac12} \biggr) e^{-\frac{\gamma r}{2}} \quad \text{for } \gamma^2 < 4m .
+    \end{equation*}
+    Integrating over $r \Ge 0$ gives in both regimes
+    \begin{equation}
+        \norm{\nabla_v\phi}_{L^\infty(\mu)} \Le \frac{C(\gamma + \sqrt m)}{m\gamma}\norm{\nabla f}_\infty .
+        \label{eq: quadratic grad}
+    \end{equation}
+    Combining \eqref{eq: quadratic grad} with $\sqrt{\gamma/\lambda} \Le C(\gamma + \sqrt m) m^{-\frac12}$ from \eqref{eq: rate lower} and Lemma~\ref{lem: bounded gradient} yields the upper bound of \eqref{eq: quadratic clt}.
+
+    Conversely, to prove the lower bound in \eqref{eq: quadratic clt}, note that $\mathbb E|S_t| \Le t\norm{f}$. Choosing $t$ with $2\sqrt t\norm{f} = \sqrt{2/\pi}\,\sigma_f$ in \eqref{eq: absolute lower} and applying \eqref{eq: poincare} gives
+    \begin{equation}
+        \frac{\sqrt t\,\mathbb W(f,t)}{\norm{\nabla f}_\infty} \Ge \frac{\sigma_f^2}{2\pi\norm{\nabla f}_\infty\norm{f}} \Ge \frac{\sqrt m\,\sigma_f^2}{2\pi\norm{\nabla f}_\infty^2} .
+        \label{eq: coefficient lower}
+    \end{equation}
+    Consider the regularized test function
+    \begin{equation*}
+        f_\varepsilon(x) := \bigl( x_1^2 + \varepsilon^2 \bigr)^{\frac12} - \mu\Bigl( \bigl( x_1^2 + \varepsilon^2 \bigr)^{\frac12} \Bigr) , \qquad \varepsilon > 0 ,
+    \end{equation*}
+    which satisfies $\norm{\nabla f_\varepsilon}_\infty = 1$ and $\mu\bigl( f_\varepsilon(x_1^2 - m^{-1}) \bigr) \to \sqrt{2/\pi}\, m^{-\frac32}$ as $\varepsilon \to 0$. Substituting $f_\varepsilon$ into \eqref{eq: quadratic lower tool} yields
+    \begin{equation*}
+        \liminf_{\varepsilon \to 0} \sigma_{f_\varepsilon}^2 \Ge \frac{\gamma^2 + m}{\pi m^2\gamma} ,
+    \end{equation*}
+    and inserting this limit into \eqref{eq: coefficient lower} gives
+    \begin{equation*}
+        \sup_f \sup_{t > 0} \frac{\sqrt t\,\mathbb W(f,t)}{\norm{\nabla f}_\infty} \Ge \frac{\gamma^2 + m}{2\pi^2 m^{\frac32}\gamma} \Ge \frac{(\gamma + \sqrt m)^2}{40 m^{\frac32}\gamma} ,
+    \end{equation*}
+    since $4\pi^2 < 40$.
+\end{proof}
+
+\subsection{Warped-product construction}
+\label{app: logarithm}
+
+We now construct the warped-product manifold and prove Lemma~\ref{lem: logarithm}.
+
+\begin{proof}[Proof of Lemma~\ref{lem: logarithm}]
+    We first construct a family of warped-product manifolds indexed by a parameter $R \Ge 3$ with uniform curvature and spectral-gap bounds. Define the radial function
+    \begin{equation}
+        U_0(y) := \sqrt{1 + y^2} - 1 ,
+        \label{eq: U0 def}
+    \end{equation}
+    which satisfies
+    \begin{equation}
+        (1 + U_0(y)) U_0'(y) = y , \qquad
+        |U_0'(y)| \Le 1 , \qquad
+        |y| - 1 \Le U_0(y) \Le |y| .
+        \label{eq: U0 props}
+    \end{equation}
+    Fix smooth functions $\mathfrak j, \mathfrak z$ on $\mathbb R$ such that $\mathfrak j$ is nondecreasing with $\mathfrak j = 0$ on $(-\infty,0]$ and $\mathfrak j = 1$ on $[1,\infty)$, while $\mathfrak z \in [-10,0]$ is supported in $(2,4)$ with $\mathfrak z = -10$ on $[\frac52, \frac72]$. Fix an integer $d \Ge 3$ large enough that
+    \begin{equation}
+        \int_0^4 (4 - s)\mathfrak z'(s)^2\,\D s \Le d - 1 ,
+        \label{eq: d choice}
+    \end{equation}
+    and define $\mathfrak l$ on $\mathbb R$ with $\mathfrak l = 0$ on $(-\infty,0]$ by
+    \begin{equation}
+        \mathfrak l''(s) = \frac{\mathfrak z'(s)^2}{d - 1} + \mathfrak j(s - 4) ,
+        \label{eq: l second}
+    \end{equation}
+    so that $0 \Le \mathfrak l \Le 1$ on $[0,4]$ by \eqref{eq: d choice} and $\mathfrak l'' = 1$ on $[5,\infty)$. For $\delta > 0$ and $R \Ge 3$, endow $\mathcal X = \mathbb R \times \mathbb S^{d-1}$ with the warped-product metric $\D y^2 + \rho(y)^2\,\D\theta^2$ and potential $U(y,\theta)$ built from $U_0$ in \eqref{eq: U0 def}:
+    \begin{equation}
+        \rho(y) := \delta\exp\Bigl( \frac{\mathfrak z(|y| - R)}{d - 1} \Bigr) , \quad
+        \bar U(y) := U_0(y) + \mathfrak l(|y| - R) , \quad
+        U(y,\theta) := \bar U(y) + \mathfrak z(|y| - R) .
+        \label{eq: warped defs}
+    \end{equation}
+
+    We next verify Assumptions~\ref{ass: manifold}--\ref{ass: poincare} for \eqref{eq: warped defs}. Since $\rho(y)^{d-1} e^{-U(y,\theta)} = \delta^{d-1} e^{-\bar U(y)}$, under $\bar\mu$ the coordinates $y$ and $\theta$ are independent, $\theta$ is uniform on $\mathbb S^{d-1}$, and the marginal density of $y$ satisfies
+    \begin{equation}
+        \frac1C e^{-\bar U(y)} \Le \frac{\bar\mu(\D y)}{\D y} \Le C e^{-\bar U(y)} .
+        \label{eq: marginal density}
+    \end{equation}
+    By the warped-product Ricci and Hessian formulas \citep[Section~2.1]{kotschwar2007rotationally} together with \eqref{eq: l second} and \eqref{eq: warped defs}, $(\Ric + \nabla^2 U)(\partial_y, w) = 0$ for every $w \perp \partial_y$, while for every $y \Ge 0$ and every unit tangent vector $w \perp \partial_y$,
+    \begin{equation}
+    \begin{aligned}
+        \partial_y\cdot(\Ric + \nabla^2 U)\partial_y & = U_0''(y) + \mathfrak j(y - R - 4) \Ge 0 , \\
+        w\cdot(\Ric + \nabla^2 U) w & = \frac{d - 2}{\rho^2} - \frac{\mathfrak z'' + (\mathfrak z')^2 - \mathfrak z'\partial_y U}{d - 1} \Ge \frac{d - 2}{\delta^2} - C .
+    \end{aligned}
+        \label{eq: warped curvature}
+    \end{equation}
+    By reflection symmetry $y \mapsto -y$, fixing $\delta > 0$ sufficiently small in \eqref{eq: warped curvature} ensures \eqref{eq: curvature} on all of $\mathcal X$ with $K = 0$. Let $m_R$ denote the spectral gap of $-\bar{\mathcal L}$ for \eqref{eq: warped defs}. Since $\bar U' \Ge 1/\sqrt 2$ on $[1,\infty)$ and $\rho \Le \delta$, tensorizing the one-dimensional Poincar\'e inequality of $e^{-\bar U(y)}\,\D y$ with the spectral gap $(d - 1)/\delta^2$ of the sphere of radius $\delta$ bounds $m_R$ from below. Testing \eqref{eq: poincare} with $g(y,\theta) = y$ bounds $m_R$ from above, giving
+    \begin{equation}
+        \frac1C \Le m_R \Le C , \qquad \forall R \Ge 3 .
+        \label{eq: warped poincare}
+    \end{equation}
+    Furthermore, since $\rho \Le \delta$, the Dirichlet form of $-\bar{\mathcal L}$ dominates the decoupled form on $L^2(e^{-\bar U(y)}\,\D y) \otimes L^2(\mathbb S^{d-1})$. Because $\mathbb S^{d-1}$ is compact and $\frac14(\bar U')^2 - \frac12\bar U'' \to \infty$ as $|y| \to \infty$, Corollary~4.10.9 of \citep{bakry2014analysis} and min-max comparison imply that $\bar{\mathcal L}$ has discrete spectrum.
+
+    We now bound $\mathbb E|S_t|$ from above for the radial coordinate $f(y,\theta) := y$, which satisfies $\mu(f) = 0$ and $|\nabla f| = 1$. Writing $v_1 := v\cdot\partial_y$, define the auxiliary function
+    \begin{equation}
+        \Xi(y,\theta,v) := v_1\bigl( 1 + U_0(y) \bigr) + \frac13 v_1^3 ,
+        \label{eq: Xi def}
+    \end{equation}
+    and note from the warped-product connection that
+    \begin{equation}
+        \mathcal A v_1 = -\partial_y U + \frac{\rho'(y)}{\rho(y)}\bigl( |v|^2 - v_1^2 \bigr) .
+        \label{eq: A v1}
+    \end{equation}
+    Combining \eqref{eq: U0 props}, \eqref{eq: Xi def}, and \eqref{eq: A v1} gives the exact transport identity
+    \begin{equation}
+        f + \mathcal A\Xi = \bigl( 1 + U_0(y) + v_1^2 \bigr)\Bigl( U_0'(y) - \partial_y U + \frac{\rho'(y)}{\rho(y)}\bigl( |v|^2 - v_1^2 \bigr) \Bigr) ,
+        \label{eq: Xi remainder}
+    \end{equation}
+    which vanishes identically on $\{|y| \Le R\}$ by \eqref{eq: warped defs}. Integrating \eqref{eq: Xi def} and \eqref{eq: Xi remainder} against \eqref{eq: marginal density} yields
+    \begin{equation}
+        \norm{\Xi} + \norm{\nabla_v\Xi} \Le C , \qquad
+        \norm{f + \mathcal A\Xi}_{L^1(\mu)} \Le C R e^{-U_0(R)} .
+        \label{eq: Xi moments}
+    \end{equation}
+    We apply It\^o's formula to $\Xi$ along $(Z_s)_{0\Le s\Le t}$ and to $\Xi\circ\iota = -\Xi$ along $(\iota(Z_{t-s}))_{0\Le s\Le t}$, which has the same law by \eqref{eq: reversed law}. Taking half their difference cancels $\mathcal S\Xi$ over $[0,t]$ and gives
+    \begin{equation}
+    \begin{aligned}
+        S_t & = \Xi(Z_0) - \Xi(Z_t) + \frac12(\zeta - \zeta') + \int_0^t (f + \mathcal A\Xi)(Z_s)\,\D s , \\
+        \mathbb E[\zeta^2] & = \mathbb E[(\zeta')^2] = 2\gamma t\,\mu\bigl( |\nabla_v\Xi|^2 \bigr) ,
+    \end{aligned}
+        \label{eq: Xi ito}
+    \end{equation}
+    where $\zeta$ and $\zeta'$ are the forward and reversed martingale residuals. Taking absolute values in \eqref{eq: Xi ito} and substituting \eqref{eq: Xi moments} gives
+    \begin{equation}
+        \mathbb E|S_t| \Le C\bigl( 1 + \sqrt{\gamma t} + t R e^{-U_0(R)} \bigr) .
+        \label{eq: warped mean}
+    \end{equation}
+
+    Next, to bound $\sigma_f^2$ from below on $(R+2, R+4)$, define the test function
+    \begin{equation}
+        \Theta(y,\theta,v) := \mathfrak j\Bigl( U_0(R) - 3 - U(y,\theta) - \frac12|v|^2 \Bigr)\mathbf 1_{R+2 < y < R+4} .
+        \label{eq: Theta def}
+    \end{equation}
+    Because $\mathfrak z$ is supported in $(2,4)$, we have $U(y,\theta) \Ge U_0(R)$ near $y = R + 2$ and $y = R + 4$, and $U_0(R) - 3 - U - \frac12|v|^2 \Le 0$ whenever $|v| \Ge \sqrt{14}$, so $\Theta \in C_c^\infty(T\mathcal X)$. Because $U(y,\theta) + \frac12|v|^2$ is conserved by the geodesic drift $\mathcal A$ and $\Theta = 1$ on $\{R + \frac52 \Le y \Le R + \frac72,\, |v| \Le 1\}$, \eqref{eq: marginal density} and \eqref{eq: Theta def} imply
+    \begin{equation}
+        \mathcal A\Theta = 0 , \qquad
+        \mu(f\Theta) \Ge \frac{R}{C} e^{-U_0(R)} , \qquad
+        \mu\bigl( |\nabla_v\Theta|^2 \bigr) \Le C e^{-U_0(R)} .
+        \label{eq: Theta props}
+    \end{equation}
+    Testing \eqref{eq: domain form} with $\varrho = \phi$ and $\psi = \Theta$ and using $\mathcal A\Theta = 0$ from \eqref{eq: Theta props} gives $\gamma\,\mu(\nabla_v\phi\cdot\nabla_v\Theta) = \mu(f\Theta)$, so Cauchy--Schwarz and \eqref{eq: Theta props} yield
+    \begin{equation}
+        \sigma_f^2 = 2\gamma\,\mu\bigl( |\nabla_v\phi|^2 \bigr) \Ge \frac{2\mu(f\Theta)^2}{\gamma\,\mu(|\nabla_v\Theta|^2)} \Ge \frac{R^2 e^{-U_0(R)}}{C\gamma} .
+        \label{eq: warped var}
+    \end{equation}
+    Substituting \eqref{eq: warped mean} and \eqref{eq: warped var} into \eqref{eq: absolute lower} at time $t = \frac{\varepsilon}{\gamma} e^{U_0(R)}$ with a small universal constant $\varepsilon > 0$ gives
+    \begin{equation}
+        \sup_{t > 0} \sqrt t\,\mathbb W(f,t) \Ge \frac{R}{C\gamma} - C\bigl( 1 + e^{\frac12 U_0(R)} \bigr) .
+        \label{eq: well lower}
+    \end{equation}
+
+    Finally, we rescale the metric to match any prescribed parameters $m > 0$ and $\gamma > 0$. Fix a small universal constant $\gamma_0 \in (0, e^{-\frac32}]$. When $\gamma \Le \gamma_0\sqrt m$, choose $R \Ge 3$ and $\kappa > 0$ by
+    \begin{equation}
+        e^{-U_0(R)} = \frac{\gamma^2}{m} , \qquad
+        R \Ge U_0(R) = 2\log\frac{\sqrt m}{\gamma} , \qquad
+        \kappa := \sqrt{\frac{m_R}{m}} .
+        \label{eq: R tau choice}
+    \end{equation}
+    Applying \eqref{eq: well lower} at damping rate $\kappa\gamma$ together with \eqref{eq: warped poincare} and \eqref{eq: R tau choice} gives $\sup_{s > 0}\sqrt s\,\mathbb W(f,s) \Ge R/(C\kappa\gamma)$ once $\gamma_0$ is chosen sufficiently small. Scaling the Riemannian metric on $\mathcal X$ by $\kappa^2$ preserves $\bar\mu$ and $K = 0$, sets the spectral gap to $m_R\kappa^{-2} = m$, normalizes $|\nabla(\kappa f)|_{\mathrm{scaled}} = 1$, and maps $(X_{t/\kappa}, \kappa^{-1} V_{t/\kappa})$ to the scaled dynamics at damping rate $\gamma$. Since
+    \begin{equation*}
+        \frac{1}{\sqrt t}\int_0^t \kappa f(X_{r/\kappa})\,\D r = \kappa^{\frac32}\frac{1}{\sqrt{t/\kappa}}\int_0^{t/\kappa} f(X_s)\,\D s ,
+    \end{equation*}
+    combining this time-space scaling with \eqref{eq: warped poincare} and \eqref{eq: R tau choice} yields
+    \begin{equation*}
+        \sup_{t > 0}\sqrt t\,\mathbb W_{\mathrm{scaled}}(\kappa f, t) = \sup_{t > 0}\kappa^2\sqrt{\frac t\kappa}\,\mathbb W\Bigl( f, \frac t\kappa \Bigr) \Ge \frac{\kappa R}{C\gamma} \Ge \frac{(\gamma + \sqrt m)^2}{C m^{\frac32}\gamma}\Bigl( 1 + \log\frac{\gamma + \sqrt m}{\gamma} \Bigr) .
+    \end{equation*}
+    When $\gamma > \gamma_0\sqrt m$, normalizing a function $f$ in \eqref{eq: quadratic clt} of Lemma~\ref{lem: quadratic clt} to $\norm{\nabla f}_\infty = 1$ on $\mathcal X = \mathbb R^d$ with $U(x) = \frac m2|x|^2$ yields \eqref{eq: logarithm}, since $1 + \log(1 + \gamma^{-1}\sqrt m) \Le 1 + \log(1 + \gamma_0^{-1})$.
+\end{proof}
+
+\end{document}

@@ -1,13 +1,15 @@
 # Quantitative Central Limit Theorem for Underdamped Langevin Dynamics on Riemannian Manifolds
 
-Companion repository for two papers by **Xuda Ye** (Purdue University), **Yuliang Wang** (Duke University), and **Zhihan Zhang** (Université de Montréal):
+Companion repository for papers by **Xuda Ye** (Purdue University), **Yuliang Wang** (Duke University), and **Zhihan Zhang** (Université de Montréal):
 
 1. **Main paper (`Paper/`)**: *Asymptotic Variance and Quantitative Central Limit Theorem for Underdamped Langevin Dynamics on Riemannian Manifolds*
    - Establishes an explicit $L^2(\mu)$ hypocoercive decay rate $\lambda$ under a Poincaré inequality ($m^{-1}$) and a Bakry–Émery curvature lower bound $\mathrm{Ric} + \nabla^2 U \ge -K$ ($K \ge 0$), bounds the normalized asymptotic variance $\mathbb{V}(\gamma)$ and mixing time $t_{\mathrm{mix}}(\gamma)$, and proves a quantitative central limit theorem in Wasserstein-1 distance at rate $t^{-1/2}$.
-2. **Sharp-constant companion paper (`Sharp/`)**: *Sharp and Explicit Bound in Central Limit Theorem for Underdamped Langevin Dynamics*
-   - Proves the explicit universal constant **$C = 12$** for the stationary quantitative CLT (Theorem 1), extends the bound to nonstationary initial laws with density in $L^{4/3}(\mu)$ with constant **$C = 18$** (Corollary 1, deduced analytically from Theorem 1), and establishes sharpness in $\gamma$ and $m$ for $K = 0$—matching the algebraic prefactor on $\mathbb{R}^d$ with a quadratic potential (Lemma 1) and proving the necessity of the logarithmic factor on a warped-product manifold (Lemma 2).
+2. **Sharp-constant companion paper — two coexisting versions (`Sharp-12/` and `Sharp-82/`)**: *Sharp and Explicit Bound in Central Limit Theorem for Underdamped Langevin Dynamics*
+   - Both versions share the same setting, sharpness results for $K = 0$ (matching the algebraic prefactor on $\mathbb{R}^d$ with a quadratic potential in Lemma 1, and proving the necessity of the logarithmic factor on a warped-product manifold in Lemma 2), and formal overdamped limit; they differ only in the quantitative CLT proof and resulting explicit constant:
+   - **`Sharp-12/` (computer-assisted proof)**: Proves the sharper explicit universal constant **$C = 12$** for the stationary quantitative CLT (Theorem 1) and **$C = 18$** for nonstationary initial laws with density in $L^{4/3}(\mu)$ (Corollary 1), certified by the Julia interval-arithmetic suite in `QCLT-Codes/julia/`.
+   - **`Sharp-82/` (self-contained analytic proof)**: Proves the explicit universal constant **$C = 82$** for the stationary quantitative CLT (Theorem 1) and **$C = 88$** for nonstationary initial laws in $L^{4/3}(\mu)$ (Corollary 1) purely analytically, **requiring no external verification**.
 3. **Numerical verification and figures (`QCLT-Codes/`)**:
-   - `QCLT-Codes/julia/`: Pure-Julia (standard library only) exact integer fixed-point interval verification (`S = 10^24`) certifying Theorem 2 of `Sharp/main.tex` across all `20,083` pieces over `4,467` cells ($0 \le \log\alpha \le 14$) and `53` tail intervals ($\log\alpha > 14$), with global maximum ratio $\le 11.999997780721201 < 12$, zero failures, and zero mismatches.
+   - `QCLT-Codes/julia/`: Pure-Julia (standard library only) exact integer fixed-point interval verification (`S = 10^24`) certifying Theorem 2 of `Sharp-12/main.tex` across all `20,083` pieces over `4,467` cells ($0 \le \log\alpha \le 14$) and `53` tail intervals ($\log\alpha > 14$), with global maximum ratio $\le 11.999997780721201 < 12$, zero failures, and zero mismatches. (Not needed for `Sharp-82/`.)
    - `QCLT-Codes/rate/`: Julia grid computations and Python plotting script generating the decay-rate figure (`rate.pdf`) used in `Paper/main.tex`.
 
 ---
@@ -23,11 +25,15 @@ Poisson-QCLT/
 │   ├── main.pdf
 │   ├── references.bib
 │   └── figures/rate.pdf
-├── Sharp/                     # Sharp-constant paper (LaTeX source, bibliography, compiled PDF)
+├── Sharp-12/                  # Sharp-constant paper, C = 12 (computer-assisted proof; source, bib, PDF)
 │   ├── main.tex
 │   ├── main.pdf
 │   └── references.bib
-└── QCLT-Codes/                # Julia interval verification suite and decay-rate scripts
+├── Sharp-82/                  # Sharp-constant paper, C = 82 (purely analytic proof, no external verification)
+│   ├── main.tex
+│   ├── main.pdf
+│   └── references.bib
+└── QCLT-Codes/                # Julia interval verification suite (for Sharp-12) and decay-rate scripts
     ├── README.md              # Detailed code documentation and verification summary
     ├── julia/                 # Exact interval verification (src/, test/, data/, logs/, run_all.sh)
     └── rate/                  # Decay-rate grids and plot_rate.py

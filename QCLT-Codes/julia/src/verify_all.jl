@@ -111,8 +111,8 @@ function eval_piece(p::Piece)
     x0, x1, xc0, xc1, om0, om1, e0, e1 = p.box
     M, C, E = coefficients(x0, x1, xc0, xc1, p.p0, p.p1, p.q0, p.q1, om0, om1, e0, e1)
     B = (upper(C[1] * M^2), upper(C[2] * M^3), upper(C[3] * M^2), upper(C[4] * M), upper(C[5]))
-    w = upper(1 - iexp(-x1)); b4 = geom0(x0, x1).b4
-    ans = L_star_bound(p.nu, B, E, p.eps_idx, w, b4)
+    a0 = upper(1 - iexp(-x1)); a5 = geom0(x0, x1).a5
+    ans = L_star_bound(p.nu, B, E, p.eps_idx, a0, a5)
     ans === nothing && error("L_star_bound returned nothing")
     val = (ans / (1 + x0)).h
     return val, ntuple(i -> B[i].h, 5), ntuple(i -> E[i].h, 7)

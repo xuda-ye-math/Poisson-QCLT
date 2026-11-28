@@ -1,7 +1,7 @@
-# Case 8 (tail regime log(alpha) > 14) for QCLT-Sharp (Lemmas `lem: T1 tail`, `lem: T3`, Theorem `thm: scalar`):
+# Case 8 (tail regime log(alpha) > 14) for QCLT-Sharp-12 (Lemmas `lem: T1 tail`, `lem: T3`, Theorem `thm: scalar`):
 #   For n = 33, ..., 84 the interval (n-5)/2 < log(alpha) <= (n-4)/2 uses exponent p_alpha = 2n,
 #   and log(alpha) > 40 is bounded uniformly at n = 85.
-#   Fixed tail constants: b3 <= 7/8, b4, b5 <= 751/1000, kappa_t < 23/10, q0 = 23/10, q1 = 17/10,
+#   Fixed tail constants: a4 <= 7/8, a5, a6 <= 751/1000, kappa_t < 23/10, q0 = 23/10, q1 = 17/10,
 #   epsilon = 0, and smoothing scale nu = c_n * M_star.
 
 @isdefined(coefficients) || include(joinpath(@__DIR__, "coefficients.jl"))
@@ -14,8 +14,8 @@ const SQPI2 = power(Q(11, 7), 1, 2)
 
 "Analytic upper bound of N_{j,0}(tau) from second and fourth moments (`eq: kernel second`--`eq: kernel fourth`)."
 function kernel(j::Int, t2, t4)
-    a = gfac(j); b = j * j * gfac(j - 1) - 2 * j * a + gfac(j + 1); c0, c2, c4 = COEFF[j]
-    m4 = c0 + c2 * t2 + c4 * t4
+    a = gfac(j); b = j * j * gfac(j - 1) - 2 * j * a + gfac(j + 1); p0, p2, p4 = COEFF[j]
+    m4 = p0 + p2 * t2 + p4 * t4
     centered = power(Q(22, 7) * a * (b + 9 * t2 * (gfac(j + 2) - gfac(j + 1)^2 / a)), 1, 4)
     quart = power(SQPI2 * Q(2, 3) * a * power(3 * m4 / a, 1, 4), 1, 2)
     imin(centered, quart)
@@ -45,13 +45,13 @@ function fine(j::Int, t::Iv)
     v = maximum(cells[1:k]); Iv(v, v)
 end
 
-"Analytic upper bound of max(sup_{eta <= 4/5} L(eta, eta), sqrt(9 nu^2 / 8 + 4 w^2 c)) / M_star at epsilon = 0."
+"Analytic upper bound of max(sup_{eta <= 4/5} L(eta, eta), sqrt(9 nu^2 / 8 + 4 a0^2 c0)) / M_star at epsilon = 0."
 function tail_envelope(c_n, M_star::Iv, case)
-    K1, K2, J, A, c_val = map(upper, case); M_star = lower(M_star); cn = Iv(c_n); cn.l > 0 || error("tail_envelope")
+    K1, K2, J, A, c0 = map(upper, case); M_star = lower(M_star); cn = Iv(c_n); cn.l > 0 || error("tail_envelope")
     R = (A / cn)^2
     avg(j, k) = (m = MOM[k]; kernel(j, R * m[1], R * R * m[2]) / (k + 1))
-    c0_, c2, c4 = COEFF[2]
-    h20 = (c2 * R / 48 + c4 * R * R / 80).h <= fl(gfac(2) + c0_ / 16) ? H20 : kernel(2, Q(4, 27) * R, (Q(4, 27) * R)^2)
+    p0, p2, p4 = COEFF[2]
+    h20 = (p2 * R / 48 + p4 * R * R / 80).h <= fl(gfac(2) + p0 / 16) ? H20 : kernel(2, Q(4, 27) * R, (Q(4, 27) * R)^2)
     tau_max = 2 * A / cn / (3 * power(3, 1, 2))
     h20 = imin(h20, direct(2, tau_max))
     (A / cn).h <= fl(Q(1, 4)) && (h20 = imin(h20, Iv(Q(9817, 10000))))
@@ -68,46 +68,46 @@ function tail_envelope(c_n, M_star::Iv, case)
     h3.l >= fl(Q(3, 2)) || error("h3")
     slope = Q(4, 5) * imax(Iv(0), Q(5, 8) * H1 * cn - Q(3, 2) * J / cn)
     lng = H1 * K1 / cn + H2 * K2 / (2 * cn * cn) + H1 * cn + A * h20 + (K2 / (2 * cn * cn) + 2 * A * K1 / (cn * cn)) * avg(4, 1) + J / cn * h3 + A * K2 / cn^3 * avg(5, 2) + slope
-    imax(lng, power(Q(9, 8) * cn * cn + 4 * c_val / (M_star * M_star), 1, 2))
+    imax(lng, power(Q(9, 8) * cn * cn + 4 * c0 / (M_star * M_star), 1, 2))
 end
 
 # Fixed tail parameters (Lemmas `lem: T1 tail` and `lem: T3`)
-const TAIL_B3 = Q(7, 8); const TAIL_B45 = Iv(Q(751, 1000)); const TAIL_KAPPA = Q(23, 10)
+const TAIL_A4 = Q(7, 8); const TAIL_A56 = Iv(Q(751, 1000)); const TAIL_KAPPA = Q(23, 10)
 const TAIL_Q0 = Q(23, 10); const TAIL_Q1 = Q(17, 10)
 const TAIL_EXP = Q(3, 7)
 
 function tail_prerequisites()
-    (CB * power(Q(2, 3) * TAIL_B45 * TAIL_B3, 1, 2)).h < fl(TAIL_KAPPA) || error("ell")
+    (CB * power(Q(2, 3) * TAIL_A56 * TAIL_A4, 1, 2)).h < fl(TAIL_KAPPA) || error("ell")
     iexp(-14).h < fl(Q(1, 20000)) || error("exp(-14)")
-    (Q(3, 2) + Q(1, 20000)) / 2 < Q(751, 1000) || error("b4/b5")
-    ((3 + SQ5) / 6).h < fl(TAIL_B3) || error("b3")
+    (Q(3, 2) + Q(1, 20000)) / 2 < Q(751, 1000) || error("a5/a6")
+    ((3 + SQ5) / 6).h < fl(TAIL_A4) || error("a4")
     (9 * TAIL_KAPPA / SQ2).h < fl(15) || error("15")
     for b in (TAIL_Q0, TAIL_Q1)
-        10 * (6 * b * TAIL_B3 + 4) <= 81 * b * b * TAIL_B3 * TAIL_B3 || error("block")
-        Vb = (6 * b * TAIL_B3 + 4) / (81 * b * b * TAIL_B3 * TAIL_B3)
+        10 * (6 * b * TAIL_A4 + 4) <= 81 * b * b * TAIL_A4 * TAIL_A4 || error("block")
+        Vb = (6 * b * TAIL_A4 + 4) / (81 * b * b * TAIL_A4 * TAIL_A4)
         D10 = prod(big(j * j + 1) for j in 3:10)
         (power(Vb, 8, 9) * power(Iv(D10), 1, 9)).h <= iexp(Q(14, 9)).l || error("fourth moment of a block")
     end
     bh = Q(4); Nh = 8; ah = iexp(Q(1, 2) - bh)
     D = prod(big(j * j + 1) for j in 3:Nh)
-    kappa_t = bh * TAIL_B3 * power(power(2 * TAIL_B45 * (1 + ah)^2 / (81 * bh * bh * TAIL_B3 * TAIL_B3), Nh - 2, Nh - 1) * power(Iv(D), 1, Nh - 1), 1, 4) * (1 + iexp((Q(1, 2) - bh) * TAIL_EXP) / (1 - iexp(-bh * TAIL_EXP)))
+    kappa_t = bh * TAIL_A4 * power(power(2 * TAIL_A56 * (1 + ah)^2 / (81 * bh * bh * TAIL_A4 * TAIL_A4), Nh - 2, Nh - 1) * power(Iv(D), 1, Nh - 1), 1, 4) * (1 + iexp((Q(1, 2) - bh) * TAIL_EXP) / (1 - iexp(-bh * TAIL_EXP)))
     kappa_t.h < fl(TAIL_KAPPA) || error("kappa_t")
     kappa_t
 end
 
 "Normalized tail correlation bounds (kbar1_t/M_star^2, kbar2_t/M_star^3, kbar3_t/M_star^2, kbar0_t/M_star, 1)."
 function tail_bounds(n::Int, M_star::Iv, x_lo::Rat, x_hi::Union{Rat,Nothing})
-    p = 2 * n; d = Q(n - 1, n); b3 = TAIL_B3; b45 = TAIL_B45; kappa = TAIL_KAPPA
+    p = 2 * n; d = Q(n - 1, n); a4 = TAIL_A4; a56 = TAIL_A56; kappa = TAIL_KAPPA
     function blk(q)
-        base = 6 * q * b3 + 2 * (1 + iexp(Q(1, 2) - q))
+        base = 6 * q * a4 + 2 * (1 + iexp(Q(1, 2) - q))
         U = x_hi !== nothing ? power(base, p - 4, 2 * p) : power(base, 1, 2)
-        B = imax(Iv(1), power(3 * q * FIFTH * b3, 4, p))
-        bf = x_hi !== nothing ? imax(Iv(1), power(q * SQ2 * b3 / kappa, 4, p) * iexp(4 * TAIL_EXP * x_hi / p)) : imax(Iv(1), power(q * SQ2 * b3 / kappa, 4, p)) * iexp(TAIL_EXP)
+        B = imax(Iv(1), power(3 * q * FIFTH * a4, 4, p))
+        bf = x_hi !== nothing ? imax(Iv(1), power(q * SQ2 * a4 / kappa, 4, p) * iexp(4 * TAIL_EXP * x_hi / p)) : imax(Iv(1), power(q * SQ2 * a4 / kappa, 4, p)) * iexp(TAIL_EXP)
         U, B, bf
     end
     U0, B0, bf0 = blk(TAIL_Q0); U1, B1, bf1 = blk(TAIL_Q1)
     varsigma = iexp((Q(1, 2) - TAIL_Q0) * d) / (1 - iexp(-TAIL_Q1 * d)); UB = U0 * B0 + U1 * B1 * varsigma; Ubf = U0 * bf0 + U1 * bf1 * varsigma
-    bb = b45 * power(b45, p - 4, 2 * p); aa = power(b45, p - 2, p); sb = power(b45, 1, 2)
+    bb = a56 * power(a56, p - 4, 2 * p); aa = power(a56, p - 2, p); sb = power(a56, 1, 2)
     K1 = SQ2 * sb * UB / (M_star * M_star); K2 = 4 * SQ2 * bb * UB / (M_star * M_star)
     gain = iexp(-Q(5, 3) * x_lo / p)
     J = power(2, 2, p) * 2 * SQ2 * Ubf * bb * gain + K1
