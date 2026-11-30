@@ -16,7 +16,16 @@ This module constructs the underdamped Langevin dynamics $(Z_t)_{t \geqslant 0}$
 <a id="dynamics::def::uld"></a>`def::uld` << [manifold::def::riemannian_manifold](manifold.md#manifold::def::riemannian_manifold), [manifold::def::boltzmann_measure](manifold.md#manifold::def::boltzmann_measure), [base::def::generator](base.md#base::def::generator)
 
 **Definition (Underdamped Langevin Dynamics and Semigroup).**
-For a damping rate $\gamma > 0$, the underdamped Langevin dynamics $Z_t := (X_t, V_t)$ on $T\mathcal X$ moves in position with $\dot X_t = V_t$ and evolves in velocity through an orthonormal frame $\mathfrak e_1(t), \dots, \mathfrak e_d(t)$ of $T_{X_t}\mathcal X$ parallel along $(X_t)_{t \geqslant 0}$. Given a standard Brownian motion $(B_t^1, \dots, B_t^d)_{t \geqslant 0}$ in $\mathbb R^d$, define the tangent-space stochastic integral of a field $W$ on $T\mathcal X$ by
+For a damping rate $\gamma > 0$, the underdamped Langevin dynamics is the diffusion process $Z_t := (X_t, V_t)$ on $T\mathcal X$ solving
+$$
+\begin{aligned}
+\mathrm{d}X_t &= V_t\,\mathrm{d}t, \\
+\mathrm{d}V_t &= -\bigl(\nabla U(X_t) + \gamma V_t\bigr)\,\mathrm{d}t + \sqrt{2\gamma}\,\mathrm{d}B_t,
+\end{aligned}
+$$
+where $X_t \in \mathcal X$ is the position, $V_t \in T_{X_t}\mathcal X$ is the velocity, $(B_t)_{t \geqslant 0}$ is a Brownian motion in the tangent spaces $T_{X_t}\mathcal X$, and $\mathrm{d}V_t$ denotes the covariant differential along $(X_t)_{t \geqslant 0}$.
+
+Precisely, let $\mathfrak e_1(t), \dots, \mathfrak e_d(t)$ be an orthonormal frame of $T_{X_t}\mathcal X$ parallel along $(X_t)_{t \geqslant 0}$, and let $(B_t^1, \dots, B_t^d)_{t \geqslant 0}$ be a standard Brownian motion in $\mathbb R^d$. Define the tangent-space stochastic integral of a field $W$ on $T\mathcal X$ by
 $$
 \int_0^t W(Z_s) \cdot \mathrm{d}B_s := \sum_{i=1}^d \int_0^t \mathfrak e_i(s) \cdot W(Z_s)\,\mathrm{d}B_s^i.
 $$
