@@ -192,7 +192,7 @@ The third assumption concerns the position marginal $\bar\mu$.
 
 \begin{assumption}[Poincar\'e]
 \label{ass: poincare}
-    Let $m > 0$. The density $e^{-U}$ is integrable with respect to the Riemannian volume of $\mathcal X$, and every $g \in C^1(\mathcal X)$ with $\nabla g \in L^2(\bar\mu)$ satisfies
+    Let $m > 0$. The density $e^{-U}$ is integrable with respect to the Riemannian volume of $\mathcal X$, and every $g \in C^1(\mathcal X) \cap L^2(\bar\mu)$ with $\nabla g \in L^2(\bar\mu)$ satisfies
     \begin{equation}
         \mu\bigl( (g - \mu(g))^2 \bigr) \Le \frac1m\, \mu\bigl( |\nabla g|^2 \bigr) .
         \label{eq: poincare}
@@ -469,7 +469,7 @@ and every $\psi \in L^2(\mu)$ with $\mu(\psi) = 0$ and every $t \Ge 0$ satisfy t
     \int_t^\infty \norm{e^{s\mathcal L}\psi}^2 \,\D s \Le \frac{e^{-2\lambda t}}{2\lambda} \norm{\psi}^2 .
     \label{eq: l2 decay}
 \end{equation}
-Moreover, Riesz--Thorin interpolation between \eqref{eq: l2 decay} and the $L^\infty(\mu)$ contraction bound gives
+Moreover, since $e^{t\mathcal L}$ is a real Markov operator, the $L^2(\mu)$ and $L^\infty(\mu)$ bounds remain valid for complex-valued functions, and Riesz--Thorin interpolation between \eqref{eq: l2 decay} and the $L^\infty(\mu)$ contraction bound gives
 \begin{equation}
     \norm{e^{t\mathcal L}\psi - \mu(\psi)}_{L^p(\mu)} \Le 2^{1 - \frac2p}\min\bigl( 1, e^{\frac1p - \frac{2\lambda t}{p}} \bigr)\norm{\psi}_{L^p(\mu)} , \qquad \forall p \Ge 2 ,
     \label{eq: lp general}
@@ -502,11 +502,12 @@ Every $\varrho \in \mathrm{Dom}(\mathcal L)$ admits a velocity gradient $\nabla_
     \mu\bigl( (-\mathcal L\varrho)\psi \bigr) & = \mu(\varrho\,\mathcal A\psi) + \gamma\,\mu(\nabla_v\varrho\cdot\nabla_v\psi) ,
     \label{eq: domain form}
 \end{align}
-for every continuous velocity-$C^1$ field $W$ with $W, \nabla_v^*\cdot W \in L^2(\mu)$ and every $\psi \in C^1(T\mathcal X)$ with $\psi, \mathcal A\psi, \nabla_v\psi \in L^2(\mu)$. Here \eqref{eq: hermite second} is the degree-$2$ Hermite expansion for the standard Gaussian distribution on $T_x\mathcal X$ \citep[Section~2.7.1]{bakry2014analysis}. Because $C_c^\infty(T\mathcal X)$ is $\iota$-invariant and a core of $\mathcal L$, for every $\varrho \in \mathrm{Dom}(\mathcal L)$ the even and odd parts in velocity $\frac12(\varrho \pm \varrho\circ\iota)$ also admit velocity gradients in $L^2(\mu)$ and satisfy \eqref{eq: gaussian poincare}--\eqref{eq: hermite second}. Furthermore, every $\varrho \in \mathrm{Dom}(\mathcal L)$ satisfies It\^o's formula along $(Z_t)_{t \Ge 0}$:
+for every continuous velocity-$C^1$ field $W$ with $W, \nabla_v^*\cdot W \in L^2(\mu)$ and every $\psi \in C^1(T\mathcal X)$ with $\psi, \mathcal A\psi, \nabla_v\psi \in L^2(\mu)$. Here \eqref{eq: hermite second} is the degree-$2$ Hermite expansion for the standard Gaussian distribution on $T_x\mathcal X$ \citep[Section~2.7.1]{bakry2014analysis}. Because $C_c^\infty(T\mathcal X)$ is $\iota$-invariant and a core of $\mathcal L$, for every $\varrho \in \mathrm{Dom}(\mathcal L)$ the even and odd parts in velocity $\frac12(\varrho \pm \varrho\circ\iota)$ also admit velocity gradients in $L^2(\mu)$ and satisfy \eqref{eq: gaussian poincare}--\eqref{eq: hermite second}. Furthermore, every $\varrho \in \mathrm{Dom}(\mathcal L)$ satisfies It\^o's formula along $(Z_t)_{t \Ge 0}$ for every $t \Ge 0$ almost surely:
 \begin{equation}
-    \varrho(Z_t) = \varrho(Z_0) + \int_0^t \mathcal L\varrho(Z_s)\,\D s + \sqrt{2\gamma}\int_0^t \nabla_v\varrho(Z_s)\cdot \D B_s .
+    \varrho(Z_t) = \varrho(Z_0) + \int_0^t \mathcal L\varrho(Z_s)\,\D s + \sqrt{2\gamma}\int_0^t \nabla_v\varrho(Z_s)\cdot \D B_s ,
     \label{eq: domain ito}
 \end{equation}
+and the right side of \eqref{eq: domain ito} defines a continuous semimartingale modification of $t \mapsto \varrho(Z_t)$.
 
 \subsection{Poisson solutions and time integrals}
 \label{app: tools: poisson}
@@ -616,7 +617,7 @@ and define the higher-order Poisson solutions by
 \end{aligned}
     \label{eq: higher poisson}
 \end{equation}
-Because $f \in L^p(\bar\mu)$ for every $p \Ge 1$, applying \eqref{eq: poisson integral}--\eqref{eq: resolvent fourth} recursively to $F = f$, $F = 2\phi f - \sigma_f^2$, and $F = F_2 - \mu(F_2)$ implies that $\phi, \Phi_2, F_2, \Phi_3 \in L^p(\mu)$ for every $p \Ge 2$ and that $\phi, \Phi_2, \Phi_3 \in \mathrm{Dom}(\mathcal L)$ satisfy $\mathcal L\phi = -f$, $\mathcal L\Phi_2 = \sigma_f^2 - 2\phi f$, and $\mathcal L\Phi_3 = \mu(F_2) - F_2$. We normalize $f$, $\phi$, $\sigma_f^2$, and the higher Poisson objects of \eqref{eq: higher poisson} by
+Because $f \in L^p(\bar\mu)$ for every $p \Ge 1$ by smooth truncation and \eqref{eq: poincare} \citep[Lemma~13]{ye2026asymptotic}, applying \eqref{eq: poisson integral}--\eqref{eq: resolvent fourth} recursively to $F = f$, $F = 2\phi f - \sigma_f^2$, and $F = F_2 - \mu(F_2)$ implies that $\phi, \Phi_2, F_2, \Phi_3 \in L^p(\mu)$ for every $p \Ge 2$ and that $\phi, \Phi_2, \Phi_3 \in \mathrm{Dom}(\mathcal L)$ satisfy $\mathcal L\phi = -f$, $\mathcal L\Phi_2 = \sigma_f^2 - 2\phi f$, and $\mathcal L\Phi_3 = \mu(F_2) - F_2$. We normalize $f$, $\phi$, $\sigma_f^2$, and the higher Poisson objects of \eqref{eq: higher poisson} by
 \begin{align}
     X & := \frac{f}{\lambda_0 \mathfrak D_0} , &
     P & := \frac{\phi}{\mathfrak D_0} = \mathcal R X , &

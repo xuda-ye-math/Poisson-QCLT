@@ -145,7 +145,7 @@ The third assumption concerns the position marginal $\bar\mu$.
 
 \begin{assumption}[Poincar\'e]
 \label{ass: poincare}
-    Let $m > 0$. The density $e^{-U}$ is integrable with respect to the Riemannian volume of $\mathcal X$, and every $g \in C^1(\mathcal X)$ with $\nabla g \in L^2(\bar\mu)$ satisfies
+    Let $m > 0$. The density $e^{-U}$ is integrable with respect to the Riemannian volume of $\mathcal X$, and every $g \in C^1(\mathcal X) \cap L^2(\bar\mu)$ with $\nabla g \in L^2(\bar\mu)$ satisfies
     \begin{equation}
         \mu\bigl( (g - \mu(g))^2 \bigr) \Le \frac1m\, \mu\bigl( |\nabla g|^2 \bigr) .
         \label{eq: poincare}
@@ -405,11 +405,12 @@ By \citep[Lemmas~3 and~4]{ye2026asymptotic}, $C_c^\infty(T\mathcal X)$ is a core
     \mu\bigl( (-\mathcal L\varrho)\psi \bigr) = \mu(\varrho\mathcal A\psi) + \gamma\,\mu(\nabla_v\varrho\cdot\nabla_v\psi) ,
     \label{eq: domain form}
 \end{equation}
-for every $\psi \in C^1(T\mathcal X)$ with $\psi, \mathcal A\psi, \nabla_v\psi \in L^2(\mu)$. Furthermore, every $\varrho \in \mathrm{Dom}(\mathcal L)$ satisfies It\^o's formula along the dynamics $(Z_t)_{t \Ge 0}$:
+for every $\psi \in C^1(T\mathcal X)$ with $\psi, \mathcal A\psi, \nabla_v\psi \in L^2(\mu)$. Furthermore, every $\varrho \in \mathrm{Dom}(\mathcal L)$ satisfies It\^o's formula along the dynamics $(Z_t)_{t \Ge 0}$ for every $t \Ge 0$ almost surely:
 \begin{equation}
-    \varrho(Z_t) = \varrho(Z_0) + \int_0^t \mathcal L\varrho(Z_s)\,\D s + \sqrt{2\gamma}\int_0^t \nabla_v\varrho(Z_s)\cdot \D B_s .
+    \varrho(Z_t) = \varrho(Z_0) + \int_0^t \mathcal L\varrho(Z_s)\,\D s + \sqrt{2\gamma}\int_0^t \nabla_v\varrho(Z_s)\cdot \D B_s ,
     \label{eq: domain ito}
 \end{equation}
+and the right side of \eqref{eq: domain ito} defines a continuous semimartingale modification of $t \mapsto \varrho(Z_t)$.
 
 \subsection{Poisson solutions, time integrals, and quadratic potential}
 \label{app: tools: poisson}
@@ -540,7 +541,7 @@ Lemma~\ref{lem: moments} bounds the moments of $f$, the $L^2(\mu)$ norms of $\ph
 \end{lemma}
 
 \begin{proof}[Proof of Lemma~\ref{lem: moments}]
-    By \eqref{eq: scale}, $\norm{\nabla f}_\infty^2/m = (\lambda_0 \mathfrak D_0)^2$ and $m/\gamma = \alpha^2\lambda_0$. Applying \eqref{eq: poincare} to $f$ and $f^2$ gives $\mu(f^2) \Le (\lambda_0 \mathfrak D_0)^2$ and
+    By smooth odd truncation of $f$ and induction via \eqref{eq: poincare} and Cauchy--Schwarz \citep[Lemma~13]{ye2026asymptotic}, $f \in L^{2j}(\bar\mu)$ for every integer $j \Ge 1$. By \eqref{eq: scale}, $\norm{\nabla f}_\infty^2/m = (\lambda_0 \mathfrak D_0)^2$ and $m/\gamma = \alpha^2\lambda_0$. Applying \eqref{eq: poincare} to $f$ and $f^2$ gives $\mu(f^2) \Le (\lambda_0 \mathfrak D_0)^2$ and
     \begin{equation*}
         \mu(f^4) \Le \mu(f^2)^2 + \frac4m\norm{\nabla f}_\infty^2\,\mu(f^2) \Le 5(\lambda_0 \mathfrak D_0)^4 .
     \end{equation*}
@@ -647,7 +648,7 @@ Lemma~\ref{lem: decorrelation} bounds the covariance between a $1$-Lipschitz fun
     \begin{equation*}
         \Bigl( \mathbb E\bigl| S_{r_j} - S_{r_{j-1}} \bigr|^{\frac{2p}{p-2}} \Bigr)^{\frac{p-2}{2p}} \Le \biggl( \sigma_f^2\Bigl( \frac2\lambda + \frac2\gamma \Bigr) \biggr)^{\frac12 - \frac2p}\Bigl( \frac2\lambda\norm{f}_{L^4(\mu)} \Bigr)^{\frac4p} .
     \end{equation*}
-    By Riesz--Thorin interpolation between $L^1(\mu)$, where $\norm{e^{t\mathcal L}\psi - \mu(\psi)}_{L^1(\mu)} \Le 2\norm{\psi}_{L^1(\mu)}$, and \eqref{eq: l2 decay} in $L^2(\mu)$, with weights $\frac2p$ and $1 - \frac2p$, every $t \Ge 0$ satisfies
+    Since $e^{t\mathcal L}$ is a real Markov operator, the $L^1(\mu)$ and $L^2(\mu)$ bounds remain valid for complex-valued functions. By Riesz--Thorin interpolation between $L^1(\mu)$, where $\norm{e^{t\mathcal L}\psi - \mu(\psi)}_{L^1(\mu)} \Le 2\norm{\psi}_{L^1(\mu)}$, and \eqref{eq: l2 decay} in $L^2(\mu)$, with weights $\frac2p$ and $1 - \frac2p$, every $t \Ge 0$ satisfies
     \begin{equation*}
         \norm{e^{t\mathcal L}\psi - \mu(\psi)}_{L^{\frac{2p}{p+2}}(\mu)} \Le 2^{\frac2p}\min\bigl( 1, e^{\frac12 - \lambda t} \bigr)^{1 - \frac2p}\norm{\psi}_{L^{\frac{2p}{p+2}}(\mu)} .
     \end{equation*}

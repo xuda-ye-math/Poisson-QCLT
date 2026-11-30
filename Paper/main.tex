@@ -360,7 +360,7 @@ The first assumption concerns the manifold.
 
 \begin{assumption}[manifold]
 \label{ass: manifold}
-    The manifold $\mathcal X$ is a complete, connected and oriented Riemannian manifold of dimension $d$ without boundary.
+    The manifold $\mathcal X$ is a complete, connected and oriented Riemannian manifold of dimension $d \Ge 1$ without boundary.
 \end{assumption}
 
 Under Assumption~\ref{ass: manifold}, the underdamped Langevin dynamics \eqref{eq: uld} is well posed for every potential $U \in C^\infty(\mathcal X)$ that is bounded from below with $e^{-U}$ integrable and for every $\gamma > 0$. The solution exists for all times from every initial state by the Lyapunov criterion of nonexplosion \citep[Theorem~3.5]{khasminskii2012stochastic}, and it is unique in law and is a Markov process, since the coefficients of \eqref{eq: uld} are smooth. The Boltzmann distribution $\mu$ is invariant \citep[Section~4.1]{eberle2026space}. The generator of the semigroup in $L^2(\mu)$ satisfies the condition of \citep[Theorem~1.1]{hormander1967hypoelliptic}, and the smooth functions with compact support on $T\mathcal X$ form a core of this generator.
@@ -381,7 +381,7 @@ The third assumption concerns the distribution $\bar\mu$ of the position.
 
 \begin{assumption}[Poincaré]
 \label{ass: poincare}
-    Let $m > 0$. The function $e^{-U}$ is integrable with respect to the Riemannian volume of $\mathcal X$. The Poincaré inequality \eqref{eq: poincare} holds, namely, for every $g \in C^1(\mathcal X)$ with $\nabla g \in L^2(\bar\mu)$,
+    Let $m > 0$. The function $e^{-U}$ is integrable with respect to the Riemannian volume of $\mathcal X$. The Poincaré inequality \eqref{eq: poincare} holds, namely, for every $g \in C^1(\mathcal X) \cap L^2(\bar\mu)$ with $\nabla g \in L^2(\bar\mu)$,
     \begin{equation*}
         \mu\bigl( (g - \mu(g))^2 \bigr) \Le \frac1m\, \mu\bigl( |\nabla g|^2 \bigr) .
     \end{equation*}
@@ -491,7 +491,7 @@ With a given test function $f$, we show the regularity of the Poisson solution \
         \norm{\phi}_{L^2(\mu)}^2 \Le \frac{\gamma^2 + 2m + K}{2m\gamma}\, \sigma_f^2 .
         \label{eq: poisson moments}
     \end{equation}
-    It\^o's formula \eqref{eq: poisson decomposition} holds along the dynamics $(Z_t)_{t \Ge 0}$ from $\mu$-almost every initial state,
+    For every $t \Ge 0$, It\^o's formula \eqref{eq: poisson decomposition} holds almost surely along the dynamics $(Z_t)_{t \Ge 0}$ from $\mu$-almost every initial state, and simultaneously for all $t \Ge 0$ after passing to a continuous modification of $t \mapsto \phi(Z_t)$,
     \begin{equation}
         \int_0^t \bigl( f(X_s) - \mu(f) \bigr) \D s = \phi(Z_0) - \phi(Z_t) + \sqrt{2\gamma} \int_0^t \nabla_v\phi(Z_s) \cdot \D B_s .
         \label{eq: martingale decomposition}
@@ -713,7 +713,7 @@ and by choosing $\gamma = \sqrt m$,
     \mathbb W(f,t) \Le \frac{C}{m}\, \frac{\norm{\nabla f}_\infty}{\sqrt t} .
 \end{equation*}
 
-We compare Theorem~\ref{thm: clt} with related rates of convergence. For a continuous martingale, the Wasserstein-1 distance to the Gaussian distribution is at most twice the square root of the $L^1$ distance between the normalized quadratic variation and $1$ \citep[Theorem~3.2]{mourrat2014kantorovich}. For the martingale $(N_t)_{t \Ge 0}$ of \eqref{eq: martingale}, the normalized quadratic variation is the time average of $2\gamma |\nabla_v\phi|^2 / \sigma_f^2$ along the stationary dynamics. When this time average satisfies a central limit theorem with a positive variance, its $L^1$ distance to $1$ is of order $t^{-\frac12}$, and the bound gives the rate $t^{-\frac14}$. For a kinetic diffusion with a periodic force, \citet{hairer2004periodic} prove that the position at the time scale $\varepsilon^{-2}$, multiplied by $\varepsilon$, converges to a Brownian motion at a rate $\varepsilon^r$ with $r < \frac12$, in a weak Wasserstein distance on the space of paths. \citet{kusuoka2000malliavin} obtain asymptotic expansions of the distribution of additive functionals of mixing diffusions by the Malliavin calculus, and \citet{fukasawa2008edgeworth} proves an Edgeworth expansion for ergodic diffusions. In discrete time, \citet{shen2025high} prove a rate in the Wasserstein-1 distance for the sums of the Euler--Maruyama chain of the overdamped Langevin dynamics with a strongly convex potential, and \citet{fang2026martingale} prove rates close to $n^{-\frac12}$ for martingales with $n$ steps under a lower bound of the conditional covariances. Theorem~\ref{thm: clt} proves the rate $t^{-\frac12}$ in continuous time for the underdamped Langevin dynamics, and assumes no lower bound of $\sigma_f^2$.
+We compare Theorem~\ref{thm: clt} with related rates of convergence. For a continuous martingale, the Wasserstein-1 distance to the Gaussian distribution is at most twice the square root of the $L^1$ distance between the normalized quadratic variation and $1$ \citep[Theorem~3.2]{mourrat2014kantorovich}. For $(N_t)_{t \Ge 0}$ of \eqref{eq: martingale}, the normalized quadratic variation is the time average of $2\gamma |\nabla_v\phi|^2 / \sigma_f^2$. When this average has positive asymptotic variance, its $L^1$ distance to $1$ is of order $t^{-\frac12}$, giving the rate $t^{-\frac14}$. For a kinetic diffusion with a periodic force, \citet{hairer2004periodic} prove that the position at the time scale $\varepsilon^{-2}$, multiplied by $\varepsilon$, converges to a Brownian motion at a rate $\varepsilon^r$ with $r < \frac12$, in a weak Wasserstein distance on the space of paths. \citet{kusuoka2000malliavin} obtain asymptotic expansions of the distribution of additive functionals of mixing diffusions by the Malliavin calculus, and \citet{fukasawa2008edgeworth} proves an Edgeworth expansion for ergodic diffusions. In discrete time, \citet{shen2025high} prove a rate in the Wasserstein-1 distance for the sums of the Euler--Maruyama chain of the overdamped Langevin dynamics with a strongly convex potential, and \citet{fang2026martingale} prove rates close to $n^{-\frac12}$ for martingales with $n$ steps under a lower bound of the conditional covariances. Theorem~\ref{thm: clt} proves the rate $t^{-\frac12}$ in continuous time for the underdamped Langevin dynamics, and assumes no lower bound of $\sigma_f^2$.
 
 \begin{comment}
 We state three further results on the quantitative central limit theorem (Theorem~\ref{thm: clt}) without proof, to limit the length of this paper:
@@ -760,15 +760,15 @@ For $\psi_1 \in C_c^\infty(T\mathcal X)$, $\psi_2 \in C^1(T\mathcal X)$ and a co
 
 \begin{lemma}
 \label{lem: dynamics}
-    The solution of \eqref{eq: uld} exists for all times from every initial state, is unique in law and is a Markov process with the invariant distribution $\mu$. Its semigroup $(e^{t\mathcal L})_{t \Ge 0}$ is strongly continuous in $L^2(\mu)$ and contracts $L^p(\mu)$ for every $p \Ge 1$, that is, $\norm{e^{t\mathcal L}\psi}_{L^p(\mu)} \Le \norm{\psi}_{L^p(\mu)}$ for every $\psi \in L^p(\mu)$ and $t \Ge 0$. Every $\varrho \in C_c^\infty(T\mathcal X)$ belongs to $\mathrm{Dom}(\mathcal L)$, and the generator maps $\varrho$ to the function $\mathcal L\varrho$ of \eqref{eq: generator}. Moreover, $C_c^\infty(T\mathcal X)$ is a core of the generator, that is, for every $\varrho \in \mathrm{Dom}(\mathcal L)$ there are $\varrho_n \in C_c^\infty(T\mathcal X)$ such that, as $n \to \infty$, $\varrho_n \to \varrho$ and $\mathcal L\varrho_n \to \mathcal L\varrho$ in $L^2(\mu)$.
+    The solution of \eqref{eq: uld} exists for all times from every initial state, is unique in law and is a Markov process with the invariant distribution $\mu$. Its semigroup $(e^{t\mathcal L})_{t \Ge 0}$ is strongly continuous in $L^p(\mu)$ for every $p \in [1,\infty)$ and contracts $L^p(\mu)$ for every $p \Ge 1$, that is, $\norm{e^{t\mathcal L}\psi}_{L^p(\mu)} \Le \norm{\psi}_{L^p(\mu)}$ for every $\psi \in L^p(\mu)$ and $t \Ge 0$. Every $\varrho \in C_c^\infty(T\mathcal X)$ belongs to $\mathrm{Dom}(\mathcal L)$, and the generator maps $\varrho$ to the function $\mathcal L\varrho$ of \eqref{eq: generator}. Moreover, $C_c^\infty(T\mathcal X)$ is a core of the generator, that is, for every $\varrho \in \mathrm{Dom}(\mathcal L)$ there are $\varrho_n \in C_c^\infty(T\mathcal X)$ such that, as $n \to \infty$, $\varrho_n \to \varrho$ and $\mathcal L\varrho_n \to \mathcal L\varrho$ in $L^2(\mu)$.
 \end{lemma}
 
 \begin{proof}[Proof of Lemma~\ref{lem: dynamics}]
-    The coefficients of \eqref{eq: uld} are smooth, so the solution is unique in law and is a Markov process until its explosion. It exists for all times by the Lyapunov criterion of nonexplosion \citep[Theorem~3.5]{khasminskii2012stochastic}, since $\mathcal X$ is complete, $U$ is bounded from below and
+    The coefficients of \eqref{eq: uld} are smooth, so the solution is unique in law and is a Markov process until its explosion. Since $\mathcal X$ is complete, there is a smooth function $\tilde\rho \Ge 0$ on $\mathcal X$ with $\norm{\nabla\tilde\rho}_\infty \Le 1$ and $\tilde\rho(x) \to \infty$ as $x \to \infty$. Since $U$ is bounded from below, the function $V(x,v) := U(x) - \inf U + \frac12 |v|^2 + \tilde\rho(x)$ is nonnegative and proper on $T\mathcal X$ and satisfies
     \begin{equation*}
-        \mathcal L \Bigl( U + \frac12 |v|^2 \Bigr) = \gamma ( d - |v|^2 ) \Le \gamma d .
+        \mathcal L V = \gamma ( d - |v|^2 ) + v \cdot \nabla\tilde\rho \Le \gamma d + \frac12 + V .
     \end{equation*}
-    The Boltzmann distribution $\mu$ is invariant \citep[Section~4.1]{eberle2026space}. Hence the semigroup contracts $L^p(\mu)$ for every $p \Ge 1$. It is strongly continuous in $L^2(\mu)$, since the paths of the dynamics are continuous. For $\varrho \in C_c^\infty(T\mathcal X)$ and $z \in T\mathcal X$, taking $\mathbb E^z$ in It\^o's formula \eqref{eq: ito} gives
+    Hence the solution exists for all times by the Lyapunov criterion of nonexplosion \citep[Theorem~3.5]{khasminskii2012stochastic}. The Boltzmann distribution $\mu$ is invariant \citep[Section~4.1]{eberle2026space}. Hence the semigroup contracts $L^p(\mu)$ for every $p \Ge 1$. It is strongly continuous in $L^p(\mu)$ for every $p \in [1,\infty)$, since the paths of the dynamics are continuous and $C_c^\infty(T\mathcal X)$ is dense in $L^p(\mu)$. For $\varrho \in C_c^\infty(T\mathcal X)$ and $z \in T\mathcal X$, taking $\mathbb E^z$ in It\^o's formula \eqref{eq: ito} gives
     \begin{equation*}
         (e^{t\mathcal L}\varrho)(z) - \varrho(z) = \int_0^t (e^{s\mathcal L}\mathcal L\varrho)(z) \,\D s .
     \end{equation*}
@@ -862,11 +862,12 @@ For a vector $a \in T_x\mathcal X$ and a symmetric linear map $A$ of $T_x\mathca
         \mu\bigl( (-\mathcal L\varrho)\, \psi \bigr) = \mu( \varrho\, \mathcal A\psi ) + \gamma\, \mu( \nabla_v\varrho \cdot \nabla_v\psi ) .
         \label{eq: domain form}
     \end{equation}
-    Moreover, the dynamics $(Z_t)_{t \Ge 0}$ with $Z_0 \sim \mu$ satisfies, for every $t \Ge 0$,
+    Moreover, the dynamics $(Z_t)_{t \Ge 0}$ with $Z_0 \sim \mu$ satisfies, for every $t \Ge 0$ almost surely,
     \begin{equation}
-        \varrho(Z_t) = \varrho(Z_0) + \int_0^t \mathcal L\varrho(Z_s) \,\D s + \sqrt{2\gamma} \int_0^t \nabla_v\varrho(Z_s) \cdot \D B_s .
+        \varrho(Z_t) = \varrho(Z_0) + \int_0^t \mathcal L\varrho(Z_s) \,\D s + \sqrt{2\gamma} \int_0^t \nabla_v\varrho(Z_s) \cdot \D B_s ,
         \label{eq: domain ito}
     \end{equation}
+    and the right side of \eqref{eq: domain ito} defines a continuous semimartingale modification of $t \mapsto \varrho(Z_t)$.
     Finally, if $\mathcal L\varrho \in C^\infty(T\mathcal X)$, then $\varrho$ is smooth, and $\mathcal L\varrho$ is given by \eqref{eq: generator}.
 \end{lemma}
 
@@ -875,7 +876,7 @@ For a vector $a \in T_x\mathcal X$ and a symmetric linear map $A$ of $T_x\mathca
     \begin{equation*}
         \gamma\, \mu\bigl( |\nabla_v ( \varrho_n - \varrho_j )|^2 \bigr) = -\mu\bigl( ( \varrho_n - \varrho_j )\, \mathcal L ( \varrho_n - \varrho_j ) \bigr) \to 0
     \end{equation*}
-    as $n, j \to \infty$, so $\nabla_v\varrho_n$ converges in $L^2(\mu)$. By \eqref{eq: adjoints} for $\psi = \varrho_n$, the limit of $\nabla_v\varrho_n$ is a velocity gradient $\nabla_v\varrho$ of $\varrho$ and satisfies \eqref{eq: domain adjoints}. The limit of \eqref{eq: generator form} for $\psi_1 = \psi_2 = \varrho_n$ is \eqref{eq: dissipation}. With $\varrho_n$ in place of $\varrho$, \eqref{eq: gaussian poincare} is the Poincaré inequality of the Gaussian distribution in the velocity \citep[Proposition~4.1.1]{bakry2014analysis}, and \eqref{eq: gaussian poincare} for $\varrho$ follows in the limit $n \to \infty$, since $\langle\varrho_n\rangle \to \langle\varrho\rangle$ in $L^2(\mu)$ by \eqref{eq: average split}. The limit of \eqref{eq: generator form} for $\psi_1 = \varrho_n$ and $\psi_2 = \psi$ is \eqref{eq: domain form}. Since $Z_s \sim \mu$ for every $s$, each term of \eqref{eq: ito} for $\psi = \varrho_n$ converges in mean square, and the limit is \eqref{eq: domain ito}.
+    as $n, j \to \infty$, so $\nabla_v\varrho_n$ converges in $L^2(\mu)$. By \eqref{eq: adjoints} for $\psi = \varrho_n$, the limit of $\nabla_v\varrho_n$ is a velocity gradient $\nabla_v\varrho$ of $\varrho$ and satisfies \eqref{eq: domain adjoints}. The limit of \eqref{eq: generator form} for $\psi_1 = \psi_2 = \varrho_n$ is \eqref{eq: dissipation}. With $\varrho_n$ in place of $\varrho$, \eqref{eq: gaussian poincare} is the Poincaré inequality of the Gaussian distribution in the velocity \citep[Proposition~4.1.1]{bakry2014analysis}, and \eqref{eq: gaussian poincare} for $\varrho$ follows in the limit $n \to \infty$, since $\langle\varrho_n\rangle \to \langle\varrho\rangle$ in $L^2(\mu)$ by \eqref{eq: average split}. The limit of \eqref{eq: generator form} for $\psi_1 = \varrho_n$ and $\psi_2 = \psi$ is \eqref{eq: domain form}. Since $Z_s \sim \mu$ for every $s$, each term of \eqref{eq: ito} for $\psi = \varrho_n$ converges in mean square, and the limit is \eqref{eq: domain ito}. Since the time integral and the stochastic integral on the right side of \eqref{eq: domain ito} have continuous paths, the right side defines a continuous semimartingale modification of $t \mapsto \varrho(Z_t)$.
 
     Finally, suppose that $\mathcal L\varrho \in C^\infty(T\mathcal X)$. For $\psi \in C_c^\infty(T\mathcal X)$, \eqref{eq: domain form} and \eqref{eq: domain adjoints} for $W = \nabla_v\psi$ give
     \begin{equation*}
@@ -905,7 +906,9 @@ Next, in Lemma~\ref{lem: eigenfunctions}, we give eigenfunctions of $\bar{\mathc
 \end{lemma}
 
 \begin{proof}[Proof of Lemma~\ref{lem: eigenfunctions}]
-    Since $\mathcal X$ is complete, and the lower bound \eqref{eq: curvature} and the Poincaré inequality \eqref{eq: poincare} hold, the diffusion operator $\bar{\mathcal L}$ of \eqref{eq: overdamped} on $C_c^\infty(\mathcal X)$ is essentially self-adjoint in $L^2(\bar\mu)$ \citep[Corollary~4]{eberle2026space}. By the same corollary, every function $g$ in the domain of its self-adjoint extension has $\nabla g, \nabla^2 g \in L^2(\bar\mu)$ and satisfies \eqref{eq: hessian bound}. The bound \eqref{eq: hessian bound} is the integral of the Bochner formula \eqref{eq: bochner formula} against $\bar\mu$ with the lower bound \eqref{eq: curvature}. The identity \eqref{eq: position form} extends from $C_c^\infty(\mathcal X)$ to the functions $g_1$ and $g_2$ of this domain by density. By Assumption~\ref{ass: poincare}, the spectrum of the extension is discrete, so $L^2(\bar\mu)$ has an orthonormal basis that consists of the constant function $1$ and of eigenfunctions $\mathfrak b_k$, $k \Ge 1$, of the extension \citep[Section~2]{eberle2026space}. The functions $\mathfrak b_k$ satisfy $-\bar{\mathcal L}\mathfrak b_k = \omega_k^2 \mathfrak b_k$ with numbers $\omega_k > 0$, and they are smooth, since $\bar{\mathcal L}$ is an elliptic operator with smooth coefficients \citep[Corollary~8.11]{gilbarg2001elliptic}. Then \eqref{eq: position form} for $g_1 = \mathfrak b_j$ and $g_2 = \mathfrak b_k$ gives the identity $\mu( \nabla\mathfrak b_j \cdot \nabla\mathfrak b_k ) = \omega_k^2 \mathbf 1_{j = k}$ of \eqref{eq: eigenfunctions}, and the Poincaré inequality \eqref{eq: poincare} for $g = \mathfrak b_k$ gives $\omega_k^2 \Ge m$. Finally, every $g \in C^\infty(\mathcal X)$ with $g, \bar{\mathcal L} g \in L^2(\bar\mu)$ satisfies $\mu( g\, \bar{\mathcal L} h ) = \mu( h\, \bar{\mathcal L} g )$ for every $h \in C_c^\infty(\mathcal X)$, so $g$ belongs to the domain of the extension and satisfies \eqref{eq: hessian bound}.
+    Since $\mathcal X$ is complete, and the lower bound \eqref{eq: curvature} and the Poincaré inequality \eqref{eq: poincare} hold, the diffusion operator $\bar{\mathcal L}$ of \eqref{eq: overdamped} on $C_c^\infty(\mathcal X)$ is essentially self-adjoint in $L^2(\bar\mu)$ \citep[Corollary~4]{eberle2026space}. By the same corollary, every function $g$ in the domain of its self-adjoint extension has $\nabla g, \nabla^2 g \in L^2(\bar\mu)$ and satisfies \eqref{eq: hessian bound}. The bound \eqref{eq: hessian bound} is the integral of the Bochner formula \eqref{eq: bochner formula} against $\bar\mu$ with the lower bound \eqref{eq: curvature}. The identity \eqref{eq: position form} extends from $C_c^\infty(\mathcal X)$ to the functions $g_1$ and $g_2$ of this domain by density.
+
+    By Assumption~\ref{ass: poincare}, the spectrum of the extension is discrete, so $L^2(\bar\mu)$ has an orthonormal basis that consists of the constant function $1$ and of eigenfunctions $\mathfrak b_k$, $k \Ge 1$, of the extension \citep[Section~2]{eberle2026space}. The functions $\mathfrak b_k$ satisfy $-\bar{\mathcal L}\mathfrak b_k = \omega_k^2 \mathfrak b_k$ with numbers $\omega_k > 0$, and they are smooth, since $\bar{\mathcal L}$ is an elliptic operator with smooth coefficients \citep[Corollary~8.11]{gilbarg2001elliptic}. Then \eqref{eq: position form} for $g_1 = \mathfrak b_j$ and $g_2 = \mathfrak b_k$ gives the identity $\mu( \nabla\mathfrak b_j \cdot \nabla\mathfrak b_k ) = \omega_k^2 \mathbf 1_{j = k}$ of \eqref{eq: eigenfunctions}, and the Poincaré inequality \eqref{eq: poincare} for $g = \mathfrak b_k$ gives $\omega_k^2 \Ge m$. Finally, every $g \in C^\infty(\mathcal X)$ with $g, \bar{\mathcal L} g \in L^2(\bar\mu)$ satisfies $\mu( g\, \bar{\mathcal L} h ) = \mu( h\, \bar{\mathcal L} g )$ for every $h \in C_c^\infty(\mathcal X)$, so $g$ belongs to the domain of the extension and satisfies \eqref{eq: hessian bound}.
 \end{proof}
 
 \subsection{Divergence equation for one eigenfunction}
@@ -1215,7 +1218,7 @@ In Lemma~\ref{lem: decay}, we extend the decay \eqref{eq: l2 decay} to $L^{\frac
         \norm{e^{t\mathcal L}\psi - \mu(\psi)}_{L^2(\mu)} \Le \min\bigl( 1, e^{\frac12 - \lambda t} \bigr) \norm{\psi}_{L^2(\mu)} .
         \label{eq: l2 contraction}
     \end{equation}
-    The Riesz--Thorin interpolation theorem \citep[Theorem~1.1.1]{bergh1976interpolation} with equal weights, between the bounds in $L^1(\mu)$ and $L^2(\mu)$ and between the bounds in $L^2(\mu)$ and the supremum norm, gives \eqref{eq: lp decay}.
+    Since $e^{t\mathcal L}$ is a real Markov operator, these bounds in $L^1(\mu)$, $L^2(\mu)$ and the supremum norm remain valid for complex-valued functions. Applying the Riesz--Thorin interpolation theorem \citep[Theorem~1.1.1]{bergh1976interpolation} with equal weights between $L^1(\mu)$ and $L^2(\mu)$, and between $L^2(\mu)$ and the supremum norm, gives \eqref{eq: lp decay}.
 \end{proof}
 
 \subsection{Poisson solution of a function in $L^2(\mu)$}
@@ -1278,12 +1281,12 @@ In Lemma~\ref{lem: position}, we solve \eqref{eq: position equation} and bound $
 \end{lemma}
 
 \begin{proof}[Proof of Lemma~\ref{lem: position}]
-    By the Poincaré inequality \eqref{eq: poincare} and the Riesz representation theorem, there is a function $u$ with $u, \nabla u \in L^2(\bar\mu)$ and $\mu(u) = 0$ such that, for every function $h$ with $h, \nabla h \in L^2(\bar\mu)$,
+    By the Poincaré inequality \eqref{eq: poincare} (extended by density to functions with a weak gradient in $L^2(\bar\mu)$) and the Riesz representation theorem, there is a function $u \in L^2(\bar\mu)$ with weak gradient $\nabla u \in L^2(\bar\mu)$ and $\mu(u) = 0$ such that, for every function $h \in L^2(\bar\mu)$ with weak gradient $\nabla h \in L^2(\bar\mu)$,
     \begin{equation}
         \mu( \nabla u \cdot \nabla h ) = \mu( g h ) .
         \label{eq: position weak}
     \end{equation}
-    Since $\bar{\mathcal L}$ is an elliptic operator with smooth coefficients and $g$ is smooth, $u$ is smooth with $-\bar{\mathcal L} u = g$ \citep[Corollary~8.11]{gilbarg2001elliptic}. Then \eqref{eq: position weak} for $h = u$ and \eqref{eq: poincare} for $u$ give the bound of $\mu\bigl( |\nabla u|^2 \bigr)$ in \eqref{eq: position bounds}. Since $u, \bar{\mathcal L} u \in L^2(\bar\mu)$, Lemma~\ref{lem: eigenfunctions} gives $\nabla^2 u \in L^2(\bar\mu)$ and the bound \eqref{eq: hessian bound} for the function $u$,
+    For $h \in C_c^\infty(\mathcal X)$, \eqref{eq: position weak} is the weak form of $-\bar{\mathcal L} u = g$. Since $\bar{\mathcal L}$ is an elliptic operator with smooth coefficients and $g$ is smooth, $u$ is smooth with $-\bar{\mathcal L} u = g$ \citep[Corollary~8.11]{gilbarg2001elliptic}. Then \eqref{eq: position weak} for $h = u$ and \eqref{eq: poincare} for $u$ give the bound of $\mu\bigl( |\nabla u|^2 \bigr)$ in \eqref{eq: position bounds}. Since $u, \bar{\mathcal L} u \in L^2(\bar\mu)$, Lemma~\ref{lem: eigenfunctions} gives $\nabla^2 u \in L^2(\bar\mu)$ and the bound \eqref{eq: hessian bound} for the function $u$,
     \begin{equation*}
         \mu\bigl( |\nabla^2 u|^2 \bigr) \Le \mu(g^2) + K \mu\bigl( |\nabla u|^2 \bigr) ,
     \end{equation*}
@@ -1334,7 +1337,7 @@ We prove Theorem~\ref{thm: poisson} by Lemmas~\ref{lem: poisson} and~\ref{lem: p
     \end{equation*}
     which is \eqref{eq: poisson moments} by \eqref{eq: asymptotic variance}.
 
-    Finally, It\^o's formula \eqref{eq: domain ito} for $\varrho = \phi$ is \eqref{eq: martingale decomposition} along the stationary dynamics, and hence along the dynamics from $\mu$-almost every initial state.
+    Finally, It\^o's formula \eqref{eq: domain ito} for $\varrho = \phi$ gives \eqref{eq: martingale decomposition} along the stationary dynamics, and hence from $\mu$-almost every initial state, simultaneously for all $t \Ge 0$ after passing to the continuous modification of $t \mapsto \phi(Z_t)$.
 \end{proof}
 
 \subsection{Proofs of Corollary~\ref{cor: variance} and of the bounds of Remark~\ref{rem: overdamped}}
@@ -1615,7 +1618,7 @@ We prove Lemma~\ref{lem: torus}. The Fourier series of $f$ and \eqref{eq: varian
     \end{equation*}
     where $\mathrm i$ is the imaginary unit, and $\hat f(0) = \mu(f) = 0$. Parseval's identity gives, for every $y \in \mathbb R^d$,
     \begin{equation}
-        \mu\bigl( f\, f(\cdot + y) \bigr) = \sum_{k \neq 0} |\hat f(k)|^2 e^{\mathrm i \sqrt m\, k \cdot y} .
+        \mu\bigl( f\, f(\cdot + y) \bigr) = \int_{\mathcal X} f(x)\, f(x + y)\, \bar\mu(\D x) = \sum_{k \neq 0} |\hat f(k)|^2 e^{\mathrm i \sqrt m\, k \cdot y} .
         \label{eq: torus parseval}
     \end{equation}
     Since $X_t - X_0$ is independent of $X_0 \sim \bar\mu$, the expectation of \eqref{eq: torus parseval} at $y = X_t - X_0$ and the characteristic function of the distribution \eqref{eq: torus increment} give
@@ -1799,7 +1802,7 @@ We prove the lower bound of \eqref{eq: mixing bounds} from the definition \eqref
     \end{equation*}
     and the supremum over $f$ gives $t_{\mathrm{mix}}(\gamma) \Ge \frac{1 - e^{-1}}{2} \mathbb V(\gamma)$.
 
-    To prove $t_{\mathrm{mix}}(\gamma) \Ge \frac{1 - e^{-1}}{2\gamma}$, we first prove that $U \in L^2(\bar\mu)$. For an integer $n \Ge 1$, let $F_n := \exp\bigl( -\frac1n ( U + \frac12 |v|^2 ) \bigr)$, which is bounded since $U$ is bounded from below, and let $\Phi_n$ be the Poisson solution \eqref{eq: resolvent} of $F_n - \mu(F_n)$. By Lemma~\ref{lem: poisson}, $\Phi_n \in \mathrm{Dom}(\mathcal L)$ and $\mathcal L\Phi_n = \mu(F_n) - F_n$. Since $\mathcal A F_n = 0$ and $\nabla_v F_n = -\frac1n F_n v$, \eqref{eq: domain form} for $\varrho = \Phi_n$ and $\psi = F_n$ and \eqref{eq: domain adjoints} for $\varrho = \Phi_n$ and $W = F_n v$ give
+    To prove $t_{\mathrm{mix}}(\gamma) \Ge \frac{1 - e^{-1}}{2\gamma}$, we first prove that $U \in L^2(\bar\mu)$. Let $H(x,v) := U(x) - \inf U + \frac12 |v|^2 \Ge 0$. For an integer $n \Ge 1$, let $F_n := \exp\bigl( -\frac1n H \bigr)$, which satisfies $0 < F_n \Le 1$, and let $\Phi_n$ be the Poisson solution \eqref{eq: resolvent} of $F_n - \mu(F_n)$. By Lemma~\ref{lem: poisson}, $\Phi_n \in \mathrm{Dom}(\mathcal L)$ and $\mathcal L\Phi_n = \mu(F_n) - F_n$. Since $\mathcal A F_n = 0$ and $\nabla_v F_n = -\frac1n F_n v$, \eqref{eq: domain form} for $\varrho = \Phi_n$ and $\psi = F_n$ and \eqref{eq: domain adjoints} for $\varrho = \Phi_n$ and $W = F_n v$ give
     \begin{equation*}
         \mu\bigl( ( F_n - \mu(F_n) )^2 \bigr) = -\frac\gamma n \mu( \nabla_v\Phi_n \cdot F_n v ) = -\frac\gamma n \mu\Bigl( \Phi_n\, F_n \Bigl( \Bigl( 1 + \frac1n \Bigr) |v|^2 - d \Bigr) \Bigr) .
     \end{equation*}
@@ -1808,7 +1811,7 @@ We prove the lower bound of \eqref{eq: mixing bounds} from the definition \eqref
         n \norm{F_n - \mu(F_n)}_{L^2(\mu)} \Le \frac{\gamma\, t_{\mathrm{mix}}(\gamma)}{1 - e^{-1}} \Bigl\lVert F_n \Bigl( \Bigl( 1 + \frac1n \Bigr) |v|^2 - d \Bigr) \Bigr\rVert_{L^2(\mu)} .
         \label{eq: mixing truncation}
     \end{equation}
-    The right side of \eqref{eq: mixing truncation} is bounded in $n$, since $t_{\mathrm{mix}}(\gamma) < \infty$ by \eqref{eq: mixing decay} and the functions $F_n$ are bounded uniformly in $n$. The left side of \eqref{eq: mixing truncation} is $\norm{n ( 1 - F_n ) - \mu( n ( 1 - F_n ) )}_{L^2(\mu)}$, and $n ( 1 - F_n )$ increases to $U + \frac12 |v|^2$ as $n \to \infty$. Hence $U + \frac12 |v|^2 \in L^2(\mu)$, that is, $U \in L^2(\bar\mu)$.
+    The right side of \eqref{eq: mixing truncation} is bounded in $n$, since $t_{\mathrm{mix}}(\gamma) < \infty$ by \eqref{eq: mixing decay} and $0 < F_n \Le 1$. The left side of \eqref{eq: mixing truncation} is $\norm{G_n - \mu(G_n)}_{L^2(\mu)}$ for $G_n := n ( 1 - F_n )$, which increases pointwise to $H$ as $n \to \infty$. With an independent copy $Z' \sim \mu$ of $Z \sim \mu$, Fatou's lemma for $\mathbb E\bigl[ ( G_n(Z) - G_n(Z') )^2 \bigr] = 2 \norm{G_n - \mu(G_n)}_{L^2(\mu)}^2$ gives $\mathbb E\bigl[ ( H(Z) - H(Z') )^2 \bigr] < \infty$, hence $H \in L^2(\mu)$ and $U \in L^2(\bar\mu)$.
 
     Let $\Phi$ be the Poisson solution \eqref{eq: resolvent} of $F = U + \frac12 |v|^2 - \mu(U) - \frac d2$. By Lemma~\ref{lem: poisson}, $\Phi \in \mathrm{Dom}(\mathcal L)$ and $\mathcal L\Phi = -F$. Since $\mathcal A F = 0$ and $\nabla_v F = v$, \eqref{eq: domain form} for $\varrho = \Phi$ and $\psi = F$ and \eqref{eq: domain adjoints} for $\varrho = \Phi$ and $W = v$ give
     \begin{equation}
@@ -1918,7 +1921,9 @@ In Lemma~\ref{lem: moments}, we bound $\mu(f^4)$, $\norm{f}_{L^p(\mu)}$, $\norm{
 \end{lemma}
 
 \begin{proof}[Proof of Lemma~\ref{lem: moments}]
-    To prove \eqref{eq: source moments}, note that \eqref{eq: scale} gives $\frac{\norm{\nabla f}_\infty^2}{m} = ( \lambda_0 \mathfrak D_0 )^2$ and $\frac m\gamma = \alpha^2 \lambda_0$. Since $g = f^3$ satisfies $\mu\bigl( |\nabla g|^2 \bigr) \Le 9 \norm{\nabla f}_\infty^2\, \mu(f^4)$, \eqref{eq: variance lower} for $g$ and \eqref{eq: normalized sigma} give the bound of $\mu(f^4)$ in \eqref{eq: source moments},
+    We first verify that $f \in L^{2j}(\bar\mu)$ for every integer $j \Ge 1$. For $R > 0$, let $\chi_R \in C^\infty(\mathbb R)$ be odd with $|\chi_R(y)| \Le \min(|y|, R)$, $0 \Le \chi_R'(y) \Le 1$ and $\chi_R(y) = y$ for $|y| \Le R/2$, and let $g_R := \chi_R(f) \in C^1(\mathcal X) \cap L^\infty(\bar\mu)$, so $|\nabla g_R| \Le \norm{\nabla f}_\infty$. Applying \eqref{eq: poincare} to $g_R^j$ and the Cauchy--Schwarz inequality to $\mu(g_R^j)^2 \Le \mu(g_R^2)\mu(g_R^{2j-2})$ inductively in $j \Ge 1$ yields uniform bounds in $R$ on $\mu(g_R^{2j})$, and Fatou's lemma as $R \to \infty$ gives $f \in L^{2j}(\bar\mu)$ for every $j \Ge 1$.
+
+    To prove \eqref{eq: source moments}, note that \eqref{eq: scale} gives $\frac{\norm{\nabla f}_\infty^2}{m} = ( \lambda_0 \mathfrak D_0 )^2$ and $\frac m\gamma = \alpha^2 \lambda_0$. Since $g = f^3$ satisfies $g, \nabla g \in L^2(\bar\mu)$ and $\mu\bigl( |\nabla g|^2 \bigr) \Le 9 \norm{\nabla f}_\infty^2\, \mu(f^4)$, \eqref{eq: variance lower} for $g$ and \eqref{eq: normalized sigma} give the bound of $\mu(f^4)$ in \eqref{eq: source moments},
     \begin{equation*}
         \mu(f^4) \Le \frac{9 \sigma_f^2}{2\gamma} \norm{\nabla f}_\infty^2 = \frac92 \alpha^2 c_0 ( \lambda_0 \mathfrak D_0 )^4 .
     \end{equation*}
@@ -2081,7 +2086,7 @@ where the supremum is over the functions $\ell \colon \mathbb R \to \mathbb R$ w
         \partial_s\Psi + \frac{\sigma_f^2}{2}\, \partial_y^2\Psi + \frac{\mu(F_2)}{2}\, \partial_y^3\Psi = 0 .
         \label{eq: cubic equation}
     \end{equation}
-    By \eqref{eq: poisson pair}, \eqref{eq: cubic equation} and \eqref{eq: domain ito} for $\varrho = \phi$ and $\varrho = \Phi_2$, It\^o's formula for $\Psi(s,S_s)$, for $\phi(Z_s)\, \partial_y\Psi(s,S_s)$ and for $\Phi_2(Z_s)\, \partial_y^2\Psi(s,S_s)$ gives
+    Working with the continuous semimartingale modifications of $s \mapsto \phi(Z_s)$ and $s \mapsto \Phi_2(Z_s)$ from Lemma~\ref{lem: domain}, \eqref{eq: poisson pair}, \eqref{eq: cubic equation} and \eqref{eq: domain ito} for $\varrho = \phi$ and $\varrho = \Phi_2$, It\^o's formula for $\Psi(s,S_s)$, for $\phi(Z_s)\, \partial_y\Psi(s,S_s)$ and for $\Phi_2(Z_s)\, \partial_y^2\Psi(s,S_s)$ gives
     \begin{align}
         \mathbb E\bigl[ \Psi(t,S_t) \bigr] - \Psi(0,0) & = \mathbb E\int_0^t \Bigl( f\, \partial_y\Psi - \frac{\sigma_f^2}{2}\, \partial_y^2\Psi - \frac{\mu(F_2)}{2}\, \partial_y^3\Psi \Bigr) \D s ,
         \label{eq: ito heat} \\
