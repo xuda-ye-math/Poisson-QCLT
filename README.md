@@ -4,12 +4,13 @@ Companion repository for papers by **Xuda Ye** (Purdue University), **Yuliang Wa
 
 1. **Main paper (`Paper/`)**: *Asymptotic Variance and Quantitative Central Limit Theorem for Underdamped Langevin Dynamics on Riemannian Manifolds*
    - Establishes an explicit $L^2(\mu)$ hypocoercive decay rate $\lambda$ under a Poincaré inequality ($m^{-1}$) and a Bakry–Émery curvature lower bound $\mathrm{Ric} + \nabla^2 U \ge -K$ ($K \ge 0$), bounds the normalized asymptotic variance $\mathbb{V}(\gamma)$ and mixing time $t_{\mathrm{mix}}(\gamma)$, and proves a quantitative central limit theorem in Wasserstein-1 distance at rate $t^{-1/2}$.
-   - **`Paper/pp/` (Pseudo Proofs formalization)**: Modular, self-contained Markdown formalization of all definitions, assumptions, lemmas, theorems, and proofs of the main paper in the [Pseudo Proofs](https://github.com/xuda-ye-math/Pseudo-Proofs) format (see [Paper/pp/README.md](Paper/pp/README.md)).
-2. **Sharp-constant companion paper — two coexisting versions (`Sharp-12/` and `Sharp-82/`)**: *Sharp and Explicit Bound in Central Limit Theorem for Underdamped Langevin Dynamics*
+2. **Pseudo Proofs formalization (`Pseudo-Proofs/`)**:
+   - Modular, self-contained Markdown formalization of all definitions, assumptions, lemmas, theorems, and proofs of the main paper in the [Pseudo Proofs](https://github.com/xuda-ye-math/Pseudo-Proofs) format (see [Pseudo-Proofs/README.md](Pseudo-Proofs/README.md)).
+3. **Sharp-constant companion paper — two coexisting versions (`Sharp-12/` and `Sharp-82/`)**: *Sharp and Explicit Bound in Central Limit Theorem for Underdamped Langevin Dynamics*
    - Both versions share the same setting, sharpness results for $K = 0$ (matching the algebraic prefactor on $\mathbb{R}^d$ with a quadratic potential in Lemma 1, and proving the necessity of the logarithmic factor on a warped-product manifold in Lemma 2), and formal overdamped limit; they differ only in the quantitative CLT proof and resulting explicit constant:
    - **`Sharp-12/` (computer-assisted proof)**: Proves the sharper explicit universal constant **$C = 12$** for the stationary quantitative CLT (Theorem 1) and **$C = 18$** for nonstationary initial laws with density in $L^{4/3}(\mu)$ (Corollary 1), certified by the Julia interval-arithmetic suite in `QCLT-Codes/julia/`.
    - **`Sharp-82/` (self-contained analytic proof)**: Proves the explicit universal constant **$C = 82$** for the stationary quantitative CLT (Theorem 1) and **$C = 88$** for nonstationary initial laws in $L^{4/3}(\mu)$ (Corollary 1) purely analytically, **requiring no external verification**.
-3. **Numerical verification and figures (`QCLT-Codes/`)**:
+4. **Numerical verification and figures (`QCLT-Codes/`)**:
    - `QCLT-Codes/julia/`: Pure-Julia (standard library only) exact integer fixed-point interval verification (`S = 10^24`) certifying Theorem 2 of `Sharp-12/main.tex` across all `20,083` pieces over `4,467` cells ($0 \le \log\alpha \le 14$) and `53` tail intervals ($\log\alpha > 14$), with global maximum ratio $\le 11.999997780721201 < 12$, zero failures, and zero mismatches. (Not needed for `Sharp-82/`.)
    - `QCLT-Codes/rate/`: Julia grid computations and Python plotting script generating the decay-rate figure (`rate.pdf`) used in `Paper/main.tex`.
 
@@ -21,12 +22,14 @@ Companion repository for papers by **Xuda Ye** (Purdue University), **Yuliang Wa
 Poisson-QCLT/
 ├── README.md                  # Repository overview
 ├── .gitignore                 # Ignores LaTeX aux files while retaining archived Julia logs
-├── Paper/                     # Main paper (LaTeX source, bibliography, figure, compiled PDF, Pseudo Proofs)
+├── Paper/                     # Main paper (LaTeX source, bibliography, figure, compiled PDF)
 │   ├── main.tex
 │   ├── main.pdf
 │   ├── references.bib
-│   ├── figures/rate.pdf
-│   └── pp/                    # Modular Pseudo Proofs formalization (10 Markdown modules)
+│   └── figures/rate.pdf
+├── Pseudo-Proofs/             # Modular Pseudo Proofs formalization of Paper/ (10 Markdown modules)
+│   ├── README.md
+│   └── *.md
 ├── Sharp-12/                  # Sharp-constant paper, C = 12 (computer-assisted proof; source, bib, PDF)
 │   ├── main.tex
 │   ├── main.pdf
@@ -67,11 +70,11 @@ python3 plot_rate.py
 
 ## Pseudo Proofs Formalization and Review Token Usage
 
-`Paper/pp/` provides a complete modular [Pseudo Proofs](https://github.com/xuda-ye-math/Pseudo-Proofs) version of the main paper (`Paper/main.tex`), organized into an acyclic dependency graph of Markdown modules with typed semantic anchors (`def::`, `as::`, `prop::`, `lem::`, `thm::`, `cor::`) and expanded intermediate proof steps (see [Paper/pp/README.md](Paper/pp/README.md)).
+`Pseudo-Proofs/` provides a complete modular [Pseudo Proofs](https://github.com/xuda-ye-math/Pseudo-Proofs) version of the main paper (`Paper/main.tex`), organized into an acyclic dependency graph of Markdown modules with typed semantic anchors (`def::`, `as::`, `prop::`, `lem::`, `thm::`, `cor::`) and expanded intermediate proof steps (see [Pseudo-Proofs/README.md](Pseudo-Proofs/README.md)).
 
-To compare LLM proof-verification cost between the monolithic LaTeX source (`Paper/main.tex`) and the modular Pseudo Proofs format (`Paper/pp/`), two independent mathematical correctness reviews were run in parallel with matched prompts on the same model (`gemini-4-neon-high`), each reading only its assigned target:
+To compare LLM proof-verification cost between the monolithic LaTeX source (`Paper/main.tex`) and the modular Pseudo Proofs format (`Pseudo-Proofs/`), two independent mathematical correctness reviews were run in parallel with matched prompts on the same model (`gemini-4-neon-high`), each reading only its assigned target:
 
-| Metric | `Paper/main.tex` (LaTeX source) | `Paper/pp/` (Pseudo Proofs) | Difference (`pp/` vs. `main.tex`) |
+| Metric | `Paper/main.tex` (LaTeX source) | `Pseudo-Proofs/` (Pseudo Proofs) | Difference (`Pseudo-Proofs/` vs. `main.tex`) |
 | :--- | ---: | ---: | ---: |
 | Source size on disk | 187,736 bytes (1 file) | 213,105 bytes (10 files) | +13.5% |
 | LLM turns (`read_file` calls) | 8 turns (6 calls) | 4 turns (10 calls) | −50.0% turns |
@@ -83,4 +86,4 @@ To compare LLM proof-verification cost between the monolithic LaTeX source (`Pap
 | Output + thinking (`output_tokens`) | 83,530 | 75,283 | −9.9% |
 | **Grand total (`input + cache_read + output`)** | **570,108** | **365,130** | **−36.0%** |
 
-Despite `Paper/pp/` being 13.5% larger on disk due to explicit intermediate derivations, the modular layout reduced total token consumption by **36.0%** (365k vs. 570k), cut verification thinking/output tokens by **9.9%**, and finished **15.1%** faster.
+Despite `Pseudo-Proofs/` being 13.5% larger on disk due to explicit intermediate derivations, the modular layout reduced total token consumption by **36.0%** (365k vs. 570k), cut verification thinking/output tokens by **9.9%**, and finished **15.1%** faster.

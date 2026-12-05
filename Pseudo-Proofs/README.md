@@ -75,9 +75,9 @@ flowchart TD
 
 ## Proof-Review Token Consumption Benchmark
 
-Side-by-side token usage from two independent mathematical correctness reviews run in parallel with matched prompts on the same model (`gemini-4-neon-high`), auditing the monolithic LaTeX source (`../main.tex`) versus this modular PP repository (`pp/`):
+Side-by-side token usage from two independent mathematical correctness reviews run in parallel with matched prompts on the same model (`gemini-4-neon-high`), auditing the monolithic LaTeX source (`../Paper/main.tex`) versus this modular PP directory (`Pseudo-Proofs/`):
 
-| Metric | `main.tex` (LaTeX source) | `pp/` (Pseudo Proofs) | Difference (`pp/` vs. `main.tex`) |
+| Metric | `Paper/main.tex` (LaTeX source) | `Pseudo-Proofs/` (Pseudo Proofs) | Difference (`Pseudo-Proofs/` vs. `main.tex`) |
 | :--- | ---: | ---: | ---: |
 | Source size on disk | 187,736 bytes (1 file) | 213,105 bytes (10 files) | +13.5% |
 | LLM turns (`read_file` calls) | 8 turns (6 calls) | 4 turns (10 calls) | −50.0% turns |
